@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bebe Treasure</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{primary:'rgb(var(--primary) / <alpha-value>)',secondary:'rgb(var(--secondary) / <alpha-value>)',infant:'rgb(var(--infant) / <alpha-value>)',sun:'rgb(var(--sun) / <alpha-value>)',honey:'rgb(var(--honey) / <alpha-value>)',amber:'rgb(var(--amber) / <alpha-value>)',warm:'rgb(var(--warm) / <alpha-value>)',toddler:'#86184A',ink:'#1F2A30',muted:'#55636B',soft:'#F3F4F6'},borderRadius:{card:'16px',chip:'10px'},maxWidth:{site:'1200px'}}}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Fredericka+the+Great&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+.flash-h{font-family:"Chewy",cursive;letter-spacing:.5px}
+.flash-alert{font-family:"Fredericka the Great","Chewy",cursive;color:#B9E04A}
+#flash p:not(.flash-alert){font-family:"Nunito",system-ui,sans-serif}
+/* brand tokens as "R G B" — swap these to recolor the whole site */
+:root{--primary:43 140 136;--secondary:224 82 138;--infant:15 110 86;--sun:229 138 31;--honey:253 239 200;--amber:162 116 58;--warm:255 255 255}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;color:#1F2A30}
+.rail{scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+a:focus-visible,button:focus-visible{outline:2px solid rgb(var(--primary));outline-offset:2px}
+.ann-bg{background:linear-gradient(90deg,rgb(var(--infant)),rgb(var(--primary)) 60%,rgb(var(--primary)/.75))}.ann-x{background:linear-gradient(270deg,rgb(var(--primary)/.75) 55%,transparent)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}.pop{animation:pop .4s}
+.rv{opacity:0;transform:translate3d(0,32px,0);filter:blur(5px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),filter .9s ease var(--d,0s)}
+.rv.rv-l{transform:translate3d(-48px,0,0)}.rv.rv-r{transform:translate3d(48px,0,0)}.rv.rv-pop{transform:scale(.8)}
+.rv.in{opacity:1;transform:none;filter:none}
+.rvimg{transform:scale(1.16);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}.rvimg.in{transform:none}
+#hdr{transition:border-color .3s,background-color .3s}#hdr header{height:76px;transition:height .3s}@media (min-width:768px){#hdr header{height:104px}}
+#hdr.sc{border-color:#F3F4F6;background:rgba(255,255,255,.92)}#hdr.sc header{height:64px}@media (min-width:768px){#hdr.sc header{height:80px}}#hdr.sc header img{height:2.75rem}@media (min-width:768px){#hdr.sc header img{height:3.75rem}}#hdr header img{transition:height .3s}
+#prog{transform:scaleX(0);transform-origin:left}
+.rv.rv-pop{transition:opacity .6s ease var(--d,0s),transform .9s cubic-bezier(.34,1.56,.64,1) var(--d,0s),filter .6s ease var(--d,0s)}
+@keyframes rise{0%{transform:translate3d(0,0,0) scale(.6);opacity:0}12%{opacity:.95}100%{transform:translate3d(var(--x),-340px,0) scale(1.15);opacity:0}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-12px) rotate(6deg)}}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(20deg)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@keyframes heart{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% - 110px)) scale(1.3);opacity:0}}
+.bub{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(255,255,255,.12));border:1px solid rgba(255,255,255,.7);animation:rise var(--t) linear var(--w) infinite}
+.bub.em{background:none;border:0;line-height:1}
+.fl{position:absolute;animation:bob 3.6s ease-in-out var(--dl,0s) infinite}
+.tw{position:absolute;color:#fff;line-height:0;animation:twinkle var(--t) ease-in-out var(--w) infinite}
+.bub svg,.tw svg{width:100%;height:100%;display:block}.bub.em svg{fill:currentColor;fill-opacity:.25}.heart svg{width:22px;height:22px;fill:currentColor;display:block}
+.heart{position:fixed;pointer-events:none;z-index:60;font-size:18px;animation:heart .9s ease-out forwards}
+header a[href="#"]:hover{display:inline-block;animation:wiggle .5s}
+#teddy{will-change:transform}
+@media (prefers-reduced-motion:reduce){.bub,.fl,.tw,.heart,header a[href="#"]:hover{animation:none!important}}
+#hero{will-change:transform}
+.hero-h{height:clamp(280px,22vw,460px)}
+@keyframes marq{to{transform:translateX(-50%)}}
+.marq{animation:marq 44s linear infinite}#ann:hover .marq{animation-play-state:paused}
+.burger{position:relative;width:22px;height:14px;display:block}
+.burger i{position:absolute;left:0;height:2px;border-radius:2px;background:#1F2A30;transform-origin:center;transition:transform .5s cubic-bezier(.7,0,.2,1),width .35s cubic-bezier(.7,0,.2,1),top .5s cubic-bezier(.7,0,.2,1),opacity .25s}
+.burger i:nth-child(1){top:0;width:22px}.burger i:nth-child(2){top:6px;width:14px}.burger i:nth-child(3){top:12px;width:22px}
+.menu-btn:hover .burger i:nth-child(2){width:22px}
+.menu-btn[aria-expanded=true] .burger i:nth-child(1){top:6px;transform:rotate(45deg)}
+.menu-btn[aria-expanded=true] .burger i:nth-child(2){width:0;opacity:0}
+.menu-btn[aria-expanded=true] .burger i:nth-child(3){top:6px;transform:rotate(-45deg)}
+#searchBar{height:0;overflow:hidden;transition:height .35s cubic-bezier(.7,0,.2,1)}#searchBar.open{height:60px}
+.scrim{position:fixed;inset:var(--dt,56px) 0 0 0;background:rgba(31,42,48,.45);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .4s;z-index:35}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:var(--dt,56px);left:0;bottom:0;width:min(440px,100%);background:#fff;z-index:36;transform:translateX(-102%);transition:transform .55s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;overflow-y:auto;border-radius:0 24px 24px 0}
+.drawer.open{transform:none}
+.drawer li{opacity:0;transform:translateX(-24px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.15s + var(--i)*.05s)}
+.drawer.open li{opacity:1;transform:none}
+.nl{display:flex;align-items:center;gap:16px;padding:14px 24px;font-size:28px;font-weight:800;line-height:1.1;letter-spacing:-.5px;color:#1F2A30;border-bottom:1px solid #F3F4F6;transition:padding .3s,color .3s}
+.nl .num{font-size:11px;letter-spacing:1.2px;font-weight:800;color:#55636B;width:22px}
+.nl .ar{margin-left:auto;width:22px;height:22px;opacity:0;transform:translateX(-10px);transition:opacity .3s,transform .3s}
+.nl:hover,.nl:focus-visible{color:rgb(var(--primary));padding-left:32px}.nl:hover .ar,.nl:focus-visible .ar{opacity:1;transform:none}
+.promo{margin:20px 24px;border-radius:16px;min-height:130px;background-size:cover;background-position:center;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:#fff;font-weight:800;opacity:0;transition:opacity .6s .55s}
+.drawer.open .promo{opacity:1}.promo::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(var(--infant)/.9),transparent 70%)}.promo span{position:relative}
+@media (prefers-reduced-motion:reduce){.marq{animation:none}.drawer,.scrim,.drawer li,.promo,.burger i,#searchBar{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.rv,.rvimg{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}#hero{transform:none!important}}
+</style>
+</head>
+<body class="bg-white">
+<div id="prog" class="fixed top-0 left-0 h-[3px] w-full bg-primary z-50" aria-hidden="true"></div>
+<span id="teddy" class="fixed top-[3px] left-0 z-50 text-lg leading-none pointer-events-none" aria-hidden="true"><i data-lucide="star" class="w-5 h-5 text-sun fill-sun"></i></span>
+<script>
+window.IMG={
+ bannerM:"https://bebetreasure.com/wp-content/uploads/2026/04/banner.png",
+ foot:"Nike-Set-5-300x450.jpg",
+ night:"Knit-Green-Co-ord-Set-10-300x450.jpg",
+ newin:"Knit-Green-Co-ord-Set-23-300x450.jpg",
+ winter:"Knit-Green-Co-ord-Set-25-300x450.jpg",
+ sleep:"Knit-Green-Co-ord-Set-13-300x450.jpg",
+ bottoms:"Knit-Green-Co-ord-Set-16-300x450.jpg",
+ hooded:"Knit-Green-Co-ord-Set-18-1-300x450.jpg",
+ acc:"Knit-Green-Co-ord-Set-11-300x450.jpg",
+ track:"Knit-Green-Co-ord-Set-10-1-300x450.jpg",
+ banner:"https://bebetreasure.com/wp-content/uploads/2026/04/banner.png",
+ flash:"", /* put your mother-and-baby photo path here for the flash sale banner */
+ grid:[
+  "Knit-Green-Co-ord-Set-23-300x450.jpg",
+  "Knit-Green-Co-ord-Set-10-300x450.jpg",
+  "Nike-Set-5-300x450.jpg",
+  "Knit-Green-Co-ord-Set-13-300x450.jpg",
+  "Knit-Green-Co-ord-Set-18-1-300x450.jpg",
+  "Knit-Green-Co-ord-Set-16-300x450.jpg",
+  "Knit-Green-Co-ord-Set-13-1-300x450.jpg",
+  "Knit-Green-Co-ord-Set-11-300x450.jpg"
+ ],
+ vids:[
+  ["Footwear","Nike-Set-5-300x450.jpg","https://branny.pk/cdn/shop/videos/c/vp/16fb01cc3fc94f829df8059394da57fd/16fb01cc3fc94f829df8059394da57fd.HD-1080p-4.8Mbps-95765504.mp4?v=0"],
+  ["Night Suits","Knit-Green-Co-ord-Set-10-300x450.jpg","https://branny.pk/cdn/shop/videos/c/vp/18ea5f86b1264644abdcd323be9325c0/18ea5f86b1264644abdcd323be9325c0.HD-1080p-7.2Mbps-95762515.mp4?v=0"],
+  ["New In","Knit-Green-Co-ord-Set-25-300x450.jpg","https://branny.pk/cdn/shop/videos/c/vp/d44a98051d4d4d11bde5f1b8cb5b1dfc/d44a98051d4d4d11bde5f1b8cb5b1dfc.HD-1080p-4.8Mbps-95764533.mp4?v=0"]
+ ]
+};
+</script>
+
+<!-- 1. announcement marquee -->
+<div id="ann" class="ann-bg relative overflow-hidden text-white" role="region" aria-label="Announcements">
+  <div id="marq" class="marq flex w-max items-center py-2.5"></div>
+  <button id="annClose" class="ann-x absolute right-0 inset-y-0 w-14 grid place-items-center" aria-label="Dismiss announcement"><i data-lucide="x" class="w-4 h-4"></i></button>
+</div>
+
+<!-- 2. header -->
+<div id="hdr" class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-transparent">
+  <header class="grid grid-cols-3 items-center px-5 md:px-8">
+    <div class="flex items-center">
+      <button id="menuBtn" class="menu-btn flex items-center gap-3 h-10 -ml-2 px-2 rounded-full" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="menuLbl" class="hidden md:block text-[11px] font-extrabold tracking-[1.2px] uppercase w-9 text-left">Menu</span>
+      </button>
+    </div>
+    <a href="#" class="justify-self-center" aria-label="Bebe Treasure home"><img src="https://bebetreasure.com/wp-content/uploads/2026/04/logo-final-3.png" alt="Bebe Treasure" class="h-14 md:h-20 w-auto"></a>
+    <div class="flex items-center justify-end gap-1">
+      <button id="searchBtn" class="w-10 h-10 rounded-full grid place-items-center hover:bg-soft transition-colors" aria-expanded="false" aria-controls="searchBar" aria-label="Search"><i data-lucide="search" class="w-5 h-5"></i></button>
+      <button class="relative w-10 h-10 rounded-full grid place-items-center hover:bg-soft transition-colors" aria-label="Cart"><i data-lucide="shopping-bag" class="w-5 h-5"></i><span class="absolute top-1 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-secondary text-white text-[10px] font-extrabold grid place-items-center" id="cartCount">0</span></button>
+    </div>
+  </header>
+  <div id="searchBar" aria-hidden="true"><div class="px-5 md:px-8 pb-3"><label class="flex items-center gap-3 h-11 rounded-full bg-soft px-4"><i data-lucide="search" class="w-4 h-4 text-muted"></i><span class="sr-only">Search products</span><input id="searchInput" type="search" tabindex="-1" placeholder="Search boys, girls, accessories…" class="flex-1 bg-transparent text-[14px] placeholder:text-muted focus:outline-none"></label></div></div>
+</div>
+
+<div id="scrim" class="scrim" aria-hidden="true"></div>
+<aside id="drawer" class="drawer" aria-label="Main menu" aria-hidden="true" inert>
+  <p class="px-6 pt-6 pb-2 text-[11px] font-extrabold tracking-[1.2px] uppercase text-amber">Shop</p>
+  <ol id="navList"></ol>
+  <a id="promo" href="#cats" class="promo"><span class="text-[11px] tracking-[1.2px] uppercase block opacity-80">Just in</span><span class="text-[20px] block leading-tight">New Collection</span></a>
+  <p class="foot mt-auto px-6 py-5 text-[13px] text-muted border-t border-soft">Free delivery above PKR 4999 · 03340297893</p>
+</aside>
+
+<!-- 3. hero -->
+<section aria-label="Hero" class="relative">
+  <div class="relative overflow-hidden hero-h">
+    <a href="#cats" class="block h-full"><picture><source id="heroM" media="(max-width:640px)"><img id="hero" alt="Bebe Treasure new season" class="w-full h-full object-cover object-center"></picture></a>
+    <div id="bubbles" class="absolute inset-0 overflow-hidden pointer-events-none z-10" aria-hidden="true"></div>
+  </div>
+</section>
+
+<main class="max-w-site mx-auto px-4">
+<!-- 4. category circles -->
+<section id="cats" aria-label="Categories" class="grid grid-cols-3 max-w-md mx-auto gap-4 py-5"></section>
+
+<!-- 5. feature tile -->
+<section class="mt-2">
+  <h2 class="rv text-[22px] font-bold mb-2">Adventure Jeep Sweatshirt Set</h2>
+  <a href="#" class="relative block rounded-card overflow-hidden bg-[#E8E8E8] group">
+    <img id="feat" alt="Adventure Jeep Sweatshirt Set" class="rvimg w-full h-[260px] sm:h-[420px] object-contain">
+    <span class="rv rv-pop absolute left-3 bottom-3 bg-white/95 rounded-full px-4 py-2 text-[11px] font-extrabold tracking-[1.2px] uppercase inline-flex items-center gap-1">Shop tracksuits <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+  </a>
+</section>
+</main>
+
+<!-- 7. video carousel on dark band -->
+<section id="night" class="bg-ink py-4 relative overflow-hidden" aria-label="Videos">
+  <div id="vids" class="rail relative z-10 max-w-site mx-auto px-4 flex gap-[10px] overflow-x-auto"></div>
+</section>
+
+<!-- most loved -->
+<section id="loved" class="max-w-site mx-auto px-4 my-6" aria-labelledby="lovedT">
+  <div class="relative overflow-hidden rounded-[20px] bg-[#1D6468] px-4 sm:px-8 pt-10 pb-10">
+    <span class="absolute -right-24 -bottom-32 w-80 h-80 rounded-full bg-white/10 pointer-events-none" aria-hidden="true"></span>
+    <h2 id="lovedT" class="rv relative text-center text-white text-[34px] md:text-[48px] font-semibold leading-tight">Our Product</h2>
+    <div id="loved-rail" class="rail relative flex gap-4 overflow-x-auto mt-4 pt-4 pb-8 snap-x"></div>
+    <div class="relative text-center mt-6"><a href="https://bebetreasure.com/shop/" class="group inline-flex items-center gap-1.5 bg-white text-[#1D6468] font-bold text-[13px] rounded-full px-6 py-2.5 hover:opacity-90">View all <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i></a></div>
+  </div>
+</section>
+
+<main class="max-w-site mx-auto px-4">
+<!-- 8. baby grid -->
+<section class="py-5">
+  <h2 class="rv text-[30px] leading-[1.15] font-extrabold mb-3">Baby</h2>
+  <div id="grid" class="grid grid-cols-4 gap-[10px]"></div>
+</section>
+
+<!-- 9. age stripes -->
+<section class="flex gap-[10px] pb-6" aria-label="Shop by age">
+  <a href="#" class="rv rv-l flex-[1] rounded-card bg-secondary text-white p-4 min-h-[72px] flex flex-col justify-end hover:opacity-90 transition-opacity"><span class="text-[11px] font-extrabold tracking-[1.2px] uppercase">Toddler</span><span class="font-extrabold text-[18px] flex items-center gap-1">Shop <i data-lucide="arrow-right" class="w-4 h-4"></i></span></a>
+  <a href="#" class="rv rv-r flex-[2] rounded-card text-white p-4 min-h-[72px] flex flex-col justify-end bg-gradient-to-r from-primary via-infant to-sun hover:opacity-90 transition-opacity"><span class="text-[11px] font-extrabold tracking-[1.2px] uppercase">Infant</span><span class="font-extrabold text-[18px] flex items-center gap-1">Shop <i data-lucide="arrow-right" class="w-4 h-4"></i></span></a>
+</section>
+
+<!-- 10. centered text block -->
+</main>
+<!-- flash sale banner -->
+<section id="flash" class="relative mt-6 bg-cover bg-center text-center text-white" aria-labelledby="flashT">
+  <div class="absolute inset-0 bg-[#4A2C58]/80" aria-hidden="true"></div>
+  <div class="relative max-w-3xl mx-auto px-6 py-16 md:py-24">
+    <p class="rv flash-alert text-[22px] md:text-[26px]"><span aria-hidden="true">🚨</span> Flash Sale Alert!</p>
+    <h2 id="flashT" class="rv flash-h text-[34px] md:text-[52px] leading-[1.15] mt-3" style="--d:.1s">Today only, get up to 12% off on selected baby products.</h2>
+    <p class="rv text-[15px] md:text-[16px] max-w-xl mx-auto mt-8 leading-relaxed" style="--d:.2s">Enjoy up to 12% off today on selected baby essentials—perfect time to shop your little one’s favorites.</p>
+    <a href="https://bebetreasure.com/shop/" class="rv rv-pop inline-block mt-8 bg-[#1D6468] text-white font-bold text-[16px] rounded-full px-9 py-3.5 hover:opacity-90 transition-opacity" style="--d:.3s">Shop Now!</a>
+  </div>
+</section>
+
+<!-- 11. footer -->
+<footer class="mt-10 bg-[#191919] text-white/75 pt-14 pb-10">
+  <div class="max-w-site mx-auto px-6">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-10 text-[13px]">
+      <div>
+        <h3 class="text-[11px] font-bold tracking-[1.5px] uppercase text-white mb-4">Contact Us</h3>
+        <a href="tel:+923340297893" class="block hover:text-white transition-colors">+92 334 0297893</a>
+        <a href="mailto:info@bebetreasure.com" class="block mt-2.5 hover:text-white transition-colors">info@bebetreasure.com</a>
+        <a href="#cats" class="block mt-2.5 hover:text-white transition-colors">Inquiry</a>
+      </div>
+      <div>
+        <h3 class="text-[11px] font-bold tracking-[1.5px] uppercase text-white mb-4">Our Location</h3>
+        <p>Pakistan</p>
+      </div>
+      <div>
+        <h3 class="text-[11px] font-bold tracking-[1.5px] uppercase text-white mb-4">Follow Us</h3>
+        <a href="https://www.instagram.com/bebetreasure/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 hover:text-white transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i><span>@bebetreasure</span></a>
+      </div>
+    </div>
+    <div class="border-t border-white/10 mt-12 pt-8 text-center">
+      <p class="text-xl font-serif tracking-[2px] uppercase text-white">BEBE TREASURE</p>
+      <p class="mt-2 text-[11px] text-white/45">&copy; 2026 BEBE TREASURE. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+<a href="https://wa.me/923340297893" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-50 w-12 h-12 rounded-full bg-[#25D366] text-white shadow-lg grid place-items-center hover:scale-105 transition-transform">
+  <svg viewBox="0 0 32 32" class="w-6 h-6 fill-current" aria-hidden="true"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.54 1.75 6.52L3 29l6.65-1.74A12.95 12.95 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.6c-2.05 0-4.06-.55-5.82-1.6l-.42-.25-3.95 1.03 1.05-3.85-.27-.44A10.56 10.56 0 0 1 5.4 16c0-5.84 4.76-10.6 10.6-10.6S26.6 10.16 26.6 16 21.84 26.6 16 26.6zm5.82-7.93c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.48 4.84.77.33 1.37.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg>
+</a>
+
+<script>
+const I=window.IMG,$=s=>document.querySelector(s);
+$("#flash").style.backgroundImage=`url(${I.flash||I.banner})`;$("#hero").src=I.banner;$("#heroM").srcset=I.bannerM;$("#feat").src=I.track;
+const cats=[["Boys Collection",I.newin],["Girls Collection",I.night],["Accessories",I.acc]];
+$("#cats").innerHTML=cats.map((c,i)=>`<a href="#" class="text-center group"><img src="${c[1]}" alt="" loading="lazy" class="aspect-square w-full rounded-full object-cover ${i%2?"bg-secondary/15":"bg-honey"} transition-transform group-hover:scale-105"><span class="block mt-1 text-[10px] font-extrabold tracking-[1.2px] uppercase">${c[0]}</span></a>`).join("");
+$("#vids").innerHTML=I.vids.map(v=>`<a href="#" class="relative shrink-0 w-[44%] sm:w-[260px] aspect-[9/16] rounded-card overflow-hidden bg-black block"><video muted loop playsinline preload="none" poster="${v[1]}" data-src="${v[2]}" class="w-full h-full object-cover"></video><span class="absolute left-2 bottom-2 bg-white rounded-full px-3 py-1 text-[11px] font-extrabold">${v[0]}</span></a>`).join("");
+document.querySelectorAll("#vids a").forEach(a=>{const v=a.querySelector("video");a.onmouseenter=()=>{if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})};a.onmouseleave=()=>v.pause()});
+$("#grid").innerHTML=I.grid.map(s=>`<a href="#" class="block rounded-card overflow-hidden bg-soft group"><img src="${s}" alt="" loading="lazy" class="aspect-[3/4] w-full object-cover transition-transform duration-300 group-hover:scale-105"></a>`).join("");
+/* most loved: live-site names/prices; photos come from products.json (run sync-products.mjs) */
+let LP=[["little-boys-light-blue-denim-3-piece-set","Little Boys Light Blue Denim 3-Piece Set",3100,3480,"Knit-Green-Co-ord-Set-23-300x450.jpg"],["baby-girl-pink-bow-top-flared-pants-set","Baby Girl Pink Bow Top & Flared Pants Set",2950,3300,"Knit-Green-Co-ord-Set-10-300x450.jpg"],["boys-nike-short-set","Boy’s Nike Active Short Set",2350,2650,"Nike-Set-5-300x450.jpg"],["baby-girl-blue-floral-top-flared-pants-set","Baby Girl Blue Floral Top & Flared Pants Set",2750,3100,"Knit-Green-Co-ord-Set-13-300x450.jpg"],["boys-urban-tie-dye-t-shirt-denim-shorts-set","Boys Urban Tie-Dye T-Shirt & Denim Shorts Set",2200,2460,"Knit-Green-Co-ord-Set-18-1-300x450.jpg"],["cute-purple-3-piece-skirt-net-top-set-for-baby-girls","Cute Purple 3-Piece Skirt & Net Top Set for Baby Girls",2750,3100,"Knit-Green-Co-ord-Set-16-300x450.jpg"],["boys-denim-shorts-t-shirt-co-ord-set-blue","Boys Denim Shorts & T-Shirt Co-ord Set Blue",2250,2520,"Knit-Green-Co-ord-Set-25-300x450.jpg"],["cute-black-white-checkered-dress-set-for-baby-girls","Cute Black & White Checkered Dress Set for Baby Girls",2550,2850,"Knit-Green-Co-ord-Set-11-300x450.jpg"]].map(([slug,name,price,was,img])=>({slug,name,price,was,img}));
+const rs=n=>"Rs."+n.toLocaleString("en-PK");
+const lcard=(p,i)=>`<article class="pcard shrink-0 snap-start w-[72%] sm:w-[calc(50%-8px)] md:w-[calc(25%-12px)] bg-white rounded-[20px] p-3 flex flex-col shadow-[0_8px_24px_-8px_rgba(0,0,0,.35)] ring-1 ring-white/40 hover:-translate-y-1.5 hover:shadow-[0_18px_36px_-10px_rgba(0,0,0,.45)] transition-[transform,box-shadow] duration-300"><a href="https://bebetreasure.com/product/${p.slug}/" target="_blank" rel="noopener" class="block group" aria-label="${p.name}"><div class="relative aspect-square rounded-[14px] overflow-hidden bg-gradient-to-b from-[#F4F4F4] to-[#E3E3E3] grid place-items-center">${p.img?`<img src="${p.img}" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-110">`:`<i data-lucide="shirt" class="w-14 h-14 text-ink/20"></i>`}${p.was>p.price?`<span class="absolute top-2.5 left-2.5 inline-flex items-center rounded-full bg-[#E5322D] text-white text-[11px] font-extrabold tracking-wide px-2.5 py-1 shadow-sm">-${Math.round((1-p.price/p.was)*100)}%</span>`:""}</div></a><div class="flex flex-col flex-1 px-1.5 pt-3.5 pb-1"><h3 class="text-[15px] font-semibold text-ink leading-snug line-clamp-2 min-h-[2.6em]">${p.name}</h3><div class="mt-2 mb-4 flex items-baseline gap-2"><span class="text-[18px] font-extrabold text-[#1D6468]">${rs(p.price)}</span>${p.was>p.price?`<s class="text-[13px] text-muted">${rs(p.was)}</s>`:""}</div><button data-add class="mt-auto w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#1D6468] text-white text-[13px] font-bold px-5 py-2.5 hover:bg-ink active:scale-[.97] transition-all" aria-label="Add ${p.name} to cart"><i data-lucide="shopping-bag" class="w-4 h-4"></i>Add to cart</button></div></article>`;
+$("#loved-rail").innerHTML=LP.map(lcard).join("");
+$("#loved-rail").addEventListener("click",e=>{if(!e.target.closest("[data-add]"))return;const c=$("#cartCount");c.textContent=+c.textContent+1;c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")});
+fetch("products.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{LP=d.slice(0,8);$("#loved-rail").innerHTML=LP.map(lcard).join("");if(window.lucide)lucide.createIcons()}).catch(()=>{});
+/* scroll motion */
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const tag=(sel,cls,step)=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add("rv");if(cls)el.classList.add(cls);el.style.setProperty("--d",(i*step).toFixed(2)+"s")});
+tag("#cats > a","rv-pop",.05);tag("#vids > a","",.1);tag("#grid > a","rv-pop",.06);tag("#loved-rail > article","rv-pop",.07);
+if(!reduce){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);el.classList.add("in");
+    if(el.classList.contains("rv")){const d=parseFloat(el.style.getPropertyValue("--d"))||0;setTimeout(()=>el.classList.remove("rv","rv-l","rv-r","rv-pop","in"),(1000+d*1000)|0)}}),{threshold:.15,rootMargin:"0px 0px -6% 0px"});
+  document.querySelectorAll(".rv,.rvimg").forEach(el=>io.observe(el));
+}else document.querySelectorAll(".rv,.rvimg").forEach(el=>el.classList.add("in"));
+const teddy=$("#teddy"),prog=$("#prog"),hdr=$("#hdr"),hero=$("#hero");let tick=false;
+const onScroll=()=>{tick=false;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  const p=h>0?Math.min(y/h,1):0;prog.style.transform=`scaleX(${p})`;teddy.style.transform=`translateX(${(p*(innerWidth-26)).toFixed(1)}px) rotate(${(p*900).toFixed(0)}deg)`;hdr.classList.toggle("sc",y>40);
+  if(!reduce&&y<900){const hh=hero.parentElement.parentElement.clientHeight;hero.style.transform=`translate3d(0,${Math.min(y*.12,hh*.07).toFixed(1)}px,0) scale(1.16)`}};
+addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+/* playful baby motion */
+const rnd=(a,b)=>a+Math.random()*(b-a),icon=n=>`<i data-lucide="${n}"></i>`;
+const paint=()=>{if(window.lucide)lucide.createIcons()};
+if(!reduce){
+  const bb=$("#bubbles"),ic=[["star","rgb(var(--sun))"],["sparkles","rgb(var(--primary))"],["heart","rgb(var(--secondary))"],["cloud","#ffffff"],["gift","rgb(var(--secondary))"]];
+  for(let i=0;i<16;i++){const e=document.createElement("span"),isEm=i%4===3,sz=isEm?rnd(16,26):rnd(10,34);
+    e.className="bub"+(isEm?" em":"");
+    if(isEm){const c=ic[(i/4|0)%ic.length];e.innerHTML=icon(c[0]);e.style.color=c[1]}
+    e.style.cssText+=`left:${rnd(2,96)}%;width:${sz}px;height:${sz}px;--x:${rnd(-40,40).toFixed(0)}px;--t:${rnd(7,13).toFixed(1)}s;--w:${rnd(0,8).toFixed(1)}s`;bb.appendChild(e)}
+  const nt=$("#night");
+  for(let i=0;i<16;i++){const e=document.createElement("span"),sz=rnd(8,16).toFixed(0);e.className="tw";e.innerHTML=icon(i%3?"sparkles":"star");
+    e.style.cssText=`left:${rnd(1,97)}%;top:${rnd(2,92)}%;width:${sz}px;height:${sz}px;--t:${rnd(2,4.5).toFixed(1)}s;--w:${rnd(0,3).toFixed(1)}s`;nt.appendChild(e)}
+  $("#grid").addEventListener("click",ev=>{const a=ev.target.closest("a");if(!a)return;ev.preventDefault();
+    const hs=[["heart","rgb(var(--secondary))"],["heart","rgb(var(--secondary))"],["star","rgb(var(--sun))"],["sparkles","rgb(var(--primary))"]];
+    for(let i=0;i<7;i++){const h=document.createElement("span"),c=hs[i%4];h.className="heart";h.innerHTML=icon(c[0]);h.style.color=c[1];
+      h.style.left=ev.clientX+"px";h.style.top=ev.clientY+"px";h.style.setProperty("--dx",rnd(-60,60).toFixed(0)+"px");h.style.animationDelay=(i*.05)+"s";
+      document.body.appendChild(h);setTimeout(()=>h.remove(),1400)}paint()});
+}
+paint();
+/* announcement marquee */
+const ann=[["New Arrivals Live","SHOP NOW"],["Selling Fast","Browse New In"]];
+const seq=Array.from({length:4},()=>ann).flat().map(([t,b])=>`<span class="flex items-center shrink-0"><i data-lucide="sparkles" class="w-4 h-4 mr-2"></i><span class="text-[13px] font-bold tracking-wide">${t}</span><a href="#cats" class="ml-3 rounded-full border border-white/70 px-3.5 py-1 text-[11px] font-bold tracking-[1.2px] uppercase hover:bg-white hover:text-infant transition-colors">${b}</a><i data-lucide="sparkle" class="w-3.5 h-3.5 mx-9 opacity-40"></i></span>`).join("");
+$("#marq").innerHTML=seq+seq;
+$("#annClose").onclick=()=>$("#ann").remove();
+/* premium nav */
+const menuBtn=$("#menuBtn"),drawer=$("#drawer"),scrim=$("#scrim"),sBar=$("#searchBar"),sBtn=$("#searchBtn"),sIn=$("#searchInput");
+const items=["Boys Collection","Girls Collection","Accessories","New In"];
+$("#navList").innerHTML=items.map((n,i)=>`<li style="--i:${i}"><a href="#cats" class="nl"><span class="num">0${i+1}</span><span>${n}</span><i data-lucide="arrow-right" class="ar"></i></a></li>`).join("");
+$("#promo").style.backgroundImage=`url(${I.winter})`;
+function setSearch(o){sBar.classList.toggle("open",o);sBtn.setAttribute("aria-expanded",o);sBar.setAttribute("aria-hidden",!o);sIn.tabIndex=o?0:-1;if(o)setTimeout(()=>sIn.focus(),250)}
+function setMenu(o){
+  if(o){setSearch(false);document.documentElement.style.setProperty("--dt",hdr.getBoundingClientRect().bottom+"px")}
+  drawer.classList.toggle("open",o);scrim.classList.toggle("open",o);drawer.toggleAttribute("inert",!o);drawer.setAttribute("aria-hidden",!o);
+  menuBtn.setAttribute("aria-expanded",o);menuBtn.setAttribute("aria-label",o?"Close menu":"Open menu");$("#menuLbl").textContent=o?"Close":"Menu";
+  document.body.classList.toggle("overflow-hidden",o);if(o)setTimeout(()=>drawer.querySelector(".nl").focus(),350)}
+menuBtn.onclick=()=>setMenu(menuBtn.getAttribute("aria-expanded")!=="true");
+scrim.onclick=()=>setMenu(false);drawer.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
+sBtn.onclick=()=>setSearch(!sBar.classList.contains("open"));
+addEventListener("keydown",e=>{if(e.key==="Escape"){setMenu(false);setSearch(false)}});
+paint();
+</script>
+</body>
+</html>
