@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop | Bebe Treasure</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{primary:'rgb(var(--primary) / <alpha-value>)',secondary:'rgb(var(--secondary) / <alpha-value>)',infant:'rgb(var(--infant) / <alpha-value>)',sun:'rgb(var(--sun) / <alpha-value>)',honey:'rgb(var(--honey) / <alpha-value>)',amber:'rgb(var(--amber) / <alpha-value>)',teal:'#1D6468',ink:'#1F2A30',muted:'#55636B',soft:'#F3F4F6'},borderRadius:{card:'16px'},maxWidth:{site:'1280px'}}}}
+</script>
+<style>
+:root{--primary:43 140 136;--secondary:224 82 138;--infant:15 110 86;--sun:229 138 31;--honey:253 239 200;--amber:162 116 58}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;color:#1F2A30;background:#fff}
+.rail{scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #1D6468;outline-offset:2px}
+.ann-bg{background:linear-gradient(90deg,rgb(var(--infant)),rgb(var(--primary)) 60%,rgb(var(--primary)/.75))}
+@keyframes marq{to{transform:translateX(-50%)}}.marq{animation:marq 44s linear infinite}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}.pop{animation:pop .4s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.pcard{animation:fadeUp .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+#hdr{transition:background-color .3s,border-color .3s}#hdr header{height:76px;transition:height .3s}
+@media (min-width:768px){#hdr header{height:104px}}
+#hdr.sc{border-color:#F3F4F6;background:rgba(255,255,255,.92)}#hdr.sc header{height:64px}
+@media (min-width:768px){#hdr.sc header{height:80px}}
+#hdr header img{height:3.5rem;transition:height .3s}@media (min-width:768px){#hdr header img{height:5rem}}
+#hdr.sc header img{height:2.75rem}@media (min-width:768px){#hdr.sc header img{height:3.75rem}}
+.burger{position:relative;width:22px;height:14px;display:block}
+.burger i{position:absolute;left:0;height:2px;border-radius:2px;background:#1F2A30;transition:transform .5s cubic-bezier(.7,0,.2,1),width .35s,top .5s cubic-bezier(.7,0,.2,1),opacity .25s}
+.burger i:nth-child(1){top:0;width:22px}.burger i:nth-child(2){top:6px;width:14px}.burger i:nth-child(3){top:12px;width:22px}
+.menu-btn[aria-expanded=true] .burger i:nth-child(1){top:6px;transform:rotate(45deg)}
+.menu-btn[aria-expanded=true] .burger i:nth-child(2){width:0;opacity:0}
+.menu-btn[aria-expanded=true] .burger i:nth-child(3){top:6px;transform:rotate(-45deg)}
+.scrim{position:fixed;inset:0;background:rgba(31,42,48,.45);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .35s;z-index:45}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(420px,100%);background:#fff;z-index:46;transform:translateX(-102%);transition:transform .5s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;overflow-y:auto;border-radius:0 24px 24px 0}
+.drawer.open{transform:none}
+.nl{display:flex;align-items:center;gap:16px;padding:14px 24px;font-size:26px;font-weight:800;letter-spacing:-.5px;border-bottom:1px solid #F3F4F6;transition:padding .3s,color .3s}
+.nl:hover{color:#1D6468;padding-left:32px}
+/* filters */
+.fgroup summary{list-style:none;cursor:pointer}.fgroup summary::-webkit-details-marker{display:none}
+.fgroup[open] .chev{transform:rotate(180deg)}
+.opt{display:flex;align-items:center;gap:10px;padding:7px 0;cursor:pointer;font-size:14px}
+.opt input{appearance:none;width:18px;height:18px;border:1.6px solid #C5CCD1;border-radius:5px;display:grid;place-items:center;transition:all .15s;flex:none}
+.opt input[type=radio]{border-radius:50%}
+.opt input:checked{background:#1D6468;border-color:#1D6468}
+.opt input:checked::after{content:"";width:8px;height:8px;background:#fff;border-radius:2px}
+.opt input[type=radio]:checked::after{border-radius:50%}
+.opt .n{margin-left:auto;font-size:12px;color:#8A969D}
+input[type=range]{-webkit-appearance:none;appearance:none;height:4px;background:transparent;pointer-events:none;position:absolute;width:100%;top:0;left:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #1D6468;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+input[type=range]::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #1D6468;cursor:pointer}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#E7F1F1;color:#1D6468;font-weight:700;font-size:12px;border-radius:999px;padding:6px 10px 6px 12px}
+.fpanel{position:fixed;inset:0 auto 0 0;width:min(380px,100%);background:#fff;z-index:46;transform:translateX(-102%);transition:transform .45s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column}
+.fpanel.open{transform:none}
+@media (min-width:1024px){.fpanel{position:static;transform:none;width:auto;z-index:auto;display:block}}
+@media (prefers-reduced-motion:reduce){.marq,.pcard{animation:none!important}.drawer,.fpanel,.scrim{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- announcement -->
+<div id="ann" class="ann-bg relative overflow-hidden text-white" role="region" aria-label="Announcements">
+  <div id="marq" class="marq flex w-max items-center py-2.5"></div>
+  <button id="annClose" class="absolute right-0 inset-y-0 w-14 grid place-items-center bg-gradient-to-l from-primary/80 from-55% to-transparent" aria-label="Dismiss announcement"><i data-lucide="x" class="w-4 h-4"></i></button>
+</div>
+
+<!-- header -->
+<div id="hdr" class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-transparent">
+  <header class="grid grid-cols-3 items-center px-5 md:px-8">
+    <div class="flex items-center">
+      <button id="menuBtn" class="menu-btn flex items-center gap-3 h-10 -ml-2 px-2 rounded-full" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="hidden md:block text-[11px] font-extrabold tracking-[1.2px] uppercase">Menu</span>
+      </button>
+    </div>
+    <a href="index.html" class="justify-self-center" aria-label="Bebe Treasure home"><img src="https://bebetreasure.com/wp-content/uploads/2026/04/logo-final-3.png" alt="Bebe Treasure" class="w-auto"></a>
+    <div class="flex items-center justify-end gap-1">
+      <button class="relative w-10 h-10 rounded-full grid place-items-center hover:bg-soft transition-colors" aria-label="Cart"><i data-lucide="shopping-bag" class="w-5 h-5"></i><span class="absolute top-1 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-secondary text-white text-[10px] font-extrabold grid place-items-center" id="cartCount">0</span></button>
+    </div>
+  </header>
+</div>
+
+<div id="scrim" class="scrim" aria-hidden="true"></div>
+<aside id="drawer" class="drawer" aria-label="Main menu" aria-hidden="true" inert>
+  <div class="flex items-center justify-between px-6 pt-6 pb-2"><p class="text-[11px] font-extrabold tracking-[1.2px] uppercase text-amber">Shop</p><button id="drawerClose" class="w-9 h-9 grid place-items-center rounded-full hover:bg-soft" aria-label="Close menu"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+  <a class="nl" href="index.html">Home</a>
+  <a class="nl" href="shop.html">All Products</a>
+  <a class="nl" href="shop.html?cat=boys">Boys Collection</a>
+  <a class="nl" href="shop.html?cat=girls">Girls Collection</a>
+  <a class="nl" href="shop.html?sale=1">On Sale</a>
+  <p class="mt-auto px-6 py-5 text-[13px] text-muted border-t border-soft">Free delivery above PKR 4999 · 03340297893</p>
+</aside>
+
+<main>
+  <!-- page hero -->
+  <section class="relative overflow-hidden bg-teal text-white">
+    <span class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-white/10" aria-hidden="true"></span>
+    <span class="absolute left-[8%] -bottom-20 w-52 h-52 rounded-full bg-white/5" aria-hidden="true"></span>
+    <div class="relative max-w-site mx-auto px-5 py-12 md:py-16 text-center">
+      <nav class="text-[12px] text-white/70 mb-3" aria-label="Breadcrumb"><a href="index.html" class="hover:text-white">Home</a> <span class="mx-1.5">/</span> <span class="text-white" id="crumb">Shop</span></nav>
+      <h1 id="pageTitle" class="text-[36px] md:text-[56px] font-semibold leading-tight">Shop All</h1>
+      <p class="mt-2 text-white/80 max-w-lg mx-auto">Soft, playful and premium pieces for little ones, made for comfort and everyday adventures.</p>
+    </div>
+  </section>
+
+  <div class="max-w-site mx-auto px-4 md:px-6 py-8">
+    <!-- toolbar -->
+    <div class="flex flex-wrap items-center gap-3 pb-5 border-b border-soft">
+      <button id="openFilters" class="lg:hidden inline-flex items-center gap-2 rounded-full border border-ink/15 px-4 py-2.5 font-bold text-[13px] hover:bg-soft"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i>Filters <span id="fBadge" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-teal text-white text-[11px] grid place-items-center"></span></button>
+      <p id="count" class="text-muted text-[14px]" aria-live="polite"></p>
+      <label class="relative ml-auto hidden sm:block w-64"><i data-lucide="search" class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i><span class="sr-only">Search products</span><input id="q" type="search" placeholder="Search products…" class="w-full h-11 rounded-full bg-soft pl-10 pr-4 text-[14px] focus:bg-white focus:ring-2 focus:ring-teal/40 outline-none"></label>
+      <label class="ml-auto sm:ml-0 flex items-center gap-2 text-[13px]"><span class="text-muted hidden md:inline">Sort by</span>
+        <select id="sort" class="h-11 rounded-full border border-ink/15 bg-white px-4 font-semibold text-[13px] cursor-pointer">
+          <option value="featured">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="disc">Biggest Discount</option><option value="az">Name: A to Z</option>
+        </select></label>
+    </div>
+    <div id="chips" class="flex flex-wrap gap-2 pt-4 empty:hidden"></div>
+
+    <div class="grid lg:grid-cols-[270px_1fr] gap-8 mt-6">
+      <!-- filters -->
+      <div id="scrim2" class="scrim lg:hidden" aria-hidden="true"></div>
+      <aside id="fpanel" class="fpanel" aria-label="Filters">
+        <div class="lg:hidden flex items-center justify-between px-6 py-5 border-b border-soft"><h2 class="text-[18px] font-extrabold">Filters</h2><button id="closeFilters" class="w-9 h-9 grid place-items-center rounded-full hover:bg-soft" aria-label="Close filters"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+        <div class="flex-1 overflow-y-auto px-6 lg:px-0 py-2 lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)]">
+          <label class="sm:hidden relative block my-3"><i data-lucide="search" class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i><span class="sr-only">Search</span><input id="q2" type="search" placeholder="Search products…" class="w-full h-11 rounded-full bg-soft pl-10 pr-4 outline-none"></label>
+
+          <details class="fgroup border-b border-soft py-4" open><summary class="flex items-center justify-between font-extrabold text-[12px] tracking-[1.2px] uppercase">Category <i data-lucide="chevron-down" class="chev w-4 h-4 transition-transform"></i></summary><div id="fCat" class="mt-2"></div></details>
+          <details class="fgroup border-b border-soft py-4" open><summary class="flex items-center justify-between font-extrabold text-[12px] tracking-[1.2px] uppercase">Style <i data-lucide="chevron-down" class="chev w-4 h-4 transition-transform"></i></summary><div id="fType" class="mt-2"></div></details>
+          <details class="fgroup border-b border-soft py-4" open><summary class="flex items-center justify-between font-extrabold text-[12px] tracking-[1.2px] uppercase">Age <i data-lucide="chevron-down" class="chev w-4 h-4 transition-transform"></i></summary><div id="fAge" class="mt-2"></div></details>
+          <details class="fgroup border-b border-soft py-4" open><summary class="flex items-center justify-between font-extrabold text-[12px] tracking-[1.2px] uppercase">Price <i data-lucide="chevron-down" class="chev w-4 h-4 transition-transform"></i></summary>
+            <div class="mt-5 px-1">
+              <div class="relative h-5"><div class="absolute top-[8px] inset-x-0 h-1 rounded bg-soft"></div><div id="track" class="absolute top-[8px] h-1 rounded bg-teal"></div>
+                <input id="pmin" type="range" aria-label="Minimum price"><input id="pmax" type="range" aria-label="Maximum price"></div>
+              <div class="flex items-center justify-between mt-4 text-[13px] font-bold"><span id="pminL"></span><span class="text-muted font-normal">to</span><span id="pmaxL"></span></div>
+            </div></details>
+          <div class="py-4"><label class="opt"><input id="fSale" type="checkbox"><span class="font-semibold">On sale only</span></label></div>
+        </div>
+        <div class="flex gap-3 p-5 border-t border-soft lg:border-0 lg:px-0">
+          <button id="clear" class="flex-1 rounded-full border border-ink/15 py-3 font-bold text-[13px] hover:bg-soft">Clear all</button>
+          <button id="apply" class="lg:hidden flex-1 rounded-full bg-teal text-white py-3 font-bold text-[13px]">Show <span id="applyN"></span> items</button>
+        </div>
+      </aside>
+
+      <!-- grid -->
+      <section aria-label="Products">
+        <div id="grid" class="grid grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-5"></div>
+        <div id="empty" class="hidden text-center py-20">
+          <div class="mx-auto w-16 h-16 rounded-full bg-soft grid place-items-center"><i data-lucide="search-x" class="w-7 h-7 text-muted"></i></div>
+          <h3 class="mt-4 text-[20px] font-extrabold">No products match</h3>
+          <p class="text-muted mt-1">Try removing a filter or widening the price range.</p>
+          <button id="clear2" class="mt-5 rounded-full bg-teal text-white font-bold px-6 py-3">Clear all filters</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="mt-10 bg-[#191919] text-white/75 pt-14 pb-10">
+  <div class="max-w-site mx-auto px-6">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-10 text-[13px]">
+      <div><h3 class="text-[11px] font-bold tracking-[1.5px] uppercase text-white mb-4">Contact Us</h3>
+        <a href="tel:+923340297893" class="block hover:text-white">+92 334 0297893</a>
+        <a href="mailto:info@bebetreasure.com" class="block mt-2.5 hover:text-white">info@bebetreasure.com</a></div>
+      <div><h3 class="text-[11px] font-bold tracking-[1.5px] uppercase text-white mb-4">Our Location</h3><p>Pakistan</p></div>
+      <div><h3 class="text-[11px] font-bold tracking-[1.5px] uppercase text-white mb-4">Follow Us</h3>
+        <a href="https://www.instagram.com/bebetreasure/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 hover:text-white"><i data-lucide="instagram" class="w-4 h-4"></i><span>@bebetreasure</span></a></div>
+    </div>
+    <div class="border-t border-white/10 mt-12 pt-8 text-center">
+      <p class="text-xl font-serif tracking-[2px] uppercase text-white">BEBE TREASURE</p>
+      <p class="mt-2 text-[11px] text-white/45">&copy; 2026 BEBE TREASURE. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+<a href="https://wa.me/923340297893" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-[#25D366] text-white shadow-lg grid place-items-center hover:scale-105 transition-transform">
+  <svg viewBox="0 0 32 32" class="w-6 h-6 fill-current" aria-hidden="true"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.54 1.75 6.52L3 29l6.65-1.74A12.95 12.95 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.6c-2.05 0-4.06-.55-5.82-1.6l-.42-.25-3.95 1.03 1.05-3.85-.27-.44A10.56 10.56 0 0 1 5.4 16c0-5.84 4.76-10.6 10.6-10.6S26.6 10.16 26.6 16 21.84 26.6 16 26.6z"/></svg>
+</a>
+
+<script>
+const $=s=>document.querySelector(s);
+const rs=n=>"Rs."+n.toLocaleString("en-PK");
+
+/* ---- product data: [slug, name, price, was, img, category, style, age] ---- */
+let P=[
+["little-boys-light-blue-denim-3-piece-set","Little Boys Light Blue Denim 3-Piece Set",3100,3480,"Knit-Green-Co-ord-Set-23-300x450.jpg","boys","Denim","2-4 years"],
+["baby-girl-pink-bow-top-flared-pants-set","Baby Girl Pink Bow Top & Flared Pants Set",2950,3300,"Knit-Green-Co-ord-Set-10-300x450.jpg","girls","Co-ord Sets","1-3 years"],
+["boys-nike-short-set","Boy’s Nike Active Short Set",2350,2650,"Nike-Set-5-300x450.jpg","boys","Sportswear","4-6 years"],
+["baby-girl-blue-floral-top-flared-pants-set","Baby Girl Blue Floral Top & Flared Pants Set",2750,3100,"Knit-Green-Co-ord-Set-13-300x450.jpg","girls","Co-ord Sets","1-3 years"],
+["boys-urban-tie-dye-t-shirt-denim-shorts-set","Boys Urban Tie-Dye T-Shirt & Denim Shorts Set",2200,2460,"Knit-Green-Co-ord-Set-18-1-300x450.jpg","boys","Denim","4-6 years"],
+["cute-purple-3-piece-skirt-net-top-set-for-baby-girls","Cute Purple 3-Piece Skirt & Net Top Set for Baby Girls",2750,3100,"Knit-Green-Co-ord-Set-16-300x450.jpg","girls","Dresses & Skirts","2-4 years"],
+["boys-denim-shorts-t-shirt-co-ord-set-blue","Boys Denim Shorts & T-Shirt Co-ord Set Blue",2250,2520,"Knit-Green-Co-ord-Set-25-300x450.jpg","boys","Denim","2-4 years"],
+["cute-black-white-checkered-dress-set-for-baby-girls","Cute Black & White Checkered Dress Set for Baby Girls",2550,2850,"Knit-Green-Co-ord-Set-11-300x450.jpg","girls","Dresses & Skirts","0-1 years"]
+].map(([slug,name,price,was,img,cat,type,age],i)=>({slug,name,price,was,img,cat,type,age,i}));
+/* if a products.json exists (from sync-products.mjs) use its photos for matching slugs */
+fetch("products.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{d.forEach(x=>{const p=P.find(y=>y.slug===x.slug);if(p&&x.img)p.img=x.img});render(false)}).catch(()=>{});
+
+/* ---- state ---- */
+const CATS={boys:"Boys Collection",girls:"Girls Collection"};
+const prices=P.map(p=>p.price),LO=Math.floor(Math.min(...prices)/50)*50,HI=Math.ceil(Math.max(...prices)/50)*50;
+const S={cat:new Set(),type:new Set(),age:new Set(),min:LO,max:HI,sale:false,q:"",sort:"featured"};
+
+/* read URL params so links from the homepage work */
+(()=>{const u=new URLSearchParams(location.search);
+  if(u.get("cat")&&CATS[u.get("cat")])S.cat.add(u.get("cat"));
+  if(u.get("sale"))S.sale=true;if(u.get("q"))S.q=u.get("q");})();
+
+const uniq=k=>[...new Set(P.map(p=>p[k]))];
+const AGES=["0-1 years","1-3 years","2-4 years","4-6 years"].filter(a=>P.some(p=>p.age===a));
+function group(el,key,vals,label){
+  $(el).innerHTML=vals.map(v=>`<label class="opt"><input type="checkbox" data-k="${key}" value="${v}"><span>${label?label(v):v}</span><span class="n" data-n="${key}:${v}"></span></label>`).join("")}
+group("#fCat","cat",Object.keys(CATS),v=>CATS[v].replace(" Collection",""));
+group("#fType","type",uniq("type"));
+group("#fAge","age",AGES);
+
+/* price slider */
+const pmin=$("#pmin"),pmax=$("#pmax");
+[pmin,pmax].forEach(r=>{r.min=LO;r.max=HI;r.step=50});pmin.value=S.min;pmax.value=S.max;
+function track(){const span=HI-LO,a=(S.min-LO)/span*100,b=(S.max-LO)/span*100;
+  $("#track").style.left=a+"%";$("#track").style.right=(100-b)+"%";$("#pminL").textContent=rs(S.min);$("#pmaxL").textContent=rs(S.max)}
+pmin.oninput=()=>{S.min=Math.min(+pmin.value,S.max-50);pmin.value=S.min;render()};
+pmax.oninput=()=>{S.max=Math.max(+pmax.value,S.min+50);pmax.value=S.max;render()};
+
+const off=p=>p.was>p.price?Math.round((1-p.price/p.was)*100):0;
+function match(p,skip){
+  if(skip!=="cat"&&S.cat.size&&!S.cat.has(p.cat))return false;
+  if(skip!=="type"&&S.type.size&&!S.type.has(p.type))return false;
+  if(skip!=="age"&&S.age.size&&!S.age.has(p.age))return false;
+  if(p.price<S.min||p.price>S.max)return false;
+  if(S.sale&&!off(p))return false;
+  if(S.q&&!p.name.toLowerCase().includes(S.q.toLowerCase()))return false;
+  return true}
+
+const card=(p,n)=>`<article class="pcard group bg-white rounded-[20px] p-2.5 sm:p-3 flex flex-col shadow-[0_6px_22px_-10px_rgba(31,42,48,.35)] ring-1 ring-ink/5 hover:-translate-y-1.5 hover:shadow-[0_18px_36px_-12px_rgba(31,42,48,.4)] transition-[transform,box-shadow] duration-300" style="--d:${Math.min(n*.04,.5)}s">
+<a href="https://bebetreasure.com/product/${p.slug}/" target="_blank" rel="noopener" class="block" aria-label="${p.name}"><div class="relative aspect-[4/5] rounded-[14px] overflow-hidden bg-gradient-to-b from-[#F4F4F4] to-[#E3E3E3]">
+<img src="${p.img}" alt="${p.name}" loading="lazy" class="absolute inset-0 w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-110">
+${off(p)?`<span class="absolute top-2.5 left-2.5 rounded-full bg-[#E5322D] text-white text-[11px] font-extrabold px-2.5 py-1 shadow-sm">-${off(p)}%</span>`:""}
+<span class="absolute bottom-2.5 left-2.5 rounded-full bg-white/90 backdrop-blur text-[10px] font-extrabold tracking-[1px] uppercase px-2.5 py-1">${p.cat==="boys"?"Boys":"Girls"}</span></div></a>
+<div class="flex flex-col flex-1 px-1 sm:px-1.5 pt-3 pb-1">
+<p class="text-[10px] font-extrabold tracking-[1.2px] uppercase text-amber">${p.type} · ${p.age}</p>
+<h3 class="mt-1 text-[14px] sm:text-[15px] font-semibold leading-snug line-clamp-2 min-h-[2.6em]">${p.name}</h3>
+<div class="mt-2 mb-3 flex items-baseline flex-wrap gap-x-2"><span class="text-[17px] font-extrabold text-teal">${rs(p.price)}</span>${off(p)?`<s class="text-[12px] text-muted">${rs(p.was)}</s>`:""}</div>
+<button data-add class="mt-auto w-full inline-flex items-center justify-center gap-2 rounded-full bg-teal text-white text-[13px] font-bold py-2.5 hover:bg-ink active:scale-[.97] transition-all" aria-label="Add ${p.name} to cart"><i data-lucide="shopping-bag" class="w-4 h-4"></i>Add to cart</button></div></article>`;
+
+const sorts={featured:(a,b)=>a.i-b.i,low:(a,b)=>a.price-b.price,high:(a,b)=>b.price-a.price,disc:(a,b)=>off(b)-off(a),az:(a,b)=>a.name.localeCompare(b.name)};
+
+function render(sync=true){
+  const list=P.filter(p=>match(p)).sort(sorts[S.sort]);
+  $("#grid").innerHTML=list.map(card).join("");
+  $("#empty").classList.toggle("hidden",list.length>0);
+  $("#count").innerHTML=`<b class="text-ink">${list.length}</b> of ${P.length} products`;
+  $("#applyN").textContent=list.length;
+  /* live counts next to every option (counted with the other filters applied) */
+  document.querySelectorAll("[data-n]").forEach(el=>{const [k,v]=el.dataset.n.split(":");el.textContent=P.filter(p=>p[k]===v&&match(p,k)).length});
+  document.querySelectorAll(".opt input[data-k]").forEach(i=>i.checked=S[i.dataset.k].has(i.value));
+  $("#fSale").checked=S.sale;pmin.value=S.min;pmax.value=S.max;track();
+  if(document.activeElement!==$("#q"))$("#q").value=S.q;if(document.activeElement!==$("#q2"))$("#q2").value=S.q;
+  $("#sort").value=S.sort;
+  /* title */
+  const one=S.cat.size===1?[...S.cat][0]:null;
+  $("#pageTitle").textContent=one?CATS[one]:S.sale&&!S.cat.size?"On Sale":"Shop All";
+  $("#crumb").textContent=$("#pageTitle").textContent;
+  /* chips */
+  const chips=[];
+  S.cat.forEach(v=>chips.push(["cat",v,CATS[v]]));S.type.forEach(v=>chips.push(["type",v,v]));S.age.forEach(v=>chips.push(["age",v,v]));
+  if(S.min>LO||S.max<HI)chips.push(["price","",`${rs(S.min)} – ${rs(S.max)}`]);
+  if(S.sale)chips.push(["sale","","On sale"]);if(S.q)chips.push(["q","",`“${S.q}”`]);
+  $("#chips").innerHTML=chips.length?chips.map(([k,v,l])=>`<button class="chip" data-chip="${k}" data-v="${v}" aria-label="Remove filter ${l}">${l}<i data-lucide="x" class="w-3.5 h-3.5"></i></button>`).join("")+`<button id="clear3" class="text-[12px] font-bold text-muted underline ml-1">Clear all</button>`:"";
+  const fb=$("#fBadge");fb.textContent=chips.length;fb.classList.toggle("hidden",!chips.length);fb.classList.toggle("grid",!!chips.length);
+  /* keep URL shareable */
+  if(sync){const u=new URLSearchParams();if(S.cat.size===1)u.set("cat",[...S.cat][0]);if(S.sale)u.set("sale","1");if(S.q)u.set("q",S.q);
+    history.replaceState(null,"",location.pathname+(u.toString()?"?"+u:""))}
+  if(window.lucide)lucide.createIcons();
+}
+function clearAll(){S.cat.clear();S.type.clear();S.age.clear();S.min=LO;S.max=HI;S.sale=false;S.q="";render()}
+
+/* events */
+document.addEventListener("change",e=>{const i=e.target.closest(".opt input[data-k]");if(i){const s=S[i.dataset.k];i.checked?s.add(i.value):s.delete(i.value);render()}});
+$("#fSale").onchange=e=>{S.sale=e.target.checked;render()};
+$("#sort").onchange=e=>{S.sort=e.target.value;render()};
+["#q","#q2"].forEach(s=>$(s).addEventListener("input",e=>{S.q=e.target.value.trim();render()}));
+$("#chips").addEventListener("click",e=>{
+  if(e.target.closest("#clear3"))return clearAll();
+  const c=e.target.closest("[data-chip]");if(!c)return;const k=c.dataset.chip,v=c.dataset.v;
+  if(k==="price"){S.min=LO;S.max=HI}else if(k==="sale")S.sale=false;else if(k==="q")S.q="";else S[k].delete(v);render()});
+$("#clear").onclick=clearAll;$("#clear2").onclick=clearAll;
+$("#grid").addEventListener("click",e=>{if(!e.target.closest("[data-add]"))return;const c=$("#cartCount");c.textContent=+c.textContent+1;c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")});
+
+/* mobile filter panel */
+const fp=$("#fpanel"),sc2=$("#scrim2");
+const setF=o=>{fp.classList.toggle("open",o);sc2.classList.toggle("open",o);document.body.classList.toggle("overflow-hidden",o)};
+$("#openFilters").onclick=()=>setF(true);$("#closeFilters").onclick=()=>setF(false);$("#apply").onclick=()=>setF(false);sc2.onclick=()=>setF(false);
+
+/* header / menu / marquee */
+const hdr=$("#hdr");addEventListener("scroll",()=>hdr.classList.toggle("sc",scrollY>40),{passive:true});
+const drawer=$("#drawer"),scrim=$("#scrim"),mb=$("#menuBtn");
+const setM=o=>{drawer.classList.toggle("open",o);scrim.classList.toggle("open",o);drawer.toggleAttribute("inert",!o);drawer.setAttribute("aria-hidden",!o);mb.setAttribute("aria-expanded",o);document.body.classList.toggle("overflow-hidden",o)};
+mb.onclick=()=>setM(mb.getAttribute("aria-expanded")!=="true");scrim.onclick=()=>setM(false);$("#drawerClose").onclick=()=>setM(false);
+addEventListener("keydown",e=>{if(e.key==="Escape"){setM(false);setF(false)}});
+const ann=[["New Arrivals Live","SHOP NOW"],["Selling Fast","Browse New In"]];
+const seq=Array.from({length:4},()=>ann).flat().map(([t,b])=>`<span class="flex items-center shrink-0"><i data-lucide="sparkles" class="w-4 h-4 mr-2"></i><span class="text-[13px] font-bold tracking-wide">${t}</span><a href="shop.html" class="ml-3 rounded-full border border-white/70 px-3.5 py-1 text-[11px] font-bold tracking-[1.2px] uppercase hover:bg-white hover:text-infant transition-colors">${b}</a><i data-lucide="sparkle" class="w-3.5 h-3.5 mx-9 opacity-40"></i></span>`).join("");
+$("#marq").innerHTML=seq+seq;$("#annClose").onclick=()=>$("#ann").remove();
+render();
+</script>
+</body>
+</html>
