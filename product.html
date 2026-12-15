@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product | Bebe Treasure</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{teal:'#1D6468',ink:'#1F2A30',muted:'#55636B',soft:'#F3F4F6',amber:'#A2743A',secondary:'#E0528A'},borderRadius:{card:'16px'},maxWidth:{site:'1200px'}}}}
+</script>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;color:#1F2A30;background:#fff}
+a:focus-visible,button:focus-visible{outline:2px solid #1D6468;outline-offset:2px}
+.size-btn[aria-pressed="true"]{background:#1D6468;color:#fff;border-color:#1D6468}
+</style>
+<script src="assets/config.js"></script>
+<script src="assets/security.js"></script>
+<script src="assets/sanity.js"></script>
+<script src="assets/ui.js"></script>
+</head>
+<body>
+
+<div id="bt-top"></div>
+
+<main class="max-w-site mx-auto px-4 md:px-6 py-8 md:py-12">
+  <div id="notFound" class="hidden max-w-lg mx-auto text-center py-16">
+    <div class="mx-auto w-16 h-16 rounded-full bg-soft grid place-items-center"><i data-lucide="shirt" class="w-7 h-7 text-muted"></i></div>
+    <h1 class="mt-4 text-[26px] font-extrabold">Product not found</h1>
+    <p class="mt-2 text-muted">This outfit may have sold out or moved. Explore our current collection below.</p>
+    <a href="shop.html" class="inline-block mt-6 rounded-full bg-teal text-white font-bold px-7 py-3 hover:opacity-90">Browse all products</a>
+  </div>
+
+  <div id="prodView" class="hidden">
+    <nav class="text-[12px] text-muted mb-6 flex flex-wrap items-center gap-1.5" aria-label="Breadcrumb">
+      <a href="index.html" class="hover:text-ink">Home</a><span>/</span>
+      <a href="shop.html" class="hover:text-ink">Shop</a><span>/</span>
+      <a id="bcCat" href="shop.html" class="hover:text-ink"></a><span>/</span>
+      <span id="bcName" class="text-ink font-semibold"></span>
+    </nav>
+
+    <div class="grid md:grid-cols-2 gap-8 lg:gap-12 items-start">
+      <div>
+        <div class="relative aspect-[4/5] rounded-[22px] bg-gradient-to-b from-[#F4F4F4] to-[#E5E5E5] overflow-hidden">
+          <img id="mainImg" alt="" class="w-full h-full object-contain p-4">
+          <span id="discBadge" class="hidden absolute top-4 left-4 rounded-full bg-[#E5322D] text-white text-[12px] font-extrabold px-3 py-1"></span>
+        </div>
+        <div id="thumbs" class="flex gap-3 mt-3 overflow-x-auto pb-1"></div>
+      </div>
+
+      <div>
+        <p id="metaTag" class="text-[11px] font-extrabold tracking-[1.4px] uppercase text-amber"></p>
+        <h1 id="pName" class="mt-2 text-[26px] md:text-[34px] font-extrabold leading-tight"></h1>
+
+        <div class="mt-4 flex items-baseline gap-3">
+          <span id="pPrice" class="text-[28px] font-extrabold text-teal"></span>
+          <s id="pWas" class="hidden text-[16px] text-muted"></s>
+          <span id="pSave" class="hidden text-[12px] font-bold text-[#1B7F4B] bg-[#E3F3EA] px-2.5 py-0.5 rounded-full"></span>
+        </div>
+
+        <p id="pDesc" class="mt-5 text-[15px] leading-relaxed text-muted"></p>
+
+        <div class="mt-6">
+          <div class="flex items-center justify-between">
+            <span class="text-[12px] font-extrabold tracking-[1px] uppercase">Select Age / Size</span>
+            <a href="faq.html#size-guide" class="text-[12px] font-bold text-teal underline">Size guide</a>
+          </div>
+          <div id="sizeList" class="mt-2.5 flex flex-wrap gap-2" role="group" aria-label="Age or size"></div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <div class="inline-flex items-center border border-ink/15 rounded-full h-12 px-1">
+            <button id="qMinus" type="button" class="w-10 h-10 grid place-items-center rounded-full hover:bg-soft" aria-label="Decrease quantity"><i data-lucide="minus" class="w-4 h-4"></i></button>
+            <span id="qVal" class="w-8 text-center font-extrabold text-[15px]">1</span>
+            <button id="qPlus" type="button" class="w-10 h-10 grid place-items-center rounded-full hover:bg-soft" aria-label="Increase quantity"><i data-lucide="plus" class="w-4 h-4"></i></button>
+          </div>
+          <button id="addBtn" type="button" class="flex-1 min-w-[180px] h-12 rounded-full bg-teal text-white font-extrabold text-[14px] inline-flex items-center justify-center gap-2 hover:bg-ink transition-colors">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>Add to bag
+          </button>
+          <button id="wishBtn" type="button" class="w-12 h-12 rounded-full border border-ink/15 grid place-items-center hover:bg-soft" aria-label="Save to wishlist">
+            <i data-lucide="heart" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <button id="buyNowBtn" type="button" class="mt-3 w-full h-12 rounded-full border-2 border-teal text-teal font-extrabold text-[14px] hover:bg-teal hover:text-white transition-colors">
+          Buy now · Proceed to checkout
+        </button>
+
+        <div class="mt-7 border-t border-soft divide-y divide-soft">
+          <details class="py-3.5" open>
+            <summary class="font-bold text-[14px] cursor-pointer flex justify-between items-center">Fabric &amp; Care <i data-lucide="chevron-down" class="w-4 h-4"></i></summary>
+            <p id="pFabric" class="mt-2 text-[13px] text-muted leading-relaxed"></p>
+          </details>
+          <details class="py-3.5">
+            <summary class="font-bold text-[14px] cursor-pointer flex justify-between items-center">Delivery &amp; Exchange <i data-lucide="chevron-down" class="w-4 h-4"></i></summary>
+            <p class="mt-2 text-[13px] text-muted leading-relaxed">Free standard delivery above Rs. 4,999 (3–5 working days). Express delivery in 1–2 working days. 7-day unused exchange available across Pakistan.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <section class="mt-16 pt-10 border-t border-soft">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-[22px] font-extrabold">You may also like</h2>
+        <a href="shop.html" class="text-[13px] font-bold text-teal hover:underline">View all</a>
+      </div>
+      <div id="related" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+    </section>
+  </div>
+</main>
+
+<div id="bt-bottom"></div>
+
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const { esc, safeSlug, safeUrl, rs, off, Cart, Wishlist } = window.BT_SEC;
+
+  window.BT_UI.initLayout();
+
+  const slug = safeSlug(new URLSearchParams(location.search).get("slug"));
+  let currentProduct = null;
+  let selectedVariant = "";
+  let qty = 1;
+
+  function updateWishIcon() {
+    if (!currentProduct) return;
+    const wished = Wishlist.has(currentProduct.slug);
+    const icon = $("#wishBtn i");
+    if (icon) {
+      icon.className = `w-5 h-5 ${wished ? "text-secondary fill-secondary" : "text-ink"}`;
+    }
+    $("#wishBtn").setAttribute("aria-label", wished ? "Remove from wishlist" : "Save to wishlist");
+  }
+
+  function renderProduct(p, allProducts) {
+    if (!p) {
+      $("#prodView").classList.add("hidden");
+      $("#notFound").classList.remove("hidden");
+      if (window.lucide) window.lucide.createIcons();
+      return;
+    }
+    currentProduct = p;
+    document.title = `${p.name} | Bebe Treasure`;
+    $("#notFound").classList.add("hidden");
+    $("#prodView").classList.remove("hidden");
+
+    const catLabel = p.cat === "boys" ? "Boys Collection" : "Girls Collection";
+    $("#bcCat").textContent = catLabel;
+    $("#bcCat").href = "shop.html?cat=" + encodeURIComponent(p.cat);
+    $("#bcName").textContent = p.name;
+
+    const gallery = Array.isArray(p.gallery) && p.gallery.length ? p.gallery : [p.img];
+    $("#mainImg").src = safeUrl(gallery[0], "");
+    $("#mainImg").alt = p.name;
+
+    $("#thumbs").innerHTML = gallery.length > 1 ? gallery.map((src, idx) =>
+      `<button type="button" data-thumb="${esc(safeUrl(src, ""))}" class="w-16 h-20 rounded-xl bg-soft overflow-hidden border-2 ${idx === 0 ? "border-teal" : "border-transparent"} shrink-0"><img src="${esc(safeUrl(src, ""))}" alt="" class="w-full h-full object-contain p-1"></button>`
+    ).join("") : "";
+
+    const disc = off(p);
+    $("#discBadge").classList.toggle("hidden", !disc);
+    if (disc) $("#discBadge").textContent = `-${disc}%`;
+
+    $("#metaTag").textContent = `${p.type} · ${catLabel}`;
+    $("#pName").textContent = p.name;
+    $("#pPrice").textContent = rs(p.price);
+    $("#pWas").classList.toggle("hidden", !disc);
+    $("#pSave").classList.toggle("hidden", !disc);
+    if (disc) {
+      $("#pWas").textContent = rs(p.was);
+      $("#pSave").textContent = `Save ${rs(p.was - p.price)}`;
+    }
+    $("#pDesc").textContent = p.description;
+    $("#pFabric").textContent = `${p.fabric}. Machine wash cold with gentle detergent; tumble dry low.`;
+
+    const variants = Array.isArray(p.ages) && p.ages.length ? p.ages : [p.age || "1-3 years"];
+    if (!selectedVariant || !variants.includes(selectedVariant)) selectedVariant = variants[0];
+    $("#sizeList").innerHTML = variants.map((v) =>
+      `<button type="button" data-var="${esc(v)}" aria-pressed="${v === selectedVariant}" class="size-btn px-4 py-2 rounded-full border border-ink/15 text-[13px] font-bold hover:border-teal transition-colors">${esc(v)}</button>`
+    ).join("");
+
+    updateWishIcon();
+
+    const rel = (allProducts || []).filter((x) => x.slug !== p.slug).slice(0, 4);
+    $("#related").innerHTML = rel.map((r) => {
+      const rHref = "product.html?slug=" + encodeURIComponent(r.slug);
+      return `<a href="${rHref}" class="group block rounded-[16px] bg-white p-2.5 border border-soft hover:shadow-md transition-shadow">
+        <div class="aspect-[4/5] rounded-xl bg-soft overflow-hidden"><img src="${esc(safeUrl(r.img, ""))}" alt="${esc(r.name)}" loading="lazy" class="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform"></div>
+        <h3 class="mt-2.5 text-[13px] font-semibold line-clamp-2">${esc(r.name)}</h3>
+        <p class="mt-1 text-[15px] font-extrabold text-teal">${rs(r.price)}</p>
+      </a>`;
+    }).join("");
+
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  $("#thumbs").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-thumb]");
+    if (!b) return;
+    $("#mainImg").src = b.dataset.thumb;
+    $("#thumbs").querySelectorAll("button").forEach((el) => el.classList.toggle("border-teal", el === b));
+  });
+
+  $("#sizeList").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-var]");
+    if (!b) return;
+    selectedVariant = b.dataset.var;
+    $("#sizeList").querySelectorAll("button").forEach((el) => el.setAttribute("aria-pressed", String(el === b)));
+  });
+
+  $("#qMinus").onclick = () => { qty = Math.max(1, qty - 1); $("#qVal").textContent = qty; };
+  $("#qPlus").onclick = () => { qty = Math.min(10, qty + 1); $("#qVal").textContent = qty; };
+
+  $("#addBtn").onclick = () => {
+    if (!currentProduct) return;
+    Cart.add(currentProduct, selectedVariant, qty);
+    window.BT_UI.toast(`${currentProduct.name} (${selectedVariant}) added to bag`);
+    window.BT_UI.openCart();
+  };
+
+  $("#buyNowBtn").onclick = () => {
+    if (!currentProduct) return;
+    Cart.add(currentProduct, selectedVariant, qty);
+    location.href = "checkout.html";
+  };
+
+  $("#wishBtn").onclick = () => {
+    if (!currentProduct) return;
+    const added = Wishlist.toggle(currentProduct.slug);
+    updateWishIcon();
+    window.BT_UI.toast(added ? "Saved to wishlist" : "Removed from wishlist");
+  };
+
+  window.BT_SANITY.getProducts((fresh) => {
+    renderProduct(fresh.find((x) => x.slug === slug) || null, fresh);
+  }).then((list) => {
+    renderProduct(list.find((x) => x.slug === slug) || null, list);
+  });
+})();
+</script>
+</body>
+</html>

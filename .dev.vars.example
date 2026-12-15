@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local Cloudflare Pages testing (wrangler pages dev .)
+RESEND_API_KEY=re_your_resend_api_key
+MERCHANT_EMAIL=orders@bebetreasure.com
+FROM_EMAIL="Bebe Treasure <orders@bebetreasure.com>"
+SANITY_PROJECT_ID=your_sanity_project_id
+SANITY_DATASET=production

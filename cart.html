@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopping Bag | Bebe Treasure</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{teal:'#1D6468',ink:'#1F2A30',muted:'#55636B',soft:'#F3F4F6',amber:'#A2743A',secondary:'#E0528A'},borderRadius:{card:'16px'},maxWidth:{site:'1180px'}}}}
+</script>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;color:#1F2A30;background:#F7F8F8}
+a:focus-visible,button:focus-visible{outline:2px solid #1D6468;outline-offset:2px}
+</style>
+<script src="assets/config.js"></script>
+<script src="assets/security.js"></script>
+<script src="assets/sanity.js"></script>
+<script src="assets/ui.js"></script>
+</head>
+<body>
+
+<div id="bt-top"></div>
+
+<main class="max-w-site mx-auto px-4 md:px-6 py-8 md:py-12">
+  <h1 class="text-[28px] md:text-[34px] font-extrabold">Shopping Bag</h1>
+
+  <section id="emptyBag" class="hidden mt-8 bg-white rounded-[20px] p-10 text-center max-w-lg mx-auto border border-ink/5">
+    <div class="mx-auto w-16 h-16 rounded-full bg-soft grid place-items-center"><i data-lucide="shopping-bag" class="w-7 h-7 text-muted"></i></div>
+    <h2 class="mt-5 text-[22px] font-extrabold">Your bag is empty</h2>
+    <p class="mt-1 text-muted">Add something soft and playful to get started.</p>
+    <a href="shop.html" class="inline-block mt-6 rounded-full bg-teal text-white font-bold px-8 py-3.5 hover:opacity-90">Browse the shop</a>
+  </section>
+
+  <div id="bagGrid" class="hidden grid lg:grid-cols-[1fr_380px] gap-6 mt-6 items-start">
+    <section class="bg-white rounded-[20px] p-5 md:p-6 border border-ink/5">
+      <div id="freeBar" class="mb-5 p-4 rounded-xl bg-[#F1F8F8] text-teal"></div>
+      <ul id="bagList" class="divide-y divide-soft"></ul>
+    </section>
+
+    <aside class="bg-white rounded-[20px] p-5 md:p-6 border border-ink/5 lg:sticky lg:top-28">
+      <h2 class="text-[18px] font-extrabold mb-4">Order Summary</h2>
+      <dl class="space-y-2.5 text-[14px]">
+        <div class="flex justify-between"><dt class="text-muted">Subtotal</dt><dd id="cSub" class="font-bold"></dd></div>
+        <div id="cSaveRow" class="hidden flex justify-between text-[#1B7F4B]"><dt>You save</dt><dd id="cSave" class="font-bold"></dd></div>
+        <div class="flex justify-between"><dt class="text-muted">Standard delivery</dt><dd id="cShip" class="font-bold"></dd></div>
+        <div class="flex justify-between items-baseline pt-3 border-t border-soft"><dt class="text-[16px] font-extrabold">Estimated Total</dt><dd id="cTot" class="text-[22px] font-extrabold text-teal"></dd></div>
+      </dl>
+      <a href="checkout.html" class="mt-5 block text-center rounded-full bg-teal text-white font-extrabold text-[15px] py-3.5 hover:bg-ink transition-colors">Proceed to Checkout</a>
+      <a href="shop.html" class="mt-2.5 block text-center rounded-full border border-ink/15 font-bold text-[13px] py-3 hover:bg-soft">Continue shopping</a>
+    </aside>
+  </div>
+</main>
+
+<div id="bt-bottom"></div>
+
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const { esc, safeUrl, rs, Cart } = window.BT_SEC;
+  const cfg = window.BT_CONFIG;
+
+  window.BT_UI.initLayout();
+
+  function render() {
+    const items = Cart.get();
+    $("#emptyBag").classList.toggle("hidden", items.length > 0);
+    $("#bagGrid").classList.toggle("hidden", !items.length);
+    if (!items.length) {
+      if (window.lucide) window.lucide.createIcons();
+      return;
+    }
+
+    const sub = items.reduce((n, i) => n + i.price * i.qty, 0);
+    const was = items.reduce((n, i) => n + (i.was || i.price) * i.qty, 0);
+    const ship = sub >= cfg.FREE_OVER ? 0 : cfg.STD_FEE;
+    const left = Math.max(0, cfg.FREE_OVER - sub);
+    const pct = Math.min(100, Math.round((sub / cfg.FREE_OVER) * 100));
+
+    $("#freeBar").innerHTML = `
+      <p class="text-[13px] font-bold flex items-center gap-2"><i data-lucide="truck" class="w-4 h-4 shrink-0"></i><span>${left > 0 ? `Add ${rs(left)} more for free standard delivery` : "You unlocked free standard delivery!"}</span></p>
+      <div class="mt-2 h-2 rounded-full bg-[#D7E6E6] overflow-hidden"><div class="h-full bg-teal transition-all duration-300" style="width:${pct}%"></div></div>
+    `;
+
+    $("#bagList").innerHTML = items.map((i, idx) => `
+      <li class="py-4 flex gap-4 items-start">
+        <a href="product.html?slug=${encodeURIComponent(i.slug)}" class="w-20 h-24 rounded-xl bg-soft overflow-hidden shrink-0 grid place-items-center">
+          ${i.img ? `<img src="${esc(safeUrl(i.img, ""))}" alt="${esc(i.name)}" class="w-full h-full object-contain p-1.5">` : `<i data-lucide="shirt" class="w-6 h-6 text-muted"></i>`}
+        </a>
+        <div class="flex-1 min-w-0">
+          <a href="product.html?slug=${encodeURIComponent(i.slug)}" class="font-bold text-[15px] hover:text-teal">${esc(i.name)}</a>
+          <p class="text-[12px] text-muted mt-0.5">Age / Size: ${esc(i.variant)}</p>
+          <p class="text-[16px] font-extrabold text-teal mt-1">${rs(i.price * i.qty)} ${i.was > i.price ? `<s class="text-[12px] text-muted font-normal ml-1">${rs(i.was * i.qty)}</s>` : ""}</p>
+          <div class="mt-2.5 flex items-center gap-3">
+            <div class="inline-flex items-center border border-ink/15 rounded-full h-8">
+              <button type="button" data-q="${idx}" data-d="-1" class="w-8 h-8 grid place-items-center rounded-full hover:bg-soft" aria-label="Decrease quantity"><i data-lucide="minus" class="w-3.5 h-3.5"></i></button>
+              <span class="w-7 text-center font-bold text-[13px]">${i.qty}</span>
+              <button type="button" data-q="${idx}" data-d="1" class="w-8 h-8 grid place-items-center rounded-full hover:bg-soft" aria-label="Increase quantity"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+            </div>
+            <button type="button" data-rm="${idx}" class="text-[12px] text-muted underline hover:text-[#E5322D]">Remove</button>
+          </div>
+        </div>
+      </li>
+    `).join("");
+
+    $("#cSub").textContent = rs(sub);
+    $("#cSaveRow").classList.toggle("hidden", was <= sub);
+    $("#cSave").textContent = `- ${rs(was - sub)}`;
+    $("#cShip").textContent = ship === 0 ? "Free" : rs(ship);
+    $("#cTot").textContent = rs(sub + ship);
+
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  $("#bagList").addEventListener("click", (e) => {
+    const q = e.target.closest("[data-q]");
+    const rm = e.target.closest("[data-rm]");
+    if (q) Cart.updateQty(Number(q.dataset.q), Number(q.dataset.d));
+    else if (rm) Cart.remove(Number(rm.dataset.rm));
+  });
+
+  window.addEventListener("bt:cart", render);
+  render();
+})();
+</script>
+</body>
+</html>

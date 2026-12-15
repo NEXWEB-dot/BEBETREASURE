@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | Bebe Treasure</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{teal:'#1D6468',ink:'#1F2A30',muted:'#55636B',soft:'#F3F4F6',amber:'#A2743A',secondary:'#E0528A'},borderRadius:{card:'16px'},maxWidth:{site:'1180px'}}}}
+</script>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;color:#1F2A30;background:#F7F8F8}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #1D6468;outline-offset:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.fade{animation:fadeUp .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.popin{animation:pop .6s cubic-bezier(.34,1.56,.64,1) both}
+.card{background:#fff;border-radius:20px;box-shadow:0 6px 24px -14px rgba(31,42,48,.3);border:1px solid rgba(31,42,48,.05)}
+.field{position:relative}
+.field input,.field select,.field textarea{width:100%;height:52px;border:1.5px solid #D9DFE2;border-radius:12px;padding:20px 14px 6px;background:#fff;font-size:15px;transition:border-color .15s,box-shadow .15s;appearance:none}
+.field textarea{height:auto;min-height:84px;padding-top:24px;resize:vertical}
+.field label{position:absolute;left:15px;top:16px;font-size:14px;color:#6B7880;pointer-events:none;transition:all .15s;transform-origin:left}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#1D6468;box-shadow:0 0 0 3px rgba(29,100,104,.15);outline:none}
+.field input:not(:placeholder-shown)+label,.field input:focus+label,.field textarea:not(:placeholder-shown)+label,.field textarea:focus+label,.field select+label{top:7px;font-size:11px;font-weight:700;letter-spacing:.3px}
+.field.err input,.field.err select{border-color:#E5322D;box-shadow:0 0 0 3px rgba(229,50,45,.1)}
+.field .msg{display:none;color:#E5322D;font-size:12px;margin:4px 2px 0}.field.err .msg{display:block}
+.field select{padding-right:34px;cursor:pointer}
+.field .caret{position:absolute;right:14px;top:18px;pointer-events:none;color:#6B7880}
+.pick{display:flex;gap:12px;align-items:flex-start;border:1.5px solid #D9DFE2;border-radius:14px;padding:14px 16px;cursor:pointer;transition:all .15s;background:#fff}
+.pick:hover{border-color:#9FB9BA}
+.pick:has(input:checked){border-color:#1D6468;background:#F1F8F8;box-shadow:0 0 0 3px rgba(29,100,104,.1)}
+.pick input{appearance:none;width:20px;height:20px;border:1.6px solid #B9C2C7;border-radius:50%;margin-top:1px;flex:none;display:grid;place-items:center}
+.pick input:checked{border-color:#1D6468;background:#1D6468}.pick input:checked::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.step{width:28px;height:28px;border-radius:50%;background:#1D6468;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
+.qty button{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;transition:background .15s}.qty button:hover{background:#E6ECEC}
+@media (prefers-reduced-motion:reduce){.fade,.popin{animation:none!important}}
+</style>
+<script src="assets/config.js"></script>
+<script src="assets/security.js"></script>
+<script src="assets/sanity.js"></script>
+<script src="assets/ui.js"></script>
+</head>
+<body>
+
+<header class="bg-white border-b border-soft">
+  <div class="max-w-site mx-auto px-5 h-20 md:h-24 grid grid-cols-3 items-center">
+    <a href="cart.html" class="inline-flex items-center gap-1.5 text-[13px] font-bold text-muted hover:text-ink"><i data-lucide="arrow-left" class="w-4 h-4"></i><span class="hidden sm:inline">Back to bag</span></a>
+    <a href="index.html" class="justify-self-center" aria-label="Bebe Treasure home"><img src="https://bebetreasure.com/wp-content/uploads/2026/04/logo-final-3.png" alt="Bebe Treasure" class="h-14 md:h-[72px] w-auto"></a>
+    <p class="justify-self-end inline-flex items-center gap-1.5 text-[12px] font-bold text-teal"><i data-lucide="lock" class="w-4 h-4"></i><span class="hidden sm:inline">Secure checkout</span></p>
+  </div>
+</header>
+
+<main class="max-w-site mx-auto px-4 md:px-6 py-8 md:py-10">
+
+  <section id="emptyView" class="hidden card max-w-lg mx-auto text-center p-10 fade">
+    <div class="mx-auto w-16 h-16 rounded-full bg-soft grid place-items-center"><i data-lucide="shopping-bag" class="w-7 h-7 text-muted"></i></div>
+    <h1 class="mt-5 text-[24px] font-extrabold">Your bag is empty</h1>
+    <p class="text-muted mt-1">Add something soft and playful to get started.</p>
+    <a href="shop.html" class="inline-block mt-6 rounded-full bg-teal text-white font-bold px-8 py-3.5 hover:opacity-90">Browse the shop</a>
+  </section>
+
+  <div id="mainView" class="hidden">
+    <h1 class="text-[28px] md:text-[34px] font-extrabold leading-tight">Checkout</h1>
+    <p class="text-muted mt-1">Cash on Delivery orders are confirmed via email; Bank Transfer &amp; Online Pay are completed on WhatsApp.</p>
+
+    <div id="apiErr" class="hidden mt-4 rounded-xl bg-[#FDECEC] border border-[#E5322D]/30 text-[#B42318] px-4 py-3 text-[13px] font-semibold" role="alert"></div>
+
+    <div class="grid lg:grid-cols-[1fr_420px] gap-6 lg:gap-8 mt-7 items-start">
+      <form id="form" class="space-y-5" novalidate autocomplete="on">
+        <input type="text" name="hp" id="hp" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+
+        <section class="card p-5 md:p-7 fade">
+          <div class="flex items-center gap-3 mb-5"><span class="step">1</span><h2 class="text-[18px] font-extrabold">Contact</h2></div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="field"><input id="name" name="name" autocomplete="name" placeholder=" " required><label for="name">Full name</label><p class="msg">Please enter your name</p></div>
+            <div class="field"><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder=" " required><label for="phone">Phone (03XX XXXXXXX)</label><p class="msg">Enter a valid Pakistani mobile number</p></div>
+            <div class="field sm:col-span-2"><input id="email" name="email" type="email" autocomplete="email" placeholder=" "><label for="email">Email (optional)</label><p class="msg">Enter a valid email address</p></div>
+          </div>
+        </section>
+
+        <section class="card p-5 md:p-7 fade" style="animation-delay:.06s">
+          <div class="flex items-center gap-3 mb-5"><span class="step">2</span><h2 class="text-[18px] font-extrabold">Delivery address</h2></div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="field sm:col-span-2"><input id="addr" name="addr" autocomplete="street-address" placeholder=" " required><label for="addr">Street address, house / flat no.</label><p class="msg">Please enter your address</p></div>
+            <div class="field"><input id="city" name="city" autocomplete="address-level2" placeholder=" " required><label for="city">City</label><p class="msg">Please enter your city</p></div>
+            <div class="field"><select id="prov" name="prov" required><option value=""></option><option>Punjab</option><option>Sindh</option><option>Khyber Pakhtunkhwa</option><option>Balochistan</option><option>Islamabad Capital Territory</option><option>Azad Kashmir</option><option>Gilgit-Baltistan</option></select><label for="prov">Province</label><i data-lucide="chevron-down" class="caret w-4 h-4"></i><p class="msg">Please choose a province</p></div>
+            <div class="field"><input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" placeholder=" "><label for="zip">Postal code (optional)</label></div>
+            <div class="field sm:col-span-2"><textarea id="note" name="note" placeholder=" "></textarea><label for="note">Order note (optional)</label></div>
+          </div>
+        </section>
+
+        <section class="card p-5 md:p-7 fade" style="animation-delay:.12s">
+          <div class="flex items-center gap-3 mb-5"><span class="step">3</span><h2 class="text-[18px] font-extrabold">Delivery method</h2></div>
+          <div class="grid sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Delivery method">
+            <label class="pick"><input type="radio" name="ship" value="standard" checked><span><b class="block">Standard</b><span class="text-muted text-[13px]">3 to 5 working days</span><b id="stdPrice" class="block mt-1 text-teal"></b></span></label>
+            <label class="pick"><input type="radio" name="ship" value="express"><span><b class="block">Express</b><span class="text-muted text-[13px]">1 to 2 working days</span><b id="expPrice" class="block mt-1 text-teal"></b></span></label>
+          </div>
+        </section>
+
+        <section class="card p-5 md:p-7 fade" style="animation-delay:.18s">
+          <div class="flex items-center gap-3 mb-5"><span class="step">4</span><h2 class="text-[18px] font-extrabold">Payment</h2></div>
+          <div class="space-y-3" role="radiogroup" aria-label="Payment method">
+            <label class="pick"><input type="radio" name="pay" value="cod" checked><span class="flex-1"><b class="block">Cash on delivery (COD)</b><span class="text-muted text-[13px]">Pay in cash when your parcel arrives. Order confirmation sent via email.</span></span><i data-lucide="banknote" class="w-6 h-6 text-teal"></i></label>
+            <label class="pick"><input type="radio" name="pay" value="bank"><span class="flex-1"><b class="block">Bank transfer / Online pay (WhatsApp)</b><span class="text-muted text-[13px]">Complete your bank or mobile wallet transfer directly with our team on WhatsApp.</span></span><i data-lucide="smartphone" class="w-6 h-6 text-teal"></i></label>
+          </div>
+          <p class="mt-4 text-[12px] text-muted flex items-start gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-teal shrink-0 mt-0.5"></i>No card details are collected on this page.</p>
+        </section>
+
+        <button id="place" type="submit" class="lg:hidden w-full rounded-full bg-teal text-white font-extrabold text-[16px] py-4 shadow-lg hover:bg-ink transition-colors disabled:opacity-60">Place order · <span class="tot"></span></button>
+      </form>
+
+      <aside class="card p-5 md:p-6 lg:sticky lg:top-6 fade" style="animation-delay:.1s" aria-label="Order summary">
+        <h2 class="text-[18px] font-extrabold mb-4">Order summary</h2>
+        <ul id="items" class="divide-y divide-soft -mx-1"></ul>
+        <dl class="mt-4 pt-4 border-t border-soft space-y-2.5 text-[14px]">
+          <div class="flex justify-between"><dt class="text-muted">Subtotal</dt><dd id="sub" class="font-semibold"></dd></div>
+          <div id="saveRow" class="flex justify-between text-[#1B7F4B]"><dt>You save</dt><dd id="save" class="font-semibold"></dd></div>
+          <div class="flex justify-between"><dt class="text-muted">Delivery</dt><dd id="ship" class="font-semibold"></dd></div>
+          <div class="flex justify-between items-baseline pt-3 border-t border-soft"><dt class="text-[16px] font-extrabold">Total</dt><dd class="text-[24px] font-extrabold text-teal tot"></dd></div>
+        </dl>
+        <p id="freeHint" class="mt-4 rounded-xl bg-[#F1F8F8] text-teal text-[13px] font-semibold px-4 py-3 flex items-center gap-2"><i data-lucide="truck" class="w-4 h-4 shrink-0"></i><span></span></p>
+        <button id="place2" type="button" class="hidden lg:block w-full mt-5 rounded-full bg-teal text-white font-extrabold text-[16px] py-4 hover:bg-ink transition-colors disabled:opacity-60">Place order</button>
+      </aside>
+    </div>
+  </div>
+
+  <section id="doneView" class="hidden max-w-xl mx-auto">
+    <div class="card p-8 md:p-10 text-center">
+      <div class="popin mx-auto w-20 h-20 rounded-full bg-[#E3F3EA] grid place-items-center"><i data-lucide="check" class="w-10 h-10 text-[#1B7F4B]"></i></div>
+      <h1 class="mt-6 text-[28px] font-extrabold">Thank you, <span id="dName"></span>!</h1>
+      <p id="dSub" class="text-muted mt-2"></p>
+      <div class="mt-6 text-left rounded-2xl bg-soft p-5 space-y-2 text-[14px]" id="dBox"></div>
+      <div class="mt-7 flex flex-col sm:flex-row gap-3 justify-center">
+        <a id="wa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] text-white font-bold px-6 py-3.5 hover:opacity-90"><i data-lucide="message-circle" class="w-5 h-5"></i><span id="waLbl">Confirm on WhatsApp</span></a>
+        <a href="orders.html" class="inline-flex items-center justify-center rounded-full border border-ink/15 font-bold px-6 py-3.5 hover:bg-soft">View My Orders</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="py-8 text-center text-[12px] text-muted">&copy; 2026 BEBE TREASURE · Free delivery above Rs. 4,999 · <a class="underline" href="tel:+923340297893">+92 334 0297893</a> · <a class="underline" href="policies.html#returns">Returns</a></footer>
+
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+  const { esc, safeUrl, rs, Cart, Orders } = window.BT_SEC;
+  const cfg = window.BT_CONFIG;
+
+  let items = Cart.get();
+  let total = 0;
+
+  const shipFee = (sub) => {
+    const m = document.querySelector("[name=ship]:checked").value;
+    if (m === "express") return sub >= cfg.FREE_OVER ? cfg.EXP_FEE - cfg.STD_FEE : cfg.EXP_FEE;
+    return sub >= cfg.FREE_OVER ? 0 : cfg.STD_FEE;
+  };
+
+  function paint() {
+    items = Cart.get();
+    $("#emptyView").classList.toggle("hidden", items.length > 0);
+    $("#mainView").classList.toggle("hidden", !items.length);
+    if (!items.length) return window.lucide && window.lucide.createIcons();
+
+    const sub = items.reduce((n, i) => n + i.price * i.qty, 0);
+    const was = items.reduce((n, i) => n + (i.was || i.price) * i.qty, 0);
+    const fee = shipFee(sub);
+    total = sub + fee;
+
+    $("#items").innerHTML = items.map((i, k) => `<li class="flex gap-3 p-1 py-3.5">
+      <div class="relative w-[72px] h-[88px] rounded-xl bg-gradient-to-b from-[#F4F4F4] to-[#E3E3E3] overflow-hidden shrink-0">
+        ${i.img ? `<img src="${esc(safeUrl(i.img, ""))}" alt="${esc(i.name)}" class="w-full h-full object-contain p-1">` : ""}
+        <span class="absolute top-0 right-0 bg-ink text-white text-[11px] font-bold min-w-[20px] h-5 px-1 rounded-bl-lg grid place-items-center">${i.qty}</span>
+      </div>
+      <div class="flex-1 min-w-0">
+        <p class="font-semibold leading-snug line-clamp-2">${esc(i.name)}</p>
+        <p class="text-[11px] text-muted mt-0.5">Age / Size: ${esc(i.variant)}</p>
+        <p class="text-teal font-extrabold mt-0.5">${rs(i.price * i.qty)}${i.was > i.price ? ` <s class="text-muted font-normal text-[12px]">${rs(i.was * i.qty)}</s>` : ""}</p>
+        <div class="mt-1.5 flex items-center gap-2">
+          <div class="qty inline-flex items-center border border-ink/15 rounded-full">
+            <button type="button" data-q="${k}" data-d="-1" aria-label="Decrease quantity"><i data-lucide="minus" class="w-3.5 h-3.5"></i></button>
+            <span class="w-6 text-center font-bold text-[13px]">${i.qty}</span>
+            <button type="button" data-q="${k}" data-d="1" aria-label="Increase quantity"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+          </div>
+          <button type="button" data-rm="${k}" class="text-[12px] text-muted underline hover:text-[#E5322D]">Remove</button>
+        </div>
+      </div>
+    </li>`).join("");
+
+    $("#sub").textContent = rs(sub);
+    $("#save").textContent = "- " + rs(was - sub);
+    $("#saveRow").classList.toggle("hidden", was <= sub);
+    $("#ship").textContent = fee === 0 ? "Free" : rs(fee);
+    $$(".tot").forEach((e) => (e.textContent = rs(total)));
+    $("#stdPrice").textContent = sub >= cfg.FREE_OVER ? "Free" : rs(cfg.STD_FEE);
+    $("#expPrice").textContent = rs(sub >= cfg.FREE_OVER ? cfg.EXP_FEE - cfg.STD_FEE : cfg.EXP_FEE);
+    const left = cfg.FREE_OVER - sub;
+    $("#freeHint span").textContent = left > 0 ? `Add ${rs(left)} more for free standard delivery` : "You have free standard delivery";
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  $("#items").addEventListener("click", (e) => {
+    const q = e.target.closest("[data-q]");
+    const r = e.target.closest("[data-rm]");
+    if (q) Cart.updateQty(Number(q.dataset.q), Number(q.dataset.d));
+    else if (r) Cart.remove(Number(r.dataset.rm));
+    else return;
+    paint();
+  });
+  $$("[name=ship]").forEach((r) => (r.onchange = paint));
+
+  const rules = {
+    name: (v) => v.trim().length >= 2,
+    phone: (v) => /^(\+92|0092|92|0)?3\d{9}$/.test(v.replace(/[\s-]/g, "")),
+    email: (v) => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+    addr: (v) => v.trim().length >= 6,
+    city: (v) => v.trim().length >= 2,
+    prov: (v) => !!v
+  };
+  const check = (id) => {
+    const el = $("#" + id);
+    const ok = rules[id](el.value);
+    el.closest(".field").classList.toggle("err", !ok);
+    return ok;
+  };
+  Object.keys(rules).forEach((id) => {
+    $("#" + id).addEventListener("blur", () => check(id));
+    $("#" + id).addEventListener("input", () => {
+      if ($("#" + id).closest(".field").classList.contains("err")) check(id);
+    });
+  });
+
+  function setLoading(busy) {
+    ["#place", "#place2"].forEach((sel) => {
+      const btn = $(sel);
+      if (btn) btn.disabled = busy;
+    });
+    if ($("#place2")) $("#place2").textContent = busy ? "Placing order…" : "Place order";
+  }
+
+  function showDone(order, f, shipL, payL) {
+    $("#dName").textContent = esc(f.name.trim().split(" ")[0]);
+    $("#dSub").innerHTML = f.pay === "cod"
+      ? `Your COD order <b class="text-ink">${esc(order.no)}</b> has been submitted and our team has been notified via email.`
+      : `Your order <b class="text-ink">${esc(order.no)}</b> is ready. Please tap below to complete payment on WhatsApp.`;
+    const row = (a, b) => `<div class="flex justify-between gap-4"><span class="text-muted">${esc(a)}</span><b class="text-right">${esc(b)}</b></div>`;
+    $("#dBox").innerHTML =
+      row("Items", order.items.reduce((n, i) => n + i.qty, 0)) +
+      row("Delivery", `${shipL} · ${f.city}`) +
+      row("Payment", payL) +
+      row("Total", rs(order.total));
+    const lines = order.items.map((i) => `${i.qty} x ${i.name} (${i.variant}) - ${rs(i.price * i.qty)}`);
+    const msg = `Hi Bebe Treasure, I placed order ${order.no}.\n${lines.join("\n")}\nDelivery: ${shipL} - ${f.addr}, ${f.city}, ${f.prov}\nPayment: ${payL}\nTotal: ${rs(order.total)}\nName: ${f.name} | Phone: ${f.phone}`;
+    $("#wa").href = `https://wa.me/${cfg.WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    $("#waLbl").textContent = f.pay === "cod" ? "Message us on WhatsApp" : "Pay & Confirm on WhatsApp";
+    Cart.clear();
+    $("#mainView").classList.add("hidden");
+    $("#doneView").classList.remove("hidden");
+    scrollTo({ top: 0, behavior: "smooth" });
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  async function place(e) {
+    if (e) e.preventDefault();
+    $("#apiErr").classList.add("hidden");
+    const bad = Object.keys(rules).filter((id) => !check(id));
+    if (bad.length) {
+      const el = $("#" + bad[0]);
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.focus();
+      return;
+    }
+
+    const f = Object.fromEntries(new FormData($("#form")));
+    const sub = items.reduce((n, i) => n + i.price * i.qty, 0);
+    const fee = shipFee(sub);
+    const shipL = f.ship === "express" ? "Express" : "Standard";
+    const payL = f.pay === "cod" ? "Cash on delivery" : "Bank transfer / Online pay";
+
+    if (f.pay === "cod") {
+      setLoading(true);
+      try {
+        const res = await fetch("/api/order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            customer: { name: f.name, phone: f.phone, email: f.email, addr: f.addr, city: f.city, prov: f.prov, note: f.note },
+            ship: f.ship,
+            pay: "cod",
+            items: items.map((i) => ({ slug: i.slug, variant: i.variant, qty: i.qty })),
+            hp: f.hp || ""
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || "Unable to submit COD order right now. Please try again or confirm via WhatsApp.");
+        }
+        const order = {
+          no: data.orderNo,
+          date: new Date().toISOString(),
+          customer: { name: f.name, phone: f.phone, city: f.city, prov: f.prov },
+          ship: shipL,
+          pay: payL,
+          items,
+          subtotal: data.subtotal,
+          delivery: data.delivery,
+          total: data.total
+        };
+        Orders.add(order);
+        showDone(order, f, shipL, payL);
+      } catch (err) {
+        $("#apiErr").textContent = err.message;
+        $("#apiErr").classList.remove("hidden");
+        $("#apiErr").scrollIntoView({ behavior: "smooth", block: "center" });
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
+
+    const no = "BT-" + Date.now().toString(36).toUpperCase().slice(-6);
+    const order = {
+      no,
+      date: new Date().toISOString(),
+      customer: { name: f.name, phone: f.phone, city: f.city, prov: f.prov },
+      ship: shipL,
+      pay: payL,
+      items,
+      subtotal: sub,
+      delivery: fee,
+      total
+    };
+    Orders.add(order);
+    showDone(order, f, shipL, payL);
+  }
+
+  $("#form").addEventListener("submit", place);
+  $("#place2").onclick = () => place();
+  addEventListener("pageshow", paint);
+  paint();
+})();
+</script>
+</body>
+</html>

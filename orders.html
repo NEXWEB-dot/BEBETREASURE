@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Orders | Bebe Treasure</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{teal:'#1D6468',ink:'#1F2A30',muted:'#55636B',soft:'#F3F4F6',amber:'#A2743A',secondary:'#E0528A'},borderRadius:{card:'16px'},maxWidth:{site:'1040px'}}}}
+</script>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;color:#1F2A30;background:#F7F8F8}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #1D6468;outline-offset:2px}
+</style>
+<script src="assets/config.js"></script>
+<script src="assets/security.js"></script>
+<script src="assets/sanity.js"></script>
+<script src="assets/ui.js"></script>
+</head>
+<body>
+
+<div id="bt-top"></div>
+
+<main class="max-w-site mx-auto px-4 md:px-6 py-8 md:py-12">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-[28px] md:text-[34px] font-extrabold">My Orders</h1>
+      <p class="text-muted mt-1">Orders placed from this browser. Tap WhatsApp on any order to check live delivery status.</p>
+    </div>
+    <label class="relative w-full sm:w-64">
+      <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+      <span class="sr-only">Search by order number</span>
+      <input id="orderSearch" type="search" placeholder="Filter by Order ID (e.g. BT-)" class="w-full h-11 rounded-full bg-white border border-ink/15 pl-10 pr-4 text-[13px] outline-none focus:border-teal">
+    </label>
+  </div>
+
+  <div id="emptyOrders" class="hidden mt-8 bg-white rounded-[20px] p-10 text-center max-w-lg mx-auto border border-ink/5">
+    <div class="mx-auto w-16 h-16 rounded-full bg-soft grid place-items-center"><i data-lucide="package" class="w-7 h-7 text-muted"></i></div>
+    <h2 class="mt-4 text-[20px] font-extrabold">No orders yet</h2>
+    <p class="mt-1 text-muted">Once you place an order, it will appear here with quick reorder and status links.</p>
+    <a href="shop.html" class="inline-block mt-6 rounded-full bg-teal text-white font-bold px-7 py-3 hover:opacity-90">Start shopping</a>
+  </div>
+
+  <div id="ordersList" class="mt-6 space-y-4"></div>
+</main>
+
+<div id="bt-bottom"></div>
+
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const { esc, rs, Orders, Cart } = window.BT_SEC;
+  const cfg = window.BT_CONFIG;
+
+  window.BT_UI.initLayout();
+
+  function render() {
+    const q = ($("#orderSearch").value || "").trim().toLowerCase();
+    const all = Orders.get();
+    const list = q ? all.filter((o) => String(o.no || "").toLowerCase().includes(q)) : all;
+
+    $("#emptyOrders").classList.toggle("hidden", all.length > 0);
+    if (!all.length) {
+      $("#ordersList").innerHTML = "";
+      if (window.lucide) window.lucide.createIcons();
+      return;
+    }
+
+    if (!list.length) {
+      $("#ordersList").innerHTML = `<div class="bg-white rounded-[20px] p-8 text-center text-muted">No orders match “${esc(q)}”.</div>`;
+      return;
+    }
+
+    $("#ordersList").innerHTML = list.map((o, idx) => {
+      const dt = o.date ? new Date(o.date).toLocaleDateString("en-PK", { year: "numeric", month: "short", day: "numeric" }) : "";
+      const waMsg = encodeURIComponent(`Hi Bebe Treasure, I'd like to check the status of order ${o.no}.`);
+      return `<article class="bg-white rounded-[20px] p-5 md:p-6 border border-ink/5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-soft">
+          <div>
+            <span class="text-[11px] font-extrabold tracking-[1.2px] uppercase text-amber">${esc(o.pay || "Order")}</span>
+            <h2 class="text-[18px] font-extrabold text-ink">${esc(o.no)}</h2>
+            <p class="text-[12px] text-muted">${esc(dt)} · ${esc(o.ship || "Standard")} · ${esc(o.customer && o.customer.city ? o.customer.city : "")}</p>
+          </div>
+          <div class="text-right">
+            <span class="text-[12px] text-muted block">Total</span>
+            <span class="text-[20px] font-extrabold text-teal">${rs(o.total)}</span>
+          </div>
+        </div>
+        <ul class="py-3 space-y-1.5 text-[13px]">
+          ${(o.items || []).map((i) => `<li class="flex justify-between gap-4"><span>${i.qty} × ${esc(i.name)} <span class="text-muted">(${esc(i.variant || "Standard")})</span></span><span class="font-semibold">${rs(i.price * i.qty)}</span></li>`).join("")}
+        </ul>
+        <div class="pt-3 border-t border-soft flex flex-wrap gap-2.5">
+          <button type="button" data-reorder="${idx}" class="rounded-full bg-teal text-white font-bold text-[12px] px-4 py-2 hover:opacity-90">Reorder items</button>
+          <a href="https://wa.me/${esc(cfg.WHATSAPP)}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-ink/15 font-bold text-[12px] px-4 py-2 hover:bg-soft"><i data-lucide="message-circle" class="w-4 h-4 text-[#25D366]"></i>Check status on WhatsApp</a>
+        </div>
+      </article>`;
+    }).join("");
+
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  $("#ordersList").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-reorder]");
+    if (!btn) return;
+    const all = Orders.get();
+    const order = all[Number(btn.dataset.reorder)];
+    if (!order || !Array.isArray(order.items)) return;
+    order.items.forEach((i) => Cart.add(i, i.variant, i.qty));
+    window.BT_UI.toast("Items added back to your bag");
+    window.BT_UI.openCart();
+  });
+
+  $("#orderSearch").addEventListener("input", render);
+  render();
+})();
+</script>
+</body>
+</html>

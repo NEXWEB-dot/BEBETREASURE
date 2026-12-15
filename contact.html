@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Us | Bebe Treasure</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{teal:'#1D6468',ink:'#1F2A30',muted:'#55636B',soft:'#F3F4F6',amber:'#A2743A',secondary:'#E0528A'},maxWidth:{site:'1040px'}}}}
+</script>
+<style>body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;color:#1F2A30;background:#F7F8F8}</style>
+<script src="assets/config.js"></script>
+<script src="assets/security.js"></script>
+<script src="assets/sanity.js"></script>
+<script src="assets/ui.js"></script>
+</head>
+<body>
+<div id="bt-top"></div>
+
+<main class="max-w-site mx-auto px-4 md:px-6 py-10 md:py-14">
+  <div class="text-center max-w-xl mx-auto">
+    <h1 class="text-[30px] md:text-[40px] font-extrabold">Contact Us</h1>
+    <p class="mt-2 text-muted">Questions about sizing, an existing order, or bulk gifting? Send us a message or reach us on WhatsApp.</p>
+  </div>
+
+  <div class="grid md:grid-cols-[1fr_340px] gap-6 mt-10 items-start">
+    <form id="cForm" class="bg-white rounded-[20px] p-6 md:p-8 border border-ink/5 space-y-4">
+      <input type="text" name="hp" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+      <div id="cAlert" class="hidden rounded-xl px-4 py-3 text-[13px] font-semibold" role="alert"></div>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <label class="block"><span class="text-[12px] font-bold text-muted">Full Name *</span><input name="name" required class="mt-1 w-full h-11 rounded-xl border border-[#D9DFE2] px-3.5 focus:border-teal outline-none"></label>
+        <label class="block"><span class="text-[12px] font-bold text-muted">Phone</span><input name="phone" type="tel" placeholder="03XX XXXXXXX" class="mt-1 w-full h-11 rounded-xl border border-[#D9DFE2] px-3.5 focus:border-teal outline-none"></label>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <label class="block"><span class="text-[12px] font-bold text-muted">Email</span><input name="email" type="email" class="mt-1 w-full h-11 rounded-xl border border-[#D9DFE2] px-3.5 focus:border-teal outline-none"></label>
+        <label class="block"><span class="text-[12px] font-bold text-muted">Subject</span><input name="subject" placeholder="Order inquiry / Size help" class="mt-1 w-full h-11 rounded-xl border border-[#D9DFE2] px-3.5 focus:border-teal outline-none"></label>
+      </div>
+      <label class="block"><span class="text-[12px] font-bold text-muted">Message *</span><textarea name="message" required rows="4" class="mt-1 w-full rounded-xl border border-[#D9DFE2] p-3.5 focus:border-teal outline-none"></textarea></label>
+      <button id="cBtn" type="submit" class="rounded-full bg-teal text-white font-bold px-8 py-3.5 hover:bg-ink transition-colors disabled:opacity-60">Send Message</button>
+    </form>
+
+    <aside class="space-y-4">
+      <div class="bg-white rounded-[20px] p-6 border border-ink/5 space-y-4">
+        <h2 class="text-[17px] font-extrabold">Direct Channels</h2>
+        <a href="https://wa.me/923340297893" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-xl bg-[#F1F8F8] hover:bg-[#E4F2F2]">
+          <i data-lucide="message-circle" class="w-5 h-5 text-[#25D366]"></i>
+          <div><b class="block text-[13px]">WhatsApp</b><span class="text-[12px] text-muted">+92 334 0297893</span></div>
+        </a>
+        <a href="tel:+923340297893" class="flex items-center gap-3 p-3 rounded-xl bg-soft hover:bg-[#EAECEF]">
+          <i data-lucide="phone" class="w-5 h-5 text-teal"></i>
+          <div><b class="block text-[13px]">Call Us</b><span class="text-[12px] text-muted">+92 334 0297893</span></div>
+        </a>
+        <a href="mailto:info@bebetreasure.com" class="flex items-center gap-3 p-3 rounded-xl bg-soft hover:bg-[#EAECEF]">
+          <i data-lucide="mail" class="w-5 h-5 text-teal"></i>
+          <div><b class="block text-[13px]">Email</b><span class="text-[12px] text-muted">info@bebetreasure.com</span></div>
+        </a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div id="bt-bottom"></div>
+<script>
+(function () {
+  window.BT_UI.initLayout();
+  const form = document.getElementById("cForm");
+  const alertBox = document.getElementById("cAlert");
+  const btn = document.getElementById("cBtn");
+
+  function showAlert(msg, ok) {
+    alertBox.textContent = msg;
+    alertBox.className = `rounded-xl px-4 py-3 text-[13px] font-semibold ${ok ? "bg-[#E3F3EA] text-[#1B7F4B]" : "bg-[#FDECEC] text-[#B42318]"}`;
+    alertBox.classList.remove("hidden");
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    alertBox.classList.add("hidden");
+    const f = Object.fromEntries(new FormData(form));
+    btn.disabled = true;
+    btn.textContent = "Sending…";
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(f)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || "Could not send message. Please reach us on WhatsApp.");
+      form.reset();
+      showAlert("Thank you! Your message has been sent. We will reply shortly.", true);
+    } catch (err) {
+      showAlert(err.message, false);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Send Message";
+    }
+  });
+})();
+</script>
+</body>
+</html>
