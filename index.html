@@ -43,7 +43,7 @@ a:focus-visible,button:focus-visible{outline:2px solid rgb(var(--primary));outli
 <script src="assets/sanity.js"></script>
 <script src="assets/ui.js"></script>
 </head>
-<body class="bg-white">
+<body class="bg-white overflow-x-hidden">
 <div id="prog" class="fixed top-0 left-0 h-[3px] w-full bg-primary z-50" aria-hidden="true"></div>
 <span id="teddy" class="fixed top-[3px] left-0 z-50 text-lg leading-none pointer-events-none" aria-hidden="true"><i data-lucide="star" class="w-5 h-5 text-sun fill-sun"></i></span>
 
@@ -59,7 +59,7 @@ a:focus-visible,button:focus-visible{outline:2px solid rgb(var(--primary));outli
 
 <main class="max-w-site mx-auto px-4">
   <!-- category circles -->
-  <section id="cats" aria-label="Categories" class="flex flex-wrap justify-center gap-4 sm:gap-6 py-6"></section>
+  <section id="cats" aria-label="Categories" class="grid grid-cols-3 max-w-md mx-auto gap-4 py-6"></section>
 
   <!-- feature tile -->
   <section class="mt-2">
@@ -132,14 +132,10 @@ a:focus-visible,button:focus-visible{outline:2px solid rgb(var(--primary));outli
   const cats = [
     ["Boys Apparel", IMG.boys, "shop.html?cat=boys"],
     ["Girls Apparel", IMG.girls, "shop.html?cat=girls"],
-    ["Infant", IMG.infant, "shop.html?cat=infant"],
-    ["Accessories", IMG.acc, "shop.html?cat=accessories"],
-    ["Gift Sets", IMG.gifts, "shop.html?cat=gift-sets"],
-    ["New Arrival", IMG.newin, "shop.html?cat=new-arrival"],
-    ["Winter Collection", IMG.winter, "shop.html?cat=winter-collection"]
+    ["Accessories", IMG.acc, "shop.html?cat=accessories"]
   ];
   $("#cats").innerHTML = cats.map((c, i) =>
-    `<a href="${esc(c[2])}" class="w-[78px] sm:w-[92px] text-center group"><img src="${esc(c[1])}" alt="${esc(c[0])}" loading="lazy" class="aspect-square w-full rounded-full object-cover ${i % 2 ? "bg-secondary/15" : "bg-honey"} transition-transform group-hover:scale-105"><span class="block mt-1.5 text-[10px] font-extrabold tracking-[1px] uppercase leading-tight">${esc(c[0])}</span></a>`
+    `<a href="${esc(c[2])}" class="text-center group"><img src="${esc(c[1])}" alt="${esc(c[0])}" loading="lazy" class="aspect-square w-full rounded-full object-cover ${i % 2 ? "bg-secondary/15" : "bg-honey"} transition-transform group-hover:scale-105"><span class="block mt-1.5 text-[10px] font-extrabold tracking-[1px] uppercase leading-tight">${esc(c[0])}</span></a>`
   ).join("");
 
   let catalog = [];
