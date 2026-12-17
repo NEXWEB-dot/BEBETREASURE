@@ -6,27 +6,36 @@
   "use strict";
 
   const memCache = new Map();
-  const CACHE_PREFIX = "bt_sanity_cache_v1_";
+  const inFlight = new Map();
+  const CACHE_PREFIX = "bt_sanity_cache_v2_";
 
   const EMBEDDED_PRODUCTS = [
-    { slug: "little-boys-light-blue-denim-3-piece-set", name: "Little Boys Light Blue Denim 3-Piece Set", price: 3100, was: 3480, img: "Knit-Green-Co-ord-Set-23-300x450.jpg", gallery: ["Knit-Green-Co-ord-Set-23-300x450.jpg"], cat: "boys", type: "Denim", age: "2-4 years", ages: ["1-3 years", "2-4 years", "4-6 years"], inStock: true },
-    { slug: "baby-girl-pink-bow-top-flared-pants-set", name: "Baby Girl Pink Bow Top & Flared Pants Set", price: 2950, was: 3300, img: "Knit-Green-Co-ord-Set-10-300x450.jpg", gallery: ["Knit-Green-Co-ord-Set-10-300x450.jpg"], cat: "girls", type: "Co-ord Sets", age: "1-3 years", ages: ["0-1 years", "1-3 years", "2-4 years"], inStock: true },
-    { slug: "boys-nike-short-set", name: "Boy’s Nike Active Short Set", price: 2350, was: 2650, img: "Nike-Set-5-300x450.jpg", gallery: ["Nike-Set-5-300x450.jpg"], cat: "boys", type: "Sportswear", age: "4-6 years", ages: ["2-4 years", "4-6 years"], inStock: true },
-    { slug: "baby-girl-blue-floral-top-flared-pants-set", name: "Baby Girl Blue Floral Top & Flared Pants Set", price: 2750, was: 3100, img: "Knit-Green-Co-ord-Set-13-300x450.jpg", gallery: ["Knit-Green-Co-ord-Set-13-300x450.jpg"], cat: "girls", type: "Co-ord Sets", age: "1-3 years", ages: ["0-1 years", "1-3 years", "2-4 years"], inStock: true },
-    { slug: "boys-urban-tie-dye-t-shirt-denim-shorts-set", name: "Boys Urban Tie-Dye T-Shirt & Denim Shorts Set", price: 2200, was: 2460, img: "Knit-Green-Co-ord-Set-18-1-300x450.jpg", gallery: ["Knit-Green-Co-ord-Set-18-1-300x450.jpg"], cat: "boys", type: "Denim", age: "4-6 years", ages: ["2-4 years", "4-6 years"], inStock: true },
-    { slug: "cute-purple-3-piece-skirt-net-top-set-for-baby-girls", name: "Cute Purple 3-Piece Skirt & Net Top Set for Baby Girls", price: 2750, was: 3100, img: "Knit-Green-Co-ord-Set-16-300x450.jpg", gallery: ["Knit-Green-Co-ord-Set-16-300x450.jpg"], cat: "girls", type: "Dresses & Skirts", age: "2-4 years", ages: ["1-3 years", "2-4 years", "4-6 years"], inStock: true },
-    { slug: "boys-denim-shorts-t-shirt-co-ord-set-blue", name: "Boys Denim Shorts & T-Shirt Co-ord Set Blue", price: 2250, was: 2520, img: "Knit-Green-Co-ord-Set-25-300x450.jpg", gallery: ["Knit-Green-Co-ord-Set-25-300x450.jpg"], cat: "boys", type: "Denim", age: "2-4 years", ages: ["1-3 years", "2-4 years", "4-6 years"], inStock: true },
-    { slug: "cute-black-white-checkered-dress-set-for-baby-girls", name: "Cute Black & White Checkered Dress Set for Baby Girls", price: 2550, was: 2850, img: "Knit-Green-Co-ord-Set-11-300x450.jpg", gallery: ["Knit-Green-Co-ord-Set-11-300x450.jpg"], cat: "girls", type: "Dresses & Skirts", age: "0-1 years", ages: ["0-1 years", "1-3 years"], inStock: true }
+    { slug: "little-boys-light-blue-denim-3-piece-set", name: "Little Boys Light Blue Denim 3-Piece Set", price: 3100, was: 3480, img: "https://bebetreasure.com/wp-content/uploads/2026/07/Knit-Green-Co-ord-Set-23.jpg", gallery: ["https://bebetreasure.com/wp-content/uploads/2026/07/Knit-Green-Co-ord-Set-23.jpg"], cat: "boys", type: "Denim", age: "2-4 years", ages: ["1-3 years", "2-4 years", "4-6 years"], inStock: true },
+    { slug: "baby-girl-pink-bow-top-flared-pants-set", name: "Baby Girl Pink Bow Top & Flared Pants Set", price: 2950, was: 3300, img: "https://bebetreasure.com/wp-content/uploads/2026/07/Knit-Green-Co-ord-Set-10.jpg", gallery: ["https://bebetreasure.com/wp-content/uploads/2026/07/Knit-Green-Co-ord-Set-10.jpg"], cat: "girls", type: "Co-ord Sets", age: "1-3 years", ages: ["0-1 years", "1-3 years", "2-4 years"], inStock: true },
+    { slug: "boys-nike-short-set", name: "Boy’s Nike Active Short Set", price: 2350, was: 2650, img: "https://bebetreasure.com/wp-content/uploads/2026/04/Nike-Set-5.jpg", gallery: ["https://bebetreasure.com/wp-content/uploads/2026/04/Nike-Set-5.jpg"], cat: "boys", type: "Sportswear", age: "4-6 years", ages: ["2-4 years", "4-6 years"], inStock: true },
+    { slug: "baby-girl-blue-floral-top-flared-pants-set", name: "Baby Girl Blue Floral Top & Flared Pants Set", price: 2750, was: 3100, img: "https://bebetreasure.com/wp-content/uploads/2026/07/Knit-Green-Co-ord-Set-13.jpg", gallery: ["https://bebetreasure.com/wp-content/uploads/2026/07/Knit-Green-Co-ord-Set-13.jpg"], cat: "girls", type: "Co-ord Sets", age: "1-3 years", ages: ["0-1 years", "1-3 years", "2-4 years"], inStock: true },
+    { slug: "boys-urban-tie-dye-t-shirt-denim-shorts-set", name: "Boys Urban Tie-Dye T-Shirt & Denim Shorts Set", price: 2200, was: 2460, img: "https://bebetreasure.com/wp-content/uploads/2026/07/Knit-Green-Co-ord-Set-18-1.jpg", gallery: ["https://bebetreasure.com/wp-content/uploads/2026/07/Knit-Green-Co-ord-Set-18-1.jpg"], cat: "boys", type: "Denim", age: "4-6 years", ages: ["2-4 years", "4-6 years"], inStock: true },
+    { slug: "cute-purple-3-piece-skirt-net-top-set-for-baby-girls", name: "Cute Purple 3-Piece Skirt & Net Top Set for Baby Girls", price: 2750, was: 3100, img: "https://bebetreasure.com/wp-content/uploads/2026/07/Knit-Green-Co-ord-Set-16.jpg", gallery: ["https://bebetreasure.com/wp-content/uploads/2026/07/Knit-Green-Co-ord-Set-16.jpg"], cat: "girls", type: "Dresses & Skirts", age: "2-4 years", ages: ["1-3 years", "2-4 years", "4-6 years"], inStock: true },
+    { slug: "boys-denim-shorts-t-shirt-co-ord-set-blue", name: "Boys Denim Shorts & T-Shirt Co-ord Set Blue", price: 2250, was: 2520, img: "https://bebetreasure.com/wp-content/uploads/2026/07/Knit-Green-Co-ord-Set-25.jpg", gallery: ["https://bebetreasure.com/wp-content/uploads/2026/07/Knit-Green-Co-ord-Set-25.jpg"], cat: "boys", type: "Denim", age: "2-4 years", ages: ["1-3 years", "2-4 years", "4-6 years"], inStock: true },
+    { slug: "cute-black-white-checkered-dress-set-for-baby-girls", name: "Cute Black & White Checkered Dress Set for Baby Girls", price: 2550, was: 2850, img: "https://bebetreasure.com/wp-content/uploads/2026/07/Knit-Green-Co-ord-Set-11.jpg", gallery: ["https://bebetreasure.com/wp-content/uploads/2026/07/Knit-Green-Co-ord-Set-11.jpg"], cat: "girls", type: "Dresses & Skirts", age: "0-1 years", ages: ["0-1 years", "1-3 years"], inStock: true }
   ];
 
   function cfg() {
     return global.BT_CONFIG || {};
   }
 
+  function optimizeSanityImageUrl(url) {
+    if (!url || typeof url !== "string") return "";
+    if (url.includes("cdn.sanity.io/images/") && !url.includes("auto=format")) {
+      return url + (url.includes("?") ? "&" : "?") + "auto=format&fit=max&w=700&q=75";
+    }
+    return url;
+  }
+
   function imageUrl(img) {
     if (!img) return "";
-    if (typeof img === "string") return img;
-    if (img.asset && img.asset.url) return img.asset.url;
+    if (typeof img === "string") return optimizeSanityImageUrl(img);
+    if (img.asset && img.asset.url) return optimizeSanityImageUrl(img.asset.url);
     const ref = img.asset && img.asset._ref;
     const pid = cfg().SANITY_PROJECT_ID;
     const ds = cfg().SANITY_DATASET || "production";
@@ -36,7 +45,7 @@
         const ext = parts[parts.length - 1];
         const id = parts.slice(1, parts.length - 2).join("-");
         const dims = parts[parts.length - 2];
-        return `https://cdn.sanity.io/images/${encodeURIComponent(pid)}/${encodeURIComponent(ds)}/${id}-${dims}.${ext}?auto=format&fit=max&w=900`;
+        return `https://cdn.sanity.io/images/${encodeURIComponent(pid)}/${encodeURIComponent(ds)}/${id}-${dims}.${ext}?auto=format&fit=max&w=700&q=75`;
       }
     }
     return "";
@@ -50,13 +59,23 @@
     const gallery = rawGallery.map(imageUrl).filter(Boolean);
     if (mainImg && !gallery.includes(mainImg)) gallery.unshift(mainImg);
     const ages = Array.isArray(p.ages) && p.ages.length ? p.ages : [p.age || "1-3 years"];
-    const price = Number(p.price) || 0;
-    const was = Number(p.was || p.compareAtPrice || price);
+    const rawPrice = Number(p.price) || 0;
+    const discPct = Number(p.discountPercent) || 0;
+    let price = rawPrice;
+    let was = Number(p.was || p.compareAtPrice || 0);
+    if (discPct > 0 && discPct < 100 && (!was || was <= rawPrice)) {
+      was = rawPrice;
+      price = Math.round(rawPrice * (1 - discPct / 100));
+    }
+    if (!was || was < price) was = price;
+    const stock = typeof p.stock === "number" ? Math.max(0, Math.floor(p.stock)) : (p.soldOut === true || p.inStock === false ? 0 : 10);
+    const soldOut = p.soldOut === true || p.inStock === false || stock <= 0;
     return {
       slug,
       name: String(p.name || p.title || "").trim(),
       price,
-      was: was > price ? was : price,
+      was,
+      discountPercent: was > price ? Math.round((1 - price / was) * 100) : 0,
       img: mainImg,
       gallery,
       cat: (p.cat || p.category || "boys").toLowerCase(),
@@ -65,7 +84,9 @@
       ages,
       fabric: String(p.fabric || "100% soft breathable cotton blend"),
       description: String(p.description || "Soft, playful and comfortable everyday outfit crafted for little ones."),
-      inStock: p.inStock !== false,
+      stock,
+      soldOut,
+      inStock: !soldOut,
       i: typeof p.i === "number" ? p.i : idx
     };
   }
@@ -94,7 +115,7 @@
     const ds = cfg().SANITY_DATASET || "production";
     const ver = cfg().SANITY_API_VERSION || "2024-01-01";
     const url = `https://${encodeURIComponent(pid)}.apicdn.sanity.io/v${ver}/data/query/${encodeURIComponent(ds)}?query=${encodeURIComponent(groq)}`;
-    const res = await fetch(url, { headers: { Accept: "application/json" } });
+    const res = await fetch(url, { cache: "default", headers: { Accept: "application/json" } });
     if (!res.ok) throw new Error(`Sanity CDN HTTP ${res.status}`);
     const json = await res.json();
     return json.result;
@@ -107,6 +128,7 @@
         "slug": slug.current,
         name,
         price,
+        discountPercent,
         was,
         "img": coalesce(mainImage.asset->url, img),
         "gallery": images[].asset->url,
@@ -116,12 +138,14 @@
         ages,
         fabric,
         description,
+        stock,
+        soldOut,
         inStock
       }`;
       try {
         const result = await querySanityCdn(groq);
         if (Array.isArray(result) && result.length) {
-          return result.map(normalizeProduct);
+          return { items: result.map(normalizeProduct), cacheable: true };
         }
       } catch (_) {}
     }
@@ -131,17 +155,24 @@
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data) && data.length) {
-          return data.map(normalizeProduct);
+          return { items: data.map(normalizeProduct), cacheable: true };
         }
       }
     } catch (_) {}
 
-    return EMBEDDED_PRODUCTS.map(normalizeProduct);
+    return { items: EMBEDDED_PRODUCTS.map(normalizeProduct), cacheable: false };
+  }
+
+  function fetchDeduplicated(key, loader) {
+    if (inFlight.has(key)) return inFlight.get(key);
+    const p = loader().finally(() => inFlight.delete(key));
+    inFlight.set(key, p);
+    return p;
   }
 
   async function getProducts(onUpdate) {
     const key = "products";
-    const ttl = cfg().CACHE_TTL_MS || 300000;
+    const ttl = cfg().CACHE_TTL_MS || 3600000;
     const mem = memCache.get(key);
     const local = mem || readLocalCache(key);
 
@@ -149,13 +180,13 @@
       memCache.set(key, local);
       const isFresh = Date.now() - local.ts < ttl;
       if (!isFresh) {
-        fetchProductsFresh()
-          .then((fresh) => {
+        fetchDeduplicated(key, fetchProductsFresh)
+          .then(({ items, cacheable }) => {
             const prevSig = JSON.stringify(local.data);
-            const nextSig = JSON.stringify(fresh);
-            writeLocalCache(key, fresh);
+            const nextSig = JSON.stringify(items);
+            if (cacheable) writeLocalCache(key, items);
             if (prevSig !== nextSig && typeof onUpdate === "function") {
-              onUpdate(fresh);
+              onUpdate(items);
             }
           })
           .catch(() => {});
@@ -163,9 +194,9 @@
       return local.data;
     }
 
-    const fresh = await fetchProductsFresh();
-    writeLocalCache(key, fresh);
-    return fresh;
+    const { items, cacheable } = await fetchDeduplicated(key, fetchProductsFresh);
+    if (cacheable) writeLocalCache(key, items);
+    return items;
   }
 
   async function getProductBySlug(slug, onUpdate) {

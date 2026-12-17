@@ -16,9 +16,10 @@
     INSTAGRAM_HANDLE: "@bebetreasure",
     LOGO_URL: "https://bebetreasure.com/wp-content/uploads/2026/04/logo-final-3.png",
     HERO_BANNER_URL: "https://bebetreasure.com/wp-content/uploads/2026/04/banner.png",
-    SANITY_PROJECT_ID: "",
+    SANITY_PROJECT_ID: "1url5641",
+    SANITY_ORG_ID: "oSU82IGh6",
     SANITY_DATASET: "production",
     SANITY_API_VERSION: "2024-01-01",
-    CACHE_TTL_MS: 300000
+    CACHE_TTL_MS: 3600000
   };
 })(window);

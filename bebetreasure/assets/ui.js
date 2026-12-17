@@ -19,15 +19,15 @@
       @keyframes bt-pop{0%{transform:scale(1)}40%{transform:scale(1.55)}100%{transform:scale(1)}}
       .bt-pop{animation:bt-pop .35s}
       #bt-hdr{transition:border-color .3s,background-color .3s}
-      #bt-hdr header{height:76px;transition:height .3s}
-      @media(min-width:768px){#bt-hdr header{height:96px}}
+      #bt-hdr header{height:84px;transition:height .3s}
+      @media(min-width:768px){#bt-hdr header{height:108px}}
       #bt-hdr.sc{border-color:#F3F4F6;background:rgba(255,255,255,.94)}
-      #bt-hdr.sc header{height:64px}
-      @media(min-width:768px){#bt-hdr.sc header{height:78px}}
-      #bt-hdr header img{height:3.25rem;transition:height .3s}
-      @media(min-width:768px){#bt-hdr header img{height:4.5rem}}
-      #bt-hdr.sc header img{height:2.5rem}
-      @media(min-width:768px){#bt-hdr.sc header img{height:3.5rem}}
+      #bt-hdr.sc header{height:70px}
+      @media(min-width:768px){#bt-hdr.sc header{height:86px}}
+      #bt-hdr header img{height:4.25rem;transition:height .3s}
+      @media(min-width:768px){#bt-hdr header img{height:5.5rem}}
+      #bt-hdr.sc header img{height:3.25rem}
+      @media(min-width:768px){#bt-hdr.sc header img{height:4.25rem}}
       .bt-burger{position:relative;width:22px;height:14px;display:block}
       .bt-burger i{position:absolute;left:0;height:2px;border-radius:2px;background:#1F2A30;transition:transform .4s cubic-bezier(.7,0,.2,1),width .3s,top .4s,opacity .2s}
       .bt-burger i:nth-child(1){top:0;width:22px}.bt-burger i:nth-child(2){top:6px;width:14px}.bt-burger i:nth-child(3){top:12px;width:22px}
@@ -42,8 +42,12 @@
       .bt-drawer-l.open{transform:none}
       .bt-drawer-r{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:46;transform:translateX(102%);transition:transform .45s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;border-radius:24px 0 0 24px}
       .bt-drawer-r.open{transform:none}
-      .bt-nl{display:flex;align-items:center;gap:14px;padding:13px 24px;font-size:22px;font-weight:800;letter-spacing:-.4px;color:#1F2A30;border-bottom:1px solid #F3F4F6;transition:padding .25s,color .25s}
+      .bt-nl{display:flex;align-items:center;gap:14px;padding:13px 24px;font-size:20px;font-weight:800;letter-spacing:-.4px;color:#1F2A30;border-bottom:1px solid #F3F4F6;transition:padding .25s,color .25s}
       .bt-nl:hover,.bt-nl:focus-visible{color:#1D6468;padding-left:32px}
+      .bt-sub{display:block;padding:8px 24px 8px 36px;font-size:14px;font-weight:600;color:#55636B;border-bottom:1px solid #F9FAFB;transition:color .2s,padding .2s}
+      .bt-sub:hover{color:#1D6468;padding-left:42px}
+      .bt-acc summary{list-style:none;cursor:pointer}.bt-acc summary::-webkit-details-marker{display:none}
+      .bt-acc[open] summary .bt-chev{transform:rotate(180deg)}
       @media(prefers-reduced-motion:reduce){.bt-marq{animation:none!important}.bt-drawer-l,.bt-drawer-r,.bt-scrim,#bt-searchBar{transition:none!important}}
     `;
     document.head.appendChild(style);
@@ -61,7 +65,7 @@
     if (!container) {
       container = document.createElement("div");
       container.id = "bt-toasts";
-      container.className = "fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 items-center pointer-events-none px-4 w-full max-w-sm";
+      container.className = "fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 items-center pointer-events-none px-4 w-full max-w-sm";
       container.setAttribute("aria-live", "polite");
       document.body.appendChild(container);
     }
@@ -211,8 +215,38 @@
           <nav aria-label="Store navigation">
             <a class="bt-nl" href="index.html">Home</a>
             <a class="bt-nl" href="shop.html">Shop All</a>
-            <a class="bt-nl" href="shop.html?cat=boys">Boys Collection</a>
-            <a class="bt-nl" href="shop.html?cat=girls">Girls Collection</a>
+            <details class="bt-acc">
+              <summary class="bt-nl justify-between"><span>Boys Apparel</span><i data-lucide="chevron-down" class="bt-chev w-5 h-5 transition-transform"></i></summary>
+              <a class="bt-sub" href="shop.html?cat=boys">All Boys Apparel</a>
+              <a class="bt-sub" href="shop.html?cat=boys&type=Bottoms">Bottoms</a>
+              <a class="bt-sub" href="shop.html?cat=boys&type=Sets%20%26%20Suits">Sets &amp; Suits</a>
+              <a class="bt-sub" href="shop.html?cat=boys&type=T-shirts">T-shirts</a>
+              <a class="bt-sub" href="shop.html?cat=boys&type=Undergarments">Undergarments</a>
+            </details>
+            <details class="bt-acc">
+              <summary class="bt-nl justify-between"><span>Girls Apparel</span><i data-lucide="chevron-down" class="bt-chev w-5 h-5 transition-transform"></i></summary>
+              <a class="bt-sub" href="shop.html?cat=girls">All Girls Apparel</a>
+              <a class="bt-sub" href="shop.html?cat=girls&type=Bottoms">Bottoms</a>
+              <a class="bt-sub" href="shop.html?cat=girls&type=Cord%20Sets">Cord Sets</a>
+              <a class="bt-sub" href="shop.html?cat=girls&type=Frocks">Frocks</a>
+              <a class="bt-sub" href="shop.html?cat=girls&type=Jacket%20%26%20Sweatshirt">Jacket &amp; Sweatshirt</a>
+              <a class="bt-sub" href="shop.html?cat=girls&type=T-shirts">T-shirts</a>
+              <a class="bt-sub" href="shop.html?cat=girls&type=Tops">Tops</a>
+              <a class="bt-sub" href="shop.html?cat=girls&type=Undergarments">Undergarments</a>
+            </details>
+            <details class="bt-acc">
+              <summary class="bt-nl justify-between"><span>Infant</span><i data-lucide="chevron-down" class="bt-chev w-5 h-5 transition-transform"></i></summary>
+              <a class="bt-sub" href="shop.html?cat=infant">All Infant</a>
+              <a class="bt-sub" href="shop.html?cat=infant&type=Bottoms">Bottoms</a>
+              <a class="bt-sub" href="shop.html?cat=infant&type=Frocks">Frocks</a>
+              <a class="bt-sub" href="shop.html?cat=infant&type=Rompers">Rompers</a>
+              <a class="bt-sub" href="shop.html?cat=infant&type=Suit%20%26%20Sets">Suit &amp; Sets</a>
+              <a class="bt-sub" href="shop.html?cat=infant&type=T-shirts">T-shirts</a>
+            </details>
+            <a class="bt-nl" href="shop.html?cat=accessories">Accessories</a>
+            <a class="bt-nl" href="shop.html?cat=gift-sets">Gift Sets</a>
+            <a class="bt-nl" href="shop.html?cat=new-arrival">New Arrival</a>
+            <a class="bt-nl" href="shop.html?cat=winter-collection">Winter Collection</a>
             <a class="bt-nl" href="shop.html?sale=1">On Sale</a>
             <a class="bt-nl" href="cart.html">Shopping Bag</a>
             <a class="bt-nl" href="orders.html">My Orders</a>
@@ -266,9 +300,13 @@
               <div>
                 <h3 class="text-[11px] font-bold tracking-[1.5px] uppercase text-white mb-4">Shop</h3>
                 <a href="shop.html" class="block hover:text-white">All Products</a>
-                <a href="shop.html?cat=boys" class="block mt-2.5 hover:text-white">Boys Collection</a>
-                <a href="shop.html?cat=girls" class="block mt-2.5 hover:text-white">Girls Collection</a>
-                <a href="shop.html?sale=1" class="block mt-2.5 hover:text-white">Flash Sale</a>
+                <a href="shop.html?cat=boys" class="block mt-2.5 hover:text-white">Boys Apparel</a>
+                <a href="shop.html?cat=girls" class="block mt-2.5 hover:text-white">Girls Apparel</a>
+                <a href="shop.html?cat=infant" class="block mt-2.5 hover:text-white">Infant</a>
+                <a href="shop.html?cat=accessories" class="block mt-2.5 hover:text-white">Accessories</a>
+                <a href="shop.html?cat=gift-sets" class="block mt-2.5 hover:text-white">Gift Sets</a>
+                <a href="shop.html?cat=new-arrival" class="block mt-2.5 hover:text-white">New Arrival</a>
+                <a href="shop.html?cat=winter-collection" class="block mt-2.5 hover:text-white">Winter Collection</a>
               </div>
               <div>
                 <h3 class="text-[11px] font-bold tracking-[1.5px] uppercase text-white mb-4">Customer Care</h3>
@@ -297,10 +335,18 @@
             </div>
           </div>
         </footer>
-        <a href="https://wa.me/${esc(cfg.WHATSAPP)}" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-[#25D366] text-white shadow-lg grid place-items-center hover:scale-105 transition-transform">
+        <a href="https://wa.me/${esc(cfg.WHATSAPP)}" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="fixed bottom-20 md:bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-[#25D366] text-white shadow-lg grid place-items-center hover:scale-105 transition-transform">
           <svg viewBox="0 0 32 32" class="w-6 h-6 fill-current" aria-hidden="true"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.54 1.75 6.52L3 29l6.65-1.74A12.95 12.95 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.6c-2.05 0-4.06-.55-5.82-1.6l-.42-.25-3.95 1.03 1.05-3.85-.27-.44A10.56 10.56 0 0 1 5.4 16c0-5.84 4.76-10.6 10.6-10.6S26.6 10.16 26.6 16 21.84 26.6 16 26.6zm5.82-7.93c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.48 4.84.77.33 1.37.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg>
         </a>
+        <nav id="bt-mobNav" aria-label="Mobile navigation" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-[#E6ECEE] grid grid-cols-5 h-16 px-1 shadow-[0_-4px_20px_rgba(31,42,48,.08)]">
+          <a href="index.html" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-[#1F2A30] hover:text-[#1D6468]"><i data-lucide="home" class="w-5 h-5"></i><span>Home</span></a>
+          <a href="shop.html" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-[#1F2A30] hover:text-[#1D6468]"><i data-lucide="layout-grid" class="w-5 h-5"></i><span>Shop</span></a>
+          <button type="button" id="bt-mobSearch" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-[#1F2A30] hover:text-[#1D6468]"><i data-lucide="search" class="w-5 h-5"></i><span>Search</span></button>
+          <button type="button" id="bt-mobCart" class="relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-[#1F2A30] hover:text-[#1D6468]"><i data-lucide="shopping-bag" class="w-5 h-5"></i><span data-cart-count class="absolute top-1.5 right-4 min-w-[16px] h-4 px-1 rounded-full bg-[#E0528A] text-white text-[10px] font-extrabold grid place-items-center">0</span><span>Bag</span></button>
+          <a href="orders.html" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-[#1F2A30] hover:text-[#1D6468]"><i data-lucide="package" class="w-5 h-5"></i><span>Orders</span></a>
+        </nav>
       `;
+      document.body.classList.add("pb-16", "md:pb-0");
     }
 
     const menuBtn = document.getElementById("bt-menuBtn");
@@ -347,6 +393,7 @@
     }
 
     if (menuBtn) menuBtn.onclick = () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true");
+    if (drawer) drawer.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
     const drawerClose = document.getElementById("bt-drawerClose");
     if (drawerClose) drawerClose.onclick = () => setMenu(false);
     if (cartBtn) cartBtn.onclick = () => setCart(true);
@@ -354,6 +401,10 @@
     if (cartClose) cartClose.onclick = () => setCart(false);
     if (scrim) scrim.onclick = () => { setMenu(false); setCart(false); };
     if (sBtn) sBtn.onclick = () => setSearch(!sBar.classList.contains("open"));
+    const mobSearch = document.getElementById("bt-mobSearch");
+    if (mobSearch) mobSearch.onclick = () => { global.scrollTo({ top: 0, behavior: "smooth" }); setSearch(true); };
+    const mobCart = document.getElementById("bt-mobCart");
+    if (mobCart) mobCart.onclick = () => setCart(true);
     if (sIn) {
       sIn.addEventListener("keydown", (e) => {
         if (e.key === "Enter") {

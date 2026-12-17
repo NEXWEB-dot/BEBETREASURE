@@ -115,12 +115,21 @@ input[type=range]::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;b
 
   let P = [];
   let LO = 0, HI = 5000;
-  const CATS = { boys: "Boys Collection", girls: "Girls Collection" };
+  const CATS = {
+    boys: "Boys Apparel",
+    girls: "Girls Apparel",
+    infant: "Infant",
+    accessories: "Accessories",
+    "gift-sets": "Gift Sets",
+    "new-arrival": "New Arrival",
+    "winter-collection": "Winter Collection"
+  };
   const S = { cat: new Set(), type: new Set(), age: new Set(), min: 0, max: 5000, sale: false, wish: false, q: "", sort: "featured" };
 
   (() => {
     const u = new URLSearchParams(location.search);
     if (u.get("cat") && CATS[u.get("cat")]) S.cat.add(u.get("cat"));
+    if (u.get("type")) S.type.add(u.get("type"));
     if (u.get("age")) S.age.add(u.get("age"));
     if (u.get("sale")) S.sale = true;
     if (u.get("q")) S.q = u.get("q").slice(0, 100);
@@ -138,15 +147,16 @@ input[type=range]::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;b
   }
 
   function buildFilterGroups() {
-    const uniq = (k) => [...new Set(P.map((p) => p[k]))];
+    const ALL_TYPES = ["Bottoms", "Cord Sets", "Frocks", "Jacket & Sweatshirt", "Rompers", "Sets & Suits", "Suit & Sets", "T-shirts", "Tops", "Undergarments", "Accessories", "Gift Sets", "Denim", "Co-ord Sets", "Sportswear", "Dresses & Skirts"];
+    const types = [...new Set([...P.map((p) => p.type), ...ALL_TYPES.filter((t) => P.some((p) => p.type === t) || S.type.has(t))])];
     const AGES = ["0-1 years", "1-3 years", "2-4 years", "4-6 years"].filter((a) => P.some((p) => p.age === a || (p.ages && p.ages.includes(a))));
     const group = (el, key, vals, label) => {
       $(el).innerHTML = vals.map((v) =>
         `<label class="opt"><input type="checkbox" data-k="${esc(key)}" value="${esc(v)}"><span>${esc(label ? label(v) : v)}</span><span class="n" data-n="${esc(key)}:${esc(v)}"></span></label>`
       ).join("");
     };
-    group("#fCat", "cat", Object.keys(CATS), (v) => CATS[v].replace(" Collection", ""));
-    group("#fType", "type", uniq("type"));
+    group("#fCat", "cat", Object.keys(CATS), (v) => CATS[v]);
+    group("#fType", "type", types);
     group("#fAge", "age", AGES);
 
     const prices = P.map((p) => p.price);
@@ -178,24 +188,25 @@ input[type=range]::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;b
 
   const card = (p, n) => {
     const disc = off(p);
+    const soldOut = p.soldOut || !p.inStock || p.stock === 0;
     const wished = Wishlist.has(p.slug);
     const href = "product.html?slug=" + encodeURIComponent(p.slug);
     return `<article class="pcard group bg-white rounded-[20px] p-2.5 sm:p-3 flex flex-col shadow-[0_6px_22px_-10px_rgba(31,42,48,.35)] ring-1 ring-ink/5 hover:-translate-y-1.5 hover:shadow-[0_18px_36px_-12px_rgba(31,42,48,.4)] transition-[transform,box-shadow] duration-300" style="--d:${Math.min(n * 0.04, 0.5)}s">
       <div class="relative aspect-[4/5] rounded-[14px] overflow-hidden bg-gradient-to-b from-[#F4F4F4] to-[#E3E3E3]">
         <a href="${href}" class="block w-full h-full" aria-label="${esc(p.name)}">
-          <img src="${esc(safeUrl(p.img, ""))}" alt="${esc(p.name)}" loading="lazy" class="absolute inset-0 w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-110">
+          <img src="${esc(safeUrl(p.img, ""))}" alt="${esc(p.name)}" loading="lazy" class="absolute inset-0 w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-110 ${soldOut ? "opacity-60" : ""}">
         </a>
-        ${disc ? `<span class="absolute top-2.5 left-2.5 rounded-full bg-[#E5322D] text-white text-[11px] font-extrabold px-2.5 py-1 shadow-sm pointer-events-none">-${disc}%</span>` : ""}
+        ${soldOut ? `<span class="absolute top-2.5 left-2.5 rounded-full bg-ink text-white text-[11px] font-extrabold px-2.5 py-1 shadow-sm pointer-events-none">Sold Out</span>` : (disc ? `<span class="absolute top-2.5 left-2.5 rounded-full bg-[#E5322D] text-white text-[11px] font-extrabold px-2.5 py-1 shadow-sm pointer-events-none">-${disc}%</span>` : "")}
         <button type="button" data-wish="${esc(p.slug)}" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 backdrop-blur grid place-items-center shadow-sm hover:scale-105 transition-transform" aria-label="${wished ? "Remove from wishlist" : "Save to wishlist"}">
           <i data-lucide="heart" class="w-4 h-4 ${wished ? "text-secondary fill-secondary" : "text-ink/70"}"></i>
         </button>
-        <span class="absolute bottom-2.5 left-2.5 rounded-full bg-white/90 backdrop-blur text-[10px] font-extrabold tracking-[1px] uppercase px-2.5 py-1 pointer-events-none">${p.cat === "boys" ? "Boys" : "Girls"}</span>
+        <span class="absolute bottom-2.5 left-2.5 rounded-full bg-white/90 backdrop-blur text-[10px] font-extrabold tracking-[1px] uppercase px-2.5 py-1 pointer-events-none">${esc(CATS[p.cat] || p.cat)}</span>
       </div>
       <div class="flex flex-col flex-1 px-1 sm:px-1.5 pt-3 pb-1">
         <p class="text-[10px] font-extrabold tracking-[1.2px] uppercase text-amber">${esc(p.type)} · ${esc(p.age)}</p>
         <a href="${href}" class="hover:text-teal"><h3 class="mt-1 text-[14px] sm:text-[15px] font-semibold leading-snug line-clamp-2 min-h-[2.6em]">${esc(p.name)}</h3></a>
         <div class="mt-2 mb-3 flex items-baseline flex-wrap gap-x-2"><span class="text-[17px] font-extrabold text-teal">${rs(p.price)}</span>${disc ? `<s class="text-[12px] text-muted">${rs(p.was)}</s>` : ""}</div>
-        <button data-add="${esc(p.slug)}" class="mt-auto w-full inline-flex items-center justify-center gap-2 rounded-full bg-teal text-white text-[13px] font-bold py-2.5 hover:bg-ink active:scale-[.97] transition-all" aria-label="Add ${esc(p.name)} to cart"><i data-lucide="shopping-bag" class="w-4 h-4"></i>Add to cart</button>
+        <button ${soldOut ? "disabled" : `data-add="${esc(p.slug)}"`} class="mt-auto w-full inline-flex items-center justify-center gap-2 rounded-full ${soldOut ? "bg-ink/20 text-muted cursor-not-allowed" : "bg-teal text-white hover:bg-ink active:scale-[.97]"} text-[13px] font-bold py-2.5 transition-all" aria-label="${soldOut ? `${esc(p.name)} is sold out` : `Add ${esc(p.name)} to cart`}"><i data-lucide="shopping-bag" class="w-4 h-4"></i>${soldOut ? "Sold Out" : "Add to cart"}</button>
       </div>
     </article>`;
   };
@@ -256,6 +267,8 @@ input[type=range]::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;b
     if (sync) {
       const u = new URLSearchParams();
       if (S.cat.size === 1) u.set("cat", [...S.cat][0]);
+      if (S.type.size === 1) u.set("type", [...S.type][0]);
+      if (S.age.size === 1) u.set("age", [...S.age][0]);
       if (S.sale) u.set("sale", "1");
       if (S.q) u.set("q", S.q);
       history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u : ""));
@@ -310,7 +323,7 @@ input[type=range]::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;b
     const b = e.target.closest("[data-add]");
     if (!b) return;
     const p = P.find((x) => x.slug === b.dataset.add);
-    if (p) {
+    if (p && !p.soldOut && p.inStock !== false) {
       Cart.add(p, p.age || (p.ages && p.ages[0]), 1);
       window.BT_UI.toast(`${p.name} added to bag`);
     }

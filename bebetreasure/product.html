@@ -145,7 +145,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #1D6468;outline-offset:2p
     $("#notFound").classList.add("hidden");
     $("#prodView").classList.remove("hidden");
 
-    const catLabel = p.cat === "boys" ? "Boys Collection" : "Girls Collection";
+    const CAT_LABELS = { boys: "Boys Apparel", girls: "Girls Apparel", infant: "Infant", accessories: "Accessories", "gift-sets": "Gift Sets", "new-arrival": "New Arrival", "winter-collection": "Winter Collection" };
+    const catLabel = CAT_LABELS[p.cat] || p.cat;
     $("#bcCat").textContent = catLabel;
     $("#bcCat").href = "shop.html?cat=" + encodeURIComponent(p.cat);
     $("#bcName").textContent = p.name;
@@ -159,10 +160,25 @@ a:focus-visible,button:focus-visible{outline:2px solid #1D6468;outline-offset:2p
     ).join("") : "";
 
     const disc = off(p);
-    $("#discBadge").classList.toggle("hidden", !disc);
-    if (disc) $("#discBadge").textContent = `-${disc}%`;
+    const soldOut = p.soldOut || !p.inStock || p.stock === 0;
+    $("#discBadge").classList.toggle("hidden", !disc && !soldOut);
+    if (soldOut) {
+      $("#discBadge").textContent = "Sold Out";
+      $("#discBadge").className = "absolute top-4 left-4 rounded-full bg-ink text-white text-[12px] font-extrabold px-3 py-1";
+    } else if (disc) {
+      $("#discBadge").textContent = `-${disc}%`;
+      $("#discBadge").className = "absolute top-4 left-4 rounded-full bg-[#E5322D] text-white text-[12px] font-extrabold px-3 py-1";
+    }
 
-    $("#metaTag").textContent = `${p.type} · ${catLabel}`;
+    $("#metaTag").textContent = `${p.type} · ${catLabel}${soldOut ? " · Sold Out" : (p.stock > 0 && p.stock <= 5 ? ` · Only ${p.stock} left` : "")}`;
+    const addBtn = $("#addBtn"), buyBtn = $("#buyNowBtn");
+    addBtn.disabled = soldOut;
+    buyBtn.disabled = soldOut;
+    buyBtn.classList.toggle("hidden", soldOut);
+    addBtn.innerHTML = soldOut ? "Sold Out" : `<i data-lucide="shopping-bag" class="w-4 h-4"></i>Add to bag`;
+    addBtn.className = soldOut
+      ? "flex-1 min-w-[180px] h-12 rounded-full bg-ink/20 text-muted font-extrabold text-[14px] inline-flex items-center justify-center gap-2 cursor-not-allowed"
+      : "flex-1 min-w-[180px] h-12 rounded-full bg-teal text-white font-extrabold text-[14px] inline-flex items-center justify-center gap-2 hover:bg-ink transition-colors";
     $("#pName").textContent = p.name;
     $("#pPrice").textContent = rs(p.price);
     $("#pWas").classList.toggle("hidden", !disc);
@@ -210,17 +226,17 @@ a:focus-visible,button:focus-visible{outline:2px solid #1D6468;outline-offset:2p
   });
 
   $("#qMinus").onclick = () => { qty = Math.max(1, qty - 1); $("#qVal").textContent = qty; };
-  $("#qPlus").onclick = () => { qty = Math.min(10, qty + 1); $("#qVal").textContent = qty; };
+  $("#qPlus").onclick = () => { const maxQ = currentProduct && typeof currentProduct.stock === "number" ? Math.min(10, Math.max(1, currentProduct.stock)) : 10; qty = Math.min(maxQ, qty + 1); $("#qVal").textContent = qty; };
 
   $("#addBtn").onclick = () => {
-    if (!currentProduct) return;
+    if (!currentProduct || currentProduct.soldOut || !currentProduct.inStock) return;
     Cart.add(currentProduct, selectedVariant, qty);
     window.BT_UI.toast(`${currentProduct.name} (${selectedVariant}) added to bag`);
     window.BT_UI.openCart();
   };
 
   $("#buyNowBtn").onclick = () => {
-    if (!currentProduct) return;
+    if (!currentProduct || currentProduct.soldOut || !currentProduct.inStock) return;
     Cart.add(currentProduct, selectedVariant, qty);
     location.href = "checkout.html";
   };
