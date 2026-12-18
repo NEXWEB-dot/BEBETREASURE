@@ -211,33 +211,6 @@
     return list.find((p) => p.slug === clean) || null;
   }
 
-  async function getSiteSettings() {
-    const key = "settings";
-    const ttl = cfg().CACHE_TTL_MS || 300000;
-    const local = memCache.get(key) || readLocalCache(key);
-    if (local && Date.now() - local.ts < ttl) return local.data;
-
-    if (cfg().SANITY_PROJECT_ID) {
-      try {
-        const groq = `*[_type == "siteSettings"][0]{ announcements, flashSaleTitle, flashSaleSubtitle, heroBannerUrl }`;
-        const result = await querySanityCdn(groq);
-        if (result) {
-          writeLocalCache(key, result);
-          return result;
-        }
-      } catch (_) {}
-    }
-
-    const fallback = {
-      announcements: [
-        ["New Arrivals Live", "SHOP NOW"],
-        ["Free Delivery Above Rs. 4,999", "Browse New In"]
-      ]
-    };
-    writeLocalCache(key, fallback);
-    return fallback;
-  }
-
   function clearCache() {
     memCache.clear();
     try {
@@ -250,7 +223,6 @@
   global.BT_SANITY = {
     getProducts,
     getProductBySlug,
-    getSiteSettings,
     imageUrl,
     clearCache
   };

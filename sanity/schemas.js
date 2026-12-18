@@ -61,14 +61,3 @@ export const productSchema = {
     { name: "inStock", title: "In Stock", type: "boolean", initialValue: true }
   ]
 };
-
-export const siteSettingsSchema = {
-  name: "siteSettings",
-  title: "Site Settings",
-  type: "document",
-  fields: [
-    { name: "flashSaleTitle", title: "Flash Sale Heading", type: "string" },
-    { name: "flashSaleSubtitle", title: "Flash Sale Subtitle", type: "text" },
-    { name: "heroBanner", title: "Hero Banner", type: "image" }
-  ]
-};

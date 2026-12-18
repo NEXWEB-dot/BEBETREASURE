@@ -34,9 +34,7 @@ a:focus-visible,button:focus-visible{outline:2px solid rgb(var(--primary));outli
 .bub svg{width:100%;height:100%;display:block}.bub.em svg{fill:currentColor;fill-opacity:.25}.heart svg{width:22px;height:22px;fill:currentColor;display:block}
 .heart{position:fixed;pointer-events:none;z-index:60;font-size:18px;animation:heart .9s ease-out forwards}
 #teddy{will-change:transform}
-#hero{will-change:transform}
-.hero-h{height:clamp(210px,36vw,480px)}
-@media (prefers-reduced-motion:reduce){.bub,.heart,.rv,.rvimg{animation:none!important;opacity:1!important;transform:none!important;filter:none!important;transition:none!important}#hero{transform:none!important}}
+@media (prefers-reduced-motion:reduce){.bub,.heart,.rv,.rvimg{animation:none!important;opacity:1!important;transform:none!important;filter:none!important;transition:none!important}}
 </style>
 <script src="assets/config.js"></script>
 <script src="assets/security.js"></script>
@@ -51,8 +49,8 @@ a:focus-visible,button:focus-visible{outline:2px solid rgb(var(--primary));outli
 
 <!-- hero -->
 <section aria-label="Hero" class="relative">
-  <div class="relative overflow-hidden hero-h">
-    <a href="shop.html" class="block h-full"><picture><source id="heroM" media="(max-width:640px)"><img id="hero" alt="Bebe Treasure new season" class="w-full h-full object-cover object-center"></picture></a>
+  <div class="relative overflow-hidden">
+    <a href="shop.html" class="block w-full"><picture><source id="heroM" media="(max-width:640px)"><img id="hero" alt="Bebe Treasure new season" class="w-full h-auto block"></picture></a>
     <div id="bubbles" class="absolute inset-0 overflow-hidden pointer-events-none z-10" aria-hidden="true"></div>
   </div>
 </section>
@@ -194,7 +192,7 @@ a:focus-visible,button:focus-visible{outline:2px solid rgb(var(--primary));outli
     document.querySelectorAll(".rv,.rvimg").forEach((el) => el.classList.add("in"));
   }
 
-  const teddy = $("#teddy"), prog = $("#prog"), hero = $("#hero");
+  const teddy = $("#teddy"), prog = $("#prog");
   let tick = false;
   const onScroll = () => {
     tick = false;
@@ -202,10 +200,6 @@ a:focus-visible,button:focus-visible{outline:2px solid rgb(var(--primary));outli
     const p = h > 0 ? Math.min(y / h, 1) : 0;
     prog.style.transform = `scaleX(${p})`;
     teddy.style.transform = `translateX(${(p * (innerWidth - 26)).toFixed(1)}px) rotate(${(p * 900).toFixed(0)}deg)`;
-    if (!reduce && y < 900) {
-      const hh = hero.parentElement.parentElement.clientHeight;
-      hero.style.transform = `translate3d(0,${Math.min(y * 0.08, hh * 0.05).toFixed(1)}px,0)`;
-    }
   };
   addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();

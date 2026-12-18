@@ -58,15 +58,4 @@ export const productSchema = {
   ]
 };
 
-export const siteSettingsSchema = {
-  name: "siteSettings",
-  title: "Site Settings",
-  type: "document",
-  fields: [
-    { name: "flashSaleTitle", title: "Flash Sale Heading", type: "string" },
-    { name: "flashSaleSubtitle", title: "Flash Sale Subtitle", type: "text" },
-    { name: "heroBanner", title: "Hero Banner", type: "image" }
-  ]
-};
-
-export const schemaTypes = [productSchema, siteSettingsSchema];
+export const schemaTypes = [productSchema];
