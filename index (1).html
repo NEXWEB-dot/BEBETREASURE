@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bebe Treasure | Soft, Playful Baby & Kids Clothing</title>
+<meta name="description" content="Shop soft, playful baby and toddler outfits across Pakistan. Free standard delivery above Rs. 4,999.">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{primary:'rgb(var(--primary) / <alpha-value>)',secondary:'rgb(var(--secondary) / <alpha-value>)',infant:'rgb(var(--infant) / <alpha-value>)',sun:'rgb(var(--sun) / <alpha-value>)',honey:'rgb(var(--honey) / <alpha-value>)',amber:'rgb(var(--amber) / <alpha-value>)',warm:'rgb(var(--warm) / <alpha-value>)',toddler:'#86184A',ink:'#1F2A30',muted:'#55636B',soft:'#F3F4F6'},borderRadius:{card:'16px',chip:'10px'},maxWidth:{site:'1200px'}}}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Fredericka+the+Great&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+.flash-h{font-family:"Chewy",cursive;letter-spacing:.5px}
+.flash-alert{font-family:"Fredericka the Great","Chewy",cursive;color:#B9E04A}
+#flash p:not(.flash-alert){font-family:"Nunito",system-ui,sans-serif}
+:root{--primary:43 140 136;--secondary:224 82 138;--infant:15 110 86;--sun:229 138 31;--honey:253 239 200;--amber:162 116 58;--warm:255 255 255}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;color:#1F2A30}
+.rail{scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+a:focus-visible,button:focus-visible{outline:2px solid rgb(var(--primary));outline-offset:2px}
+.rv{opacity:0;transform:translate3d(0,32px,0);filter:blur(5px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),filter .9s ease var(--d,0s)}
+.rv.rv-l{transform:translate3d(-48px,0,0)}.rv.rv-r{transform:translate3d(48px,0,0)}.rv.rv-pop{transform:scale(.8)}
+.rv.in{opacity:1;transform:none;filter:none}
+.rvimg{transform:scale(1.16);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}.rvimg.in{transform:none}
+#prog{transform:scaleX(0);transform-origin:left}
+.rv.rv-pop{transition:opacity .6s ease var(--d,0s),transform .9s cubic-bezier(.34,1.56,.64,1) var(--d,0s),filter .6s ease var(--d,0s)}
+@keyframes rise{0%{transform:translate3d(0,0,0) scale(.6);opacity:0}12%{opacity:.95}100%{transform:translate3d(var(--x),-340px,0) scale(1.15);opacity:0}}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(20deg)}}
+@keyframes heart{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% - 110px)) scale(1.3);opacity:0}}
+.bub{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(255,255,255,.12));border:1px solid rgba(255,255,255,.7);animation:rise var(--t) linear var(--w) infinite}
+.bub.em{background:none;border:0;line-height:1}
+.bub svg{width:100%;height:100%;display:block}.bub.em svg{fill:currentColor;fill-opacity:.25}.heart svg{width:22px;height:22px;fill:currentColor;display:block}
+.heart{position:fixed;pointer-events:none;z-index:60;font-size:18px;animation:heart .9s ease-out forwards}
+#teddy{will-change:transform}
+.pcard{position:relative}
+.pcard .shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.5) 50%,transparent 58%);transform:translateX(-130%);transition:transform 1s ease;pointer-events:none}
+.pcard:hover .shine{transform:translateX(130%)}
+.pcard .cta-panel{transform:translateY(10px);opacity:0;transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
+.pcard:hover .cta-panel,.pcard:focus-within .cta-panel{transform:translateY(0);opacity:1}
+.badge-pop{animation:badgePop .55s cubic-bezier(.34,1.56,.64,1) both}
+.new-ribbon{animation:badgePop .55s cubic-bezier(.34,1.56,.64,1) both;--d:.1s}
+@keyframes badgePop{0%{transform:scale(0) rotate(-10deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.faq-item{border:1px solid #E7E4DC;border-radius:16px;background:#fff;transition:border-color .3s ease,box-shadow .3s ease}
+.faq-item.open{border-color:rgb(var(--primary)/.5);box-shadow:0 10px 28px -14px rgba(29,100,104,.35)}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:16px 18px;font-weight:700;font-size:14.5px;color:#1F2A30;background:none;border:0;cursor:pointer}
+.faq-chev{flex:none;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.faq-item.open .faq-chev{transform:rotate(180deg)}
+.faq-item.open .faq-q{color:#1D6468}
+.faq-ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.7,.2,1)}
+.faq-item.open .faq-ans{grid-template-rows:1fr}
+.faq-ans>div{overflow:hidden}
+.faq-ans p{padding:0 18px 16px;color:#55636B;font-size:13.5px;line-height:1.65}
+#back-top{opacity:0;pointer-events:none;transform:translateY(14px) scale(.9);transition:opacity .3s ease,transform .3s cubic-bezier(.2,.7,.2,1)}
+#back-top.show{opacity:1;pointer-events:auto;transform:none}
+@media (prefers-reduced-motion:reduce){.bub,.heart,.rv,.rvimg{animation:none!important;opacity:1!important;transform:none!important;filter:none!important;transition:none!important}.pcard .shine{display:none}.faq-ans{transition:none}#back-top{transition:opacity .2s ease}}
+</style>
+<script src="assets/config.js"></script>
+<script src="assets/security.js"></script>
+<script src="assets/sanity.js"></script>
+<script src="assets/ui.js"></script>
+</head>
+<body class="bg-white overflow-x-hidden">
+<div id="prog" class="fixed top-0 left-0 h-[3px] w-full bg-primary z-50" aria-hidden="true"></div>
+<span id="teddy" class="fixed top-[3px] left-0 z-50 text-lg leading-none pointer-events-none" aria-hidden="true"><i data-lucide="star" class="w-5 h-5 text-sun fill-sun"></i></span>
+
+<div id="bt-top"></div>
+
+<!-- hero -->
+<section aria-label="Hero" class="relative">
+  <div class="relative overflow-hidden">
+    <a href="shop.html" class="block w-full"><picture><source id="heroM" media="(max-width:640px)"><img id="hero" alt="Bebe Treasure new season" class="w-full h-auto block"></picture></a>
+    <div id="bubbles" class="absolute inset-0 overflow-hidden pointer-events-none z-10" aria-hidden="true"></div>
+  </div>
+</section>
+
+<main class="max-w-site mx-auto px-4">
+  <!-- category circles -->
+  <section id="cats" aria-label="Categories" class="grid grid-cols-3 max-w-md mx-auto gap-4 py-6"></section>
+
+  <!-- feature tile -->
+  <section class="mt-2">
+    <h2 class="rv text-[22px] font-bold mb-2">Adventure Jeep Sweatshirt Set</h2>
+    <a href="shop.html" class="relative block rounded-card overflow-hidden bg-[#E8E8E8] group">
+      <img id="feat" alt="Adventure Jeep Sweatshirt Set" class="rvimg w-full h-[260px] sm:h-[420px] object-contain">
+      <span class="rv rv-pop absolute left-3 bottom-3 bg-white/95 rounded-full px-4 py-2 text-[11px] font-extrabold tracking-[1.2px] uppercase inline-flex items-center gap-1">Shop tracksuits <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+    </a>
+  </section>
+</main>
+
+<!-- our product -->
+<section id="loved" class="max-w-site mx-auto px-4 my-6" aria-labelledby="lovedT">
+  <div class="relative overflow-hidden rounded-[20px] bg-[#1D6468] px-4 sm:px-8 pt-10 pb-10">
+    <span class="absolute -right-24 -bottom-32 w-80 h-80 rounded-full bg-white/10 pointer-events-none" aria-hidden="true"></span>
+    <span class="absolute -left-16 -top-20 w-52 h-52 rounded-full bg-white/5 pointer-events-none" aria-hidden="true"></span>
+    <p class="rv relative text-center text-sun text-[11px] font-extrabold tracking-[1.5px] uppercase">Hand-picked for you</p>
+    <h2 id="lovedT" class="rv relative text-center text-white text-[34px] md:text-[48px] font-semibold leading-tight mt-1">Our Product</h2>
+    <div id="loved-rail" class="relative grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-6"></div>
+    <div class="relative text-center mt-8"><a href="shop.html" class="group inline-flex items-center gap-1.5 bg-white text-[#1D6468] font-bold text-[13px] rounded-full px-6 py-2.5 transition-transform duration-300 hover:scale-[1.05] active:scale-[.97]">View all <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i></a></div>
+  </div>
+</section>
+
+<!-- new arrivals -->
+<section id="newarrivals" class="max-w-site mx-auto px-4 my-10 sm:my-14" aria-labelledby="newT">
+  <div class="flex items-end justify-between gap-4 mb-5 sm:mb-7">
+    <div>
+      <p class="rv text-[11px] font-extrabold tracking-[1.5px] uppercase text-secondary">Just landed</p>
+      <h2 id="newT" class="rv text-[26px] md:text-[36px] font-semibold text-ink leading-tight mt-1">New Arrivals</h2>
+    </div>
+    <a href="shop.html?sort=newest" class="rv group hidden sm:inline-flex items-center gap-1.5 shrink-0 text-[13px] font-bold text-[#1D6468]">View all <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i></a>
+  </div>
+  <div id="new-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
+  <div class="text-center mt-6 sm:hidden"><a href="shop.html?sort=newest" class="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#1D6468]">View all <i data-lucide="arrow-right" class="w-4 h-4"></i></a></div>
+</section>
+
+<main class="max-w-site mx-auto px-4">
+  <!-- age stripes -->
+  <section class="flex gap-[10px] pb-6" aria-label="Shop by age">
+    <a href="shop.html?cat=boys" class="rv rv-l flex-[1] rounded-card bg-secondary text-white p-4 min-h-[72px] flex flex-col justify-end hover:opacity-90 transition-opacity"><span class="text-[11px] font-extrabold tracking-[1.2px] uppercase">Toddler</span><span class="font-extrabold text-[18px] flex items-center gap-1">Shop <i data-lucide="arrow-right" class="w-4 h-4"></i></span></a>
+    <a href="shop.html?cat=infant" class="rv rv-r flex-[2] rounded-card text-white p-4 min-h-[72px] flex flex-col justify-end bg-gradient-to-r from-primary via-infant to-sun hover:opacity-90 transition-opacity"><span class="text-[11px] font-extrabold tracking-[1.2px] uppercase">Infant</span><span class="font-extrabold text-[18px] flex items-center gap-1">Shop <i data-lucide="arrow-right" class="w-4 h-4"></i></span></a>
+  </section>
+</main>
+
+<!-- flash sale banner -->
+<section id="flash" class="relative mt-6 bg-cover bg-center text-center text-white" aria-labelledby="flashT">
+  <div class="absolute inset-0 bg-[#4A2C58]/80" aria-hidden="true"></div>
+  <div class="relative max-w-3xl mx-auto px-6 py-16 md:py-24">
+    <p class="rv flash-alert text-[22px] md:text-[26px]"><span aria-hidden="true">🚨</span> Flash Sale Alert!</p>
+    <h2 id="flashT" class="rv flash-h text-[34px] md:text-[52px] leading-[1.15] mt-3" style="--d:.1s">Today only, get up to 12% off on selected baby products.</h2>
+    <p class="rv text-[15px] md:text-[16px] max-w-xl mx-auto mt-8 leading-relaxed" style="--d:.2s">Enjoy up to 12% off today on selected baby essentials—perfect time to shop your little one’s favorites.</p>
+    <a href="shop.html?sale=1" class="rv rv-pop inline-block mt-8 bg-[#1D6468] text-white font-bold text-[16px] rounded-full px-9 py-3.5 hover:opacity-90 transition-opacity" style="--d:.3s">Shop Now!</a>
+  </div>
+</section>
+
+<!-- faq -->
+<section id="faq" class="max-w-site mx-auto px-4 my-12 sm:my-16" aria-labelledby="faqT">
+  <div class="text-center max-w-xl mx-auto mb-8">
+    <p class="rv text-[11px] font-extrabold tracking-[1.5px] uppercase text-secondary">Common questions</p>
+    <h2 id="faqT" class="rv text-[26px] md:text-[36px] font-semibold text-ink leading-tight mt-1">Most popular questions</h2>
+  </div>
+  <div id="faq-list" class="max-w-2xl mx-auto flex flex-col gap-3"></div>
+</section>
+
+<!-- footer -->
+<footer class="relative mt-4 bg-[#F3F4F6] overflow-hidden" aria-label="Site footer">
+  <svg class="absolute -top-px left-0 w-full h-10 text-white" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0,40 C300,0 900,0 1200,40 Z"></path></svg>
+  <div class="relative max-w-site mx-auto px-4 pt-14 pb-8">
+    <div class="rv rv-pop rounded-[20px] bg-[#1D6468] text-white px-6 sm:px-10 py-8 sm:py-10 flex flex-col sm:flex-row items-center justify-between gap-5 mb-12">
+      <div class="text-center sm:text-left">
+        <h3 class="text-[20px] sm:text-[24px] font-semibold">Join the Bebe Treasure family</h3>
+        <p class="text-[13px] text-white/80 mt-1">New styles, early sale access and the occasional coupon — straight to your inbox.</p>
+      </div>
+      <form id="newsletter-form" class="flex w-full sm:w-auto gap-2">
+        <input type="email" required placeholder="Your email address" aria-label="Email address" class="min-w-0 flex-1 sm:w-64 rounded-full px-4 py-2.5 text-[13px] text-ink placeholder:text-muted focus:outline-none">
+        <button type="submit" class="shrink-0 rounded-full bg-sun text-ink font-bold text-[13px] px-5 py-2.5 transition-transform duration-300 hover:scale-[1.05] active:scale-[.97]">Sign up</button>
+      </form>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 sm:gap-6">
+      <div class="col-span-2 sm:col-span-1">
+        <a href="index.html" class="flash-h text-[22px] text-[#1D6468]">Bebe Treasure</a>
+        <p class="text-[12.5px] text-muted mt-2 leading-relaxed max-w-[220px]">Soft, playful essentials for every precious moment, delivered across Pakistan.</p>
+        <div class="flex gap-2 mt-4">
+          <a href="#" aria-label="Facebook" class="w-8 h-8 rounded-full bg-white grid place-items-center text-[#1D6468] transition-colors hover:bg-[#1D6468] hover:text-white"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+          <a href="#" aria-label="Instagram" class="w-8 h-8 rounded-full bg-white grid place-items-center text-[#1D6468] transition-colors hover:bg-[#1D6468] hover:text-white"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+          <a href="#" aria-label="WhatsApp" class="w-8 h-8 rounded-full bg-white grid place-items-center text-[#1D6468] transition-colors hover:bg-[#1D6468] hover:text-white"><i data-lucide="message-circle" class="w-4 h-4"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-[11px] font-extrabold tracking-[1.2px] uppercase text-ink mb-3">Quick links</h4>
+        <ul class="flex flex-col gap-2 text-[13px] text-muted">
+          <li><a href="index.html" class="hover:text-[#1D6468]">Home</a></li>
+          <li><a href="shop.html" class="hover:text-[#1D6468]">Shop</a></li>
+          <li><a href="about.html" class="hover:text-[#1D6468]">About us</a></li>
+          <li><a href="contact.html" class="hover:text-[#1D6468]">Contact us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-[11px] font-extrabold tracking-[1.2px] uppercase text-ink mb-3">Categories</h4>
+        <ul class="flex flex-col gap-2 text-[13px] text-muted">
+          <li><a href="shop.html?cat=boys" class="hover:text-[#1D6468]">Boys apparel</a></li>
+          <li><a href="shop.html?cat=girls" class="hover:text-[#1D6468]">Girls apparel</a></li>
+          <li><a href="shop.html?cat=infant" class="hover:text-[#1D6468]">Infant</a></li>
+          <li><a href="shop.html?sort=newest" class="hover:text-[#1D6468]">New arrivals</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-[11px] font-extrabold tracking-[1.2px] uppercase text-ink mb-3">Get in touch</h4>
+        <ul class="flex flex-col gap-2.5 text-[13px] text-muted">
+          <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-[#1D6468]"></i>0334 0297893</li>
+          <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-[#1D6468]"></i>info@bebetreasure.com</li>
+          <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-[#1D6468]"></i>Karachi, Pakistan</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 pt-6 border-t border-black/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] text-muted text-center sm:text-left">
+      <p>© <span id="year"></span> Bebe Treasure. All rights reserved.</p>
+      <p class="inline-flex items-center gap-1">Made with <i data-lucide="heart" class="w-3.5 h-3.5 text-secondary fill-secondary"></i> in Pakistan</p>
+    </div>
+  </div>
+</footer>
+
+<button id="back-top" aria-label="Back to top" class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-[#1D6468] text-white grid place-items-center shadow-lg transition-colors hover:bg-ink">
+  <i data-lucide="arrow-up" class="w-5 h-5"></i>
+</button>
+
+<div id="bt-bottom"></div>
+
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const { esc, rs, off, safeUrl, Cart } = window.BT_SEC;
+  const cfg = window.BT_CONFIG;
+
+  window.BT_UI.initLayout();
+
+  const IMG = {
+    banner: cfg.HERO_BANNER_URL,
+    bannerM: cfg.HERO_BANNER_URL,
+    flash: "https://bebetreasure.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-12-at-4.07.53-PM.jpeg",
+    track: "https://bebetreasure.com/wp-content/uploads/2026/07/Knit-Green-Co-ord-Set-10-1.jpg",
+    boys: "https://bebetreasure.com/wp-content/uploads/2026/07/Knit-Green-Co-ord-Set-23.jpg",
+    girls: "https://bebetreasure.com/wp-content/uploads/2026/07/Knit-Green-Co-ord-Set-10.jpg",
+    infant: "https://bebetreasure.com/wp-content/uploads/2026/07/Knit-Green-Co-ord-Set-11.jpg",
+    acc: "https://bebetreasure.com/wp-content/uploads/2026/04/Nike-Set-5.jpg",
+    gifts: "https://bebetreasure.com/wp-content/uploads/2026/07/Knit-Green-Co-ord-Set-16.jpg",
+    newin: "https://bebetreasure.com/wp-content/uploads/2026/07/Knit-Green-Co-ord-Set-13.jpg",
+    winter: "https://bebetreasure.com/wp-content/uploads/2026/07/Knit-Green-Co-ord-Set-18-1.jpg"
+  };
+
+  $("#flash").style.backgroundImage = `url(${IMG.flash})`;
+  $("#hero").src = IMG.banner;
+  $("#heroM").srcset = IMG.bannerM;
+  $("#feat").src = IMG.track;
+
+  const cats = [
+    ["Boys Apparel", IMG.boys, "shop.html?cat=boys"],
+    ["Girls Apparel", IMG.girls, "shop.html?cat=girls"],
+    ["Accessories", IMG.acc, "shop.html?cat=accessories"]
+  ];
+  $("#cats").innerHTML = cats.map((c, i) =>
+    `<a href="${esc(c[2])}" class="text-center group"><img src="${esc(c[1])}" alt="${esc(c[0])}" loading="lazy" class="aspect-square w-full rounded-full object-cover ${i % 2 ? "bg-secondary/15" : "bg-honey"} transition-transform group-hover:scale-105"><span class="block mt-1.5 text-[10px] font-extrabold tracking-[1px] uppercase leading-tight">${esc(c[0])}</span></a>`
+  ).join("");
+
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // single observer reused for every reveal-on-scroll element, including
+  // cards injected later by the async product and FAQ renders
+  const io = reduce ? null : new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    e.target.classList.add("in");
+  }), { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
+
+  const reveal = (scope) => (scope || document).querySelectorAll(".rv:not(.in),.rvimg:not(.in)").forEach((el) => {
+    if (reduce) el.classList.add("in"); else io.observe(el);
+  });
+
+  const tag = (sel, cls, step, base) => document.querySelectorAll(sel).forEach((el, i) => {
+    el.classList.add("rv");
+    if (cls) el.classList.add(cls);
+    el.style.setProperty("--d", ((base || 0) + i * step).toFixed(2) + "s");
+  });
+  tag("#cats > a", "rv-pop", 0.05);
+  reveal();
+
+  // ---- product cards (shared by Our Product + New Arrivals) ----
+  const bySlug = new Map();
+  function cardHTML(p, i, opts) {
+    opts = opts || {};
+    bySlug.set(p.slug, p);
+    const disc = off(p);
+    const soldOut = p.soldOut || !p.inStock || p.stock === 0;
+    const href = "product.html?slug=" + encodeURIComponent(p.slug);
+    const d = (i * 0.08).toFixed(2);
+    return `<article class="pcard rv rv-pop bg-white rounded-[20px] p-3 flex flex-col shadow-[0_8px_24px_-8px_rgba(0,0,0,.35)] ring-1 ring-white/40 transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_36px_-10px_rgba(0,0,0,.45)]" style="--d:${d}s">
+      <a href="${href}" class="block group relative" aria-label="${esc(p.name)}">
+        <div class="relative aspect-square rounded-[14px] overflow-hidden bg-gradient-to-b from-[#F4F4F4] to-[#E3E3E3] grid place-items-center">
+          ${p.img ? `<img src="${esc(safeUrl(p.img, ""))}" alt="${esc(p.name)}" loading="lazy" class="absolute inset-0 w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-110 ${soldOut ? "opacity-60" : ""}">` : `<i data-lucide="shirt" class="w-14 h-14 text-ink/20"></i>`}
+          <span class="shine"></span>
+          ${opts.isNew ? `<span class="new-ribbon absolute top-2.5 right-2.5 inline-flex items-center rounded-full bg-sun text-ink text-[11px] font-extrabold tracking-wide px-2.5 py-1 shadow-sm">New</span>` : ""}
+          ${soldOut ? `<span class="badge-pop absolute top-2.5 left-2.5 inline-flex items-center rounded-full bg-ink text-white text-[11px] font-extrabold tracking-wide px-2.5 py-1 shadow-sm">Sold Out</span>` : (disc ? `<span class="badge-pop absolute top-2.5 left-2.5 inline-flex items-center rounded-full bg-[#E5322D] text-white text-[11px] font-extrabold tracking-wide px-2.5 py-1 shadow-sm">-${disc}%</span>` : "")}
+        </div>
+      </a>
+      <div class="flex flex-col flex-1 px-1.5 pt-3.5 pb-1">
+        <a href="${href}" class="hover:text-[#1D6468]"><h3 class="text-[15px] font-semibold text-ink leading-snug line-clamp-2 min-h-[2.6em]">${esc(p.name)}</h3></a>
+        <div class="mt-2 mb-3 flex items-baseline gap-2"><span class="text-[18px] font-extrabold text-[#1D6468]">${rs(p.price)}</span>${disc ? `<s class="text-[13px] text-muted">${rs(p.was)}</s>` : ""}</div>
+        <div class="cta-panel mt-auto">
+          <button ${soldOut ? "disabled" : `data-add="${esc(p.slug)}"`} class="w-full inline-flex items-center justify-center gap-2 rounded-full ${soldOut ? "bg-ink/20 text-muted cursor-not-allowed" : "bg-[#1D6468] text-white hover:bg-ink active:scale-[.97]"} text-[13px] font-bold px-5 py-2.5 transition-all" aria-label="${soldOut ? `${esc(p.name)} is sold out` : `Add ${esc(p.name)} to cart`}"><i data-lucide="shopping-bag" class="w-4 h-4"></i>${soldOut ? "Sold Out" : "Add to cart"}</button>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function newestFirst(list) {
+    const dateKeys = ["dateAdded", "createdAt", "created_at", "addedAt", "publishedAt", "date"];
+    const key = dateKeys.find((k) => list.some((p) => p[k]));
+    if (key) return [...list].sort((a, b) => new Date(b[key] || 0) - new Date(a[key] || 0));
+    if (list.some((p) => p.isNew || p.newArrival)) return [...list].filter((p) => p.isNew || p.newArrival).concat(list.filter((p) => !(p.isNew || p.newArrival)));
+    return [...list].reverse(); // best-effort fallback when no date field exists
+  }
+
+  function paintProducts(list) {
+    const picks = list.slice(0, 4);
+    $("#loved-rail").innerHTML = picks.map((p, i) => cardHTML(p, i)).join("");
+    reveal($("#loved-rail"));
+
+    const arrivals = newestFirst(list).slice(0, 12);
+    $("#new-grid").innerHTML = arrivals.map((p, i) => cardHTML(p, i, { isNew: true })).join("");
+    reveal($("#new-grid"));
+
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  window.BT_SANITY.getProducts(paintProducts).then(paintProducts);
+
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-add]");
+    if (!b) return;
+    const p = bySlug.get(b.dataset.add);
+    if (p && !p.soldOut && p.inStock !== false) {
+      Cart.add(p, p.age || (p.ages && p.ages[0]), 1);
+      window.BT_UI.toast(`${p.name} added to bag`);
+    }
+  });
+
+  // ---- FAQ accordion ----
+  const FAQS = [
+    ["What products do you offer?", "We offer a wide range of baby and kids products including Infant wear, Boys & Girls Apparel, Gift Sets, Accessories, Winter Collection, and New Arrivals."],
+    ["What sizes are available?", "Our products are available in multiple sizes suitable for infants and growing kids. Size details are listed on each product page."],
+    ["Are your products safe for babies?", "Yes, every piece is made with soft, baby-friendly materials to ensure maximum comfort and safety."],
+    ["Do you deliver across Pakistan?", "Yes, we deliver nationwide with reliable shipping, and delivery is free on orders above Rs. 4,999."],
+    ["How long does delivery take?", "Delivery usually takes 3–5 working days depending on your location."],
+    ["Can I exchange or return a product?", "Yes, we have an easy exchange and return policy — check our policy page for the full details."]
+  ];
+  $("#faq-list").innerHTML = FAQS.map(([q, a], i) =>
+    `<div class="faq-item rv" style="--d:${(i * 0.06).toFixed(2)}s">
+      <button class="faq-q" aria-expanded="false">${esc(q)}<i data-lucide="chevron-down" class="faq-chev w-5 h-5 text-[#1D6468]"></i></button>
+      <div class="faq-ans"><div><p>${esc(a)}</p></div></div>
+    </div>`
+  ).join("");
+  reveal($("#faq-list"));
+  $("#faq-list").addEventListener("click", (e) => {
+    const btn = e.target.closest(".faq-q");
+    if (!btn) return;
+    const item = btn.closest(".faq-item");
+    const open = item.classList.toggle("open");
+    btn.setAttribute("aria-expanded", String(open));
+  });
+  if (window.lucide) window.lucide.createIcons();
+
+  const teddy = $("#teddy"), prog = $("#prog"), backTop = $("#back-top");
+  let tick = false;
+  const onScroll = () => {
+    tick = false;
+    const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    const p = h > 0 ? Math.min(y / h, 1) : 0;
+    prog.style.transform = `scaleX(${p})`;
+    teddy.style.transform = `translateX(${(p * (innerWidth - 26)).toFixed(1)}px) rotate(${(p * 900).toFixed(0)}deg)`;
+    backTop.classList.toggle("show", y > innerHeight * 0.6);
+  };
+  addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+  backTop.addEventListener("click", () => scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }));
+
+  const yearEl = $("#year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+  const newsletterForm = $("#newsletter-form");
+  if (newsletterForm) newsletterForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    window.BT_UI.toast("Thanks for subscribing!");
+    newsletterForm.reset();
+  });
+
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  if (!reduce) {
+    const bb = $("#bubbles"), ic = [["star", "rgb(var(--sun))"], ["sparkles", "rgb(var(--primary))"], ["heart", "rgb(var(--secondary))"], ["cloud", "#ffffff"], ["gift", "rgb(var(--secondary))"]];
+    for (let i = 0; i < 16; i++) {
+      const e = document.createElement("span"), isEm = i % 4 === 3, sz = isEm ? rnd(16, 26) : rnd(10, 34);
+      e.className = "bub" + (isEm ? " em" : "");
+      if (isEm) { const c = ic[(i / 4 | 0) % ic.length]; e.innerHTML = `<i data-lucide="${c[0]}"></i>`; e.style.color = c[1]; }
+      e.style.cssText += `left:${rnd(2, 96)}%;width:${sz}px;height:${sz}px;--x:${rnd(-40, 40).toFixed(0)}px;--t:${rnd(7, 13).toFixed(1)}s;--w:${rnd(0, 8).toFixed(1)}s`;
+      bb.appendChild(e);
+    }
+  }
+  if (window.lucide) window.lucide.createIcons();
+})();
+</script>
+</body>
+</html>
