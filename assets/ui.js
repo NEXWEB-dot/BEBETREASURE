@@ -18,16 +18,29 @@
       #bt-ann:hover .bt-marq{animation-play-state:paused}
       @keyframes bt-pop{0%{transform:scale(1)}40%{transform:scale(1.55)}100%{transform:scale(1)}}
       .bt-pop{animation:bt-pop .35s}
-      #bt-hdr{transition:border-color .3s,background-color .3s}
-      #bt-hdr header{height:84px;transition:height .3s}
-      @media(min-width:768px){#bt-hdr header{height:108px}}
-      #bt-hdr.sc{border-color:#F3F4F6;background:rgba(255,255,255,.94)}
-      #bt-hdr.sc header{height:70px}
-      @media(min-width:768px){#bt-hdr.sc header{height:86px}}
-      #bt-hdr header img{height:4.25rem;transition:height .3s}
-      @media(min-width:768px){#bt-hdr header img{height:5.5rem}}
-      #bt-hdr.sc header img{height:3.25rem}
-      @media(min-width:768px){#bt-hdr.sc header img{height:4.25rem}}
+      #bt-hdr{transition:border-color .3s,background-color .3s,box-shadow .3s}
+      #bt-hdr header{height:76px;transition:height .3s}
+      @media(min-width:1024px){#bt-hdr header{height:84px}}
+      #bt-hdr.sc{border-color:#E8ECEC;background:rgba(255,255,255,.97);box-shadow:0 4px 20px -16px rgba(31,42,48,.22)}
+      #bt-hdr.sc header{height:66px}
+      @media(min-width:1024px){#bt-hdr.sc header{height:72px}}
+      #bt-hdr header img{height:3.75rem;transition:height .3s}
+      @media(min-width:1024px){#bt-hdr header img{height:4rem}}
+      #bt-hdr.sc header img{height:3rem}
+      @media(min-width:1024px){#bt-hdr.sc header img{height:3.25rem}}
+      .bt-desk-nav>a,.bt-desk-btn{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:#1F2A30;padding:8px 10px;border-radius:999px;transition:color .2s,background-color .2s;white-space:nowrap}
+      .bt-desk-nav>a:hover,.bt-desk-btn:hover,.bt-dd:focus-within>.bt-desk-btn{color:#1D6468;background:#F1F8F8}
+      .bt-desk-nav>a.bt-sale-link{color:#E0528A}
+      .bt-desk-nav>a.bt-sale-link:hover{background:#FDF0F5;color:#C2346D}
+      .bt-desk-nav>a.bt-xl-only{display:none}
+      @media(min-width:1280px){.bt-desk-nav>a.bt-xl-only{display:inline-flex}}
+      .bt-dd{position:relative}
+      .bt-dd-panel{position:absolute;top:100%;left:0;min-width:205px;padding-top:8px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s ease,transform .18s ease,visibility .18s ease;z-index:50}
+      .bt-dd:hover .bt-dd-panel,.bt-dd:focus-within .bt-dd-panel{opacity:1;visibility:visible;transform:none}
+      .bt-dd-card{background:#fff;border:1px solid #E6ECEC;border-radius:14px;box-shadow:0 16px 36px -14px rgba(31,42,48,.22);padding:6px}
+      .bt-dd-card a{display:flex;width:100%;padding:8px 12px;border-radius:9px;font-size:13px;font-weight:600;color:#45535B;transition:background-color .15s,color .15s}
+      .bt-dd-card a:hover{background:#F1F8F8;color:#1D6468}
+      .bt-dd:hover .bt-dd-chev,.bt-dd:focus-within .bt-dd-chev{transform:rotate(180deg)}
       .bt-burger{position:relative;width:22px;height:14px;display:block}
       .bt-burger i{position:absolute;left:0;height:2px;border-radius:2px;background:#1F2A30;transition:transform .4s cubic-bezier(.7,0,.2,1),width .3s,top .4s,opacity .2s}
       .bt-burger i:nth-child(1){top:0;width:22px}.bt-burger i:nth-child(2){top:6px;width:14px}.bt-burger i:nth-child(3){top:12px;width:22px}
@@ -175,18 +188,77 @@
           <div id="bt-marq" class="bt-marq flex w-max items-center py-2.5"></div>
           <button id="bt-annClose" class="absolute right-0 inset-y-0 w-12 grid place-items-center bg-gradient-to-l from-[#1D6468]/80 to-transparent" aria-label="Dismiss announcement"><i data-lucide="x" class="w-4 h-4"></i></button>
         </div>
-        <div id="bt-hdr" class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-transparent">
-          <header class="grid grid-cols-3 items-center px-4 md:px-8 max-w-[1280px] mx-auto">
-            <div class="flex items-center">
-              <button id="bt-menuBtn" class="flex items-center gap-3 h-10 -ml-2 px-2 rounded-full" aria-expanded="false" aria-controls="bt-drawer" aria-label="Open menu">
+        <div id="bt-hdr" class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#EFECE6]">
+          <header class="grid grid-cols-3 lg:flex lg:justify-between items-center gap-4 px-4 md:px-8 max-w-[1280px] mx-auto">
+            <!-- Mobile hamburger / Desktop logo -->
+            <div class="flex items-center lg:shrink-0">
+              <button id="bt-menuBtn" class="lg:hidden flex items-center gap-2.5 h-10 -ml-2 px-2 rounded-full" aria-expanded="false" aria-controls="bt-drawer" aria-label="Open menu">
                 <span class="bt-burger" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span id="bt-menuLbl" class="hidden md:block text-[11px] font-extrabold tracking-[1.2px] uppercase w-10 text-left">Menu</span>
+                <span id="bt-menuLbl" class="sr-only">Menu</span>
               </button>
+              <a href="index.html" class="hidden lg:inline-flex items-center shrink-0" aria-label="Bebe Treasure home">
+                <img src="${esc(cfg.LOGO_URL)}" alt="Bebe Treasure" class="w-auto">
+              </a>
             </div>
-            <a href="index.html" class="justify-self-center" aria-label="Bebe Treasure home">
+
+            <!-- Mobile centered logo -->
+            <a href="index.html" class="lg:hidden justify-self-center" aria-label="Bebe Treasure home">
               <img src="${esc(cfg.LOGO_URL)}" alt="Bebe Treasure" class="w-auto">
             </a>
-            <div class="flex items-center justify-end gap-1">
+
+            <!-- Desktop horizontal navbar -->
+            <nav class="bt-desk-nav hidden lg:flex items-center justify-center gap-0.5 xl:gap-1" aria-label="Primary navigation">
+              <a href="index.html">Home</a>
+              <a href="shop.html">Shop All</a>
+              <div class="bt-dd">
+                <a href="shop.html?cat=boys" class="bt-desk-btn">Boys<i data-lucide="chevron-down" class="bt-dd-chev w-3.5 h-3.5 text-[#55636B] transition-transform"></i></a>
+                <div class="bt-dd-panel">
+                  <div class="bt-dd-card">
+                    <a href="shop.html?cat=boys">All Boys Apparel</a>
+                    <a href="shop.html?cat=boys&type=Bottoms">Bottoms</a>
+                    <a href="shop.html?cat=boys&type=Sets%20%26%20Suits">Sets &amp; Suits</a>
+                    <a href="shop.html?cat=boys&type=T-shirts">T-shirts</a>
+                    <a href="shop.html?cat=boys&type=Undergarments">Undergarments</a>
+                  </div>
+                </div>
+              </div>
+              <div class="bt-dd">
+                <a href="shop.html?cat=girls" class="bt-desk-btn">Girls<i data-lucide="chevron-down" class="bt-dd-chev w-3.5 h-3.5 text-[#55636B] transition-transform"></i></a>
+                <div class="bt-dd-panel">
+                  <div class="bt-dd-card">
+                    <a href="shop.html?cat=girls">All Girls Apparel</a>
+                    <a href="shop.html?cat=girls&type=Bottoms">Bottoms</a>
+                    <a href="shop.html?cat=girls&type=Cord%20Sets">Cord Sets</a>
+                    <a href="shop.html?cat=girls&type=Frocks">Frocks</a>
+                    <a href="shop.html?cat=girls&type=Jacket%20%26%20Sweatshirt">Jacket &amp; Sweatshirt</a>
+                    <a href="shop.html?cat=girls&type=T-shirts">T-shirts</a>
+                    <a href="shop.html?cat=girls&type=Tops">Tops</a>
+                    <a href="shop.html?cat=girls&type=Undergarments">Undergarments</a>
+                  </div>
+                </div>
+              </div>
+              <div class="bt-dd">
+                <a href="shop.html?cat=infant" class="bt-desk-btn">Infant<i data-lucide="chevron-down" class="bt-dd-chev w-3.5 h-3.5 text-[#55636B] transition-transform"></i></a>
+                <div class="bt-dd-panel">
+                  <div class="bt-dd-card">
+                    <a href="shop.html?cat=infant">All Infant</a>
+                    <a href="shop.html?cat=infant&type=Bottoms">Bottoms</a>
+                    <a href="shop.html?cat=infant&type=Frocks">Frocks</a>
+                    <a href="shop.html?cat=infant&type=Rompers">Rompers</a>
+                    <a href="shop.html?cat=infant&type=Suit%20%26%20Sets">Suit &amp; Sets</a>
+                    <a href="shop.html?cat=infant&type=T-shirts">T-shirts</a>
+                  </div>
+                </div>
+              </div>
+              <a href="shop.html?cat=accessories">Accessories</a>
+              <a href="shop.html?cat=gift-sets">Gift Sets</a>
+              <a href="shop.html?sale=1" class="bt-sale-link">Sale</a>
+              <a href="about.html" class="bt-xl-only">About</a>
+              <a href="contact.html" class="bt-xl-only">Contact</a>
+            </nav>
+
+            <!-- Right actions -->
+            <div class="flex items-center justify-end gap-1 lg:shrink-0">
               <button id="bt-searchBtn" class="w-10 h-10 rounded-full grid place-items-center hover:bg-[#F3F4F6] transition-colors" aria-expanded="false" aria-controls="bt-searchBar" aria-label="Search"><i data-lucide="search" class="w-5 h-5"></i></button>
               <a href="orders.html" class="hidden sm:grid w-10 h-10 rounded-full place-items-center hover:bg-[#F3F4F6] transition-colors" aria-label="My orders"><i data-lucide="package" class="w-5 h-5"></i></a>
               <button id="bt-cartBtn" class="relative w-10 h-10 rounded-full grid place-items-center hover:bg-[#F3F4F6] transition-colors" aria-label="Open shopping bag" aria-controls="bt-cartDrawer" aria-expanded="false">

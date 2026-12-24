@@ -15,23 +15,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;co
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #1D6468;outline-offset:2px}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .pcard{animation:fadeUp .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
-.fgroup summary{list-style:none;cursor:pointer}.fgroup summary::-webkit-details-marker{display:none}
-.fgroup[open] .chev{transform:rotate(180deg)}
-.opt{display:flex;align-items:center;gap:10px;padding:7px 0;cursor:pointer;font-size:14px}
-.opt input{appearance:none;width:18px;height:18px;border:1.6px solid #C5CCD1;border-radius:5px;display:grid;place-items:center;transition:all .15s;flex:none}
-.opt input:checked{background:#1D6468;border-color:#1D6468}
-.opt input:checked::after{content:"";width:8px;height:8px;background:#fff;border-radius:2px}
-.opt .n{margin-left:auto;font-size:12px;color:#8A969D}
-input[type=range]{-webkit-appearance:none;appearance:none;height:4px;background:transparent;pointer-events:none;position:absolute;width:100%;top:0;left:0}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #1D6468;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2)}
-input[type=range]::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #1D6468;cursor:pointer}
-.chip{display:inline-flex;align-items:center;gap:6px;background:#E7F1F1;color:#1D6468;font-weight:700;font-size:12px;border-radius:999px;padding:6px 10px 6px 12px}
-.scrim2{position:fixed;inset:0;background:rgba(31,42,48,.45);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .35s;z-index:45}
-.scrim2.open{opacity:1;pointer-events:auto}
-.fpanel{position:fixed;inset:0 auto 0 0;width:min(380px,100%);background:#fff;z-index:46;transform:translateX(-102%);transition:transform .45s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column}
-.fpanel.open{transform:none}
-@media (min-width:1024px){.fpanel{position:static;transform:none;width:auto;z-index:auto;display:block}}
-@media (prefers-reduced-motion:reduce){.pcard{animation:none!important}.fpanel,.scrim2{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.pcard{animation:none!important}}
 </style>
 <script src="assets/config.js"></script>
 <script src="assets/security.js"></script>
@@ -55,52 +39,23 @@ input[type=range]::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;b
 
   <div class="max-w-site mx-auto px-4 md:px-6 py-8">
     <div class="flex flex-wrap items-center gap-3 pb-5 border-b border-soft">
-      <button id="openFilters" class="lg:hidden inline-flex items-center gap-2 rounded-full border border-ink/15 px-4 py-2.5 font-bold text-[13px] hover:bg-soft"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i>Filters <span id="fBadge" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-teal text-white text-[11px] grid place-items-center"></span></button>
       <p id="count" class="text-muted text-[14px]" aria-live="polite"></p>
-      <label class="relative ml-auto hidden sm:block w-64"><i data-lucide="search" class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i><span class="sr-only">Search products</span><input id="q" type="search" placeholder="Search products…" class="w-full h-11 rounded-full bg-soft pl-10 pr-4 text-[14px] focus:bg-white focus:ring-2 focus:ring-teal/40 outline-none"></label>
-      <label class="ml-auto sm:ml-0 flex items-center gap-2 text-[13px]"><span class="text-muted hidden md:inline">Sort by</span>
+      <label class="relative ml-auto w-full sm:w-64 order-3 sm:order-2"><i data-lucide="search" class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i><span class="sr-only">Search products</span><input id="q" type="search" placeholder="Search products…" class="w-full h-11 rounded-full bg-soft pl-10 pr-4 text-[14px] focus:bg-white focus:ring-2 focus:ring-teal/40 outline-none"></label>
+      <label class="ml-auto sm:ml-0 order-2 sm:order-3 flex items-center gap-2 text-[13px]"><span class="text-muted hidden md:inline">Sort by</span>
         <select id="sort" class="h-11 rounded-full border border-ink/15 bg-white px-4 font-semibold text-[13px] cursor-pointer">
           <option value="featured">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="disc">Biggest Discount</option><option value="az">Name: A to Z</option>
         </select></label>
     </div>
-    <div id="chips" class="flex flex-wrap gap-2 pt-4 empty:hidden"></div>
 
-    <div class="grid lg:grid-cols-[270px_1fr] gap-8 mt-6">
-      <div id="scrim2" class="scrim2 lg:hidden" aria-hidden="true"></div>
-      <aside id="fpanel" class="fpanel" aria-label="Filters">
-        <div class="lg:hidden flex items-center justify-between px-6 py-5 border-b border-soft"><h2 class="text-[18px] font-extrabold">Filters</h2><button id="closeFilters" class="w-9 h-9 grid place-items-center rounded-full hover:bg-soft" aria-label="Close filters"><i data-lucide="x" class="w-5 h-5"></i></button></div>
-        <div class="flex-1 overflow-y-auto px-6 lg:px-0 py-2 lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)]">
-          <label class="sm:hidden relative block my-3"><i data-lucide="search" class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i><span class="sr-only">Search</span><input id="q2" type="search" placeholder="Search products…" class="w-full h-11 rounded-full bg-soft pl-10 pr-4 outline-none"></label>
-          <details class="fgroup border-b border-soft py-4" open><summary class="flex items-center justify-between font-extrabold text-[12px] tracking-[1.2px] uppercase">Category <i data-lucide="chevron-down" class="chev w-4 h-4 transition-transform"></i></summary><div id="fCat" class="mt-2"></div></details>
-          <details class="fgroup border-b border-soft py-4" open><summary class="flex items-center justify-between font-extrabold text-[12px] tracking-[1.2px] uppercase">Style <i data-lucide="chevron-down" class="chev w-4 h-4 transition-transform"></i></summary><div id="fType" class="mt-2"></div></details>
-          <details class="fgroup border-b border-soft py-4" open><summary class="flex items-center justify-between font-extrabold text-[12px] tracking-[1.2px] uppercase">Age <i data-lucide="chevron-down" class="chev w-4 h-4 transition-transform"></i></summary><div id="fAge" class="mt-2"></div></details>
-          <details class="fgroup border-b border-soft py-4" open><summary class="flex items-center justify-between font-extrabold text-[12px] tracking-[1.2px] uppercase">Price <i data-lucide="chevron-down" class="chev w-4 h-4 transition-transform"></i></summary>
-            <div class="mt-5 px-1">
-              <div class="relative h-5"><div class="absolute top-[8px] inset-x-0 h-1 rounded bg-soft"></div><div id="track" class="absolute top-[8px] h-1 rounded bg-teal"></div>
-                <input id="pmin" type="range" aria-label="Minimum price"><input id="pmax" type="range" aria-label="Maximum price"></div>
-              <div class="flex items-center justify-between mt-4 text-[13px] font-bold"><span id="pminL"></span><span class="text-muted font-normal">to</span><span id="pmaxL"></span></div>
-            </div></details>
-          <div class="py-4 space-y-1">
-            <label class="opt"><input id="fSale" type="checkbox"><span class="font-semibold">On sale only</span></label>
-            <label class="opt"><input id="fWish" type="checkbox"><span class="font-semibold">Saved wishlist only</span></label>
-          </div>
-        </div>
-        <div class="flex gap-3 p-5 border-t border-soft lg:border-0 lg:px-0">
-          <button id="clear" class="flex-1 rounded-full border border-ink/15 py-3 font-bold text-[13px] hover:bg-soft">Clear all</button>
-          <button id="apply" class="lg:hidden flex-1 rounded-full bg-teal text-white py-3 font-bold text-[13px]">Show <span id="applyN"></span> items</button>
-        </div>
-      </aside>
-
-      <section aria-label="Products">
-        <div id="grid" class="grid grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-5"></div>
-        <div id="empty" class="hidden text-center py-20">
-          <div class="mx-auto w-16 h-16 rounded-full bg-soft grid place-items-center"><i data-lucide="search-x" class="w-7 h-7 text-muted"></i></div>
-          <h3 class="mt-4 text-[20px] font-extrabold">No products match</h3>
-          <p class="text-muted mt-1">Try removing a filter or widening the price range.</p>
-          <button id="clear2" class="mt-5 rounded-full bg-teal text-white font-bold px-6 py-3">Clear all filters</button>
-        </div>
-      </section>
-    </div>
+    <section aria-label="Products" class="mt-6">
+      <div id="grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></div>
+      <div id="empty" class="hidden text-center py-20">
+        <div class="mx-auto w-16 h-16 rounded-full bg-soft grid place-items-center"><i data-lucide="search-x" class="w-7 h-7 text-muted"></i></div>
+        <h3 class="mt-4 text-[20px] font-extrabold">No products found</h3>
+        <p class="text-muted mt-1">Try another search or view all products.</p>
+        <a href="shop.html" id="viewAll" class="inline-block mt-5 rounded-full bg-teal text-white font-bold px-6 py-3 hover:opacity-90">View all products</a>
+      </div>
+    </section>
   </div>
 </main>
 
@@ -114,7 +69,6 @@ input[type=range]::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;b
   window.BT_UI.initLayout();
 
   let P = [];
-  let LO = 0, HI = 5000;
   const CATS = {
     boys: "Boys Apparel",
     girls: "Girls Apparel",
@@ -124,64 +78,26 @@ input[type=range]::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;b
     "new-arrival": "New Arrival",
     "winter-collection": "Winter Collection"
   };
-  const S = { cat: new Set(), type: new Set(), age: new Set(), min: 0, max: 5000, sale: false, wish: false, q: "", sort: "featured" };
 
-  (() => {
-    const u = new URLSearchParams(location.search);
-    if (u.get("cat") && CATS[u.get("cat")]) S.cat.add(u.get("cat"));
-    if (u.get("type")) S.type.add(u.get("type"));
-    if (u.get("age")) S.age.add(u.get("age"));
-    if (u.get("sale")) S.sale = true;
-    if (u.get("q")) S.q = u.get("q").slice(0, 100);
-  })();
+  // Preserve URL query support so navbar, hero, and search bar links keep working
+  const params = new URLSearchParams(location.search);
+  const S = {
+    cat: params.get("cat") && CATS[params.get("cat")] ? params.get("cat") : "",
+    type: params.get("type") || "",
+    age: params.get("age") || "",
+    sale: Boolean(params.get("sale")),
+    q: (params.get("q") || "").slice(0, 100),
+    sort: "featured"
+  };
 
-  const pmin = $("#pmin"), pmax = $("#pmax");
-  function track() {
-    const span = Math.max(1, HI - LO);
-    const a = ((S.min - LO) / span) * 100;
-    const b = ((S.max - LO) / span) * 100;
-    $("#track").style.left = a + "%";
-    $("#track").style.right = (100 - b) + "%";
-    $("#pminL").textContent = rs(S.min);
-    $("#pmaxL").textContent = rs(S.max);
-  }
-
-  function buildFilterGroups() {
-    const ALL_TYPES = ["Bottoms", "Cord Sets", "Frocks", "Jacket & Sweatshirt", "Rompers", "Sets & Suits", "Suit & Sets", "T-shirts", "Tops", "Undergarments", "Accessories", "Gift Sets", "Denim", "Co-ord Sets", "Sportswear", "Dresses & Skirts"];
-    const types = [...new Set([...P.map((p) => p.type), ...ALL_TYPES.filter((t) => P.some((p) => p.type === t) || S.type.has(t))])];
-    const AGES = ["0-1 years", "1-3 years", "2-4 years", "4-6 years"].filter((a) => P.some((p) => p.age === a || (p.ages && p.ages.includes(a))));
-    const group = (el, key, vals, label) => {
-      $(el).innerHTML = vals.map((v) =>
-        `<label class="opt"><input type="checkbox" data-k="${esc(key)}" value="${esc(v)}"><span>${esc(label ? label(v) : v)}</span><span class="n" data-n="${esc(key)}:${esc(v)}"></span></label>`
-      ).join("");
-    };
-    group("#fCat", "cat", Object.keys(CATS), (v) => CATS[v]);
-    group("#fType", "type", types);
-    group("#fAge", "age", AGES);
-
-    const prices = P.map((p) => p.price);
-    if (prices.length) {
-      LO = Math.floor(Math.min(...prices) / 50) * 50;
-      HI = Math.ceil(Math.max(...prices) / 50) * 50;
-      if (S.min === 0 && S.max === 5000) { S.min = LO; S.max = HI; }
-      S.min = Math.max(LO, Math.min(S.min, HI));
-      S.max = Math.min(HI, Math.max(S.max, LO));
-    }
-    [pmin, pmax].forEach((r) => { r.min = LO; r.max = HI; r.step = 50; });
-    pmin.value = S.min;
-    pmax.value = S.max;
-  }
-
-  function match(p, skip) {
-    if (skip !== "cat" && S.cat.size && !S.cat.has(p.cat)) return false;
-    if (skip !== "type" && S.type.size && !S.type.has(p.type)) return false;
-    if (skip !== "age" && S.age.size) {
+  function match(p) {
+    if (S.cat && p.cat !== S.cat) return false;
+    if (S.type && p.type !== S.type) return false;
+    if (S.age) {
       const pAges = Array.isArray(p.ages) ? p.ages : [p.age];
-      if (!pAges.some((a) => S.age.has(a))) return false;
+      if (!pAges.includes(S.age)) return false;
     }
-    if (p.price < S.min || p.price > S.max) return false;
     if (S.sale && !off(p)) return false;
-    if (S.wish && !Wishlist.has(p.slug)) return false;
     if (S.q && !p.name.toLowerCase().includes(S.q.toLowerCase())) return false;
     return true;
   }
@@ -219,105 +135,30 @@ input[type=range]::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;b
     az: (a, b) => a.name.localeCompare(b.name)
   };
 
-  function render(sync = true) {
-    const list = P.filter((p) => match(p)).sort(sorts[S.sort]);
+  function render() {
+    const list = P.filter(match).sort(sorts[S.sort]);
     $("#grid").innerHTML = list.map(card).join("");
     $("#empty").classList.toggle("hidden", list.length > 0);
-    $("#count").innerHTML = `<b class="text-ink">${list.length}</b> of ${P.length} products`;
-    $("#applyN").textContent = list.length;
-
-    document.querySelectorAll("[data-n]").forEach((el) => {
-      const [k, v] = el.dataset.n.split(":");
-      el.textContent = P.filter((p) => {
-        if (k === "age") return (Array.isArray(p.ages) ? p.ages.includes(v) : p.age === v) && match(p, k);
-        return p[k] === v && match(p, k);
-      }).length;
-    });
-    document.querySelectorAll(".opt input[data-k]").forEach((i) => { i.checked = S[i.dataset.k].has(i.value); });
-    $("#fSale").checked = S.sale;
-    $("#fWish").checked = S.wish;
-    pmin.value = S.min;
-    pmax.value = S.max;
-    track();
+    $("#count").innerHTML = `<b class="text-ink">${list.length}</b> ${list.length === 1 ? "product" : "products"}`;
     if (document.activeElement !== $("#q")) $("#q").value = S.q;
-    if (document.activeElement !== $("#q2")) $("#q2").value = S.q;
     $("#sort").value = S.sort;
 
-    const one = S.cat.size === 1 ? [...S.cat][0] : null;
-    $("#pageTitle").textContent = one ? CATS[one] : S.sale && !S.cat.size ? "On Sale" : "Shop All";
-    $("#crumb").textContent = $("#pageTitle").textContent;
+    const title = S.cat ? CATS[S.cat] : S.sale ? "On Sale" : S.type ? S.type : "Shop All";
+    $("#pageTitle").textContent = title;
+    $("#crumb").textContent = title;
 
-    const chips = [];
-    S.cat.forEach((v) => chips.push(["cat", v, CATS[v]]));
-    S.type.forEach((v) => chips.push(["type", v, v]));
-    S.age.forEach((v) => chips.push(["age", v, v]));
-    if (S.min > LO || S.max < HI) chips.push(["price", "", `${rs(S.min)} – ${rs(S.max)}`]);
-    if (S.sale) chips.push(["sale", "", "On sale"]);
-    if (S.wish) chips.push(["wish", "", "Saved wishlist"]);
-    if (S.q) chips.push(["q", "", `“${S.q}”`]);
-
-    $("#chips").innerHTML = chips.length
-      ? chips.map(([k, v, l]) => `<button class="chip" data-chip="${esc(k)}" data-v="${esc(v)}" aria-label="Remove filter ${esc(l)}">${esc(l)}<i data-lucide="x" class="w-3.5 h-3.5"></i></button>`).join("") + `<button id="clear3" class="text-[12px] font-bold text-muted underline ml-1">Clear all</button>`
-      : "";
-    const fb = $("#fBadge");
-    fb.textContent = chips.length;
-    fb.classList.toggle("hidden", !chips.length);
-    fb.classList.toggle("grid", !!chips.length);
-
-    if (sync) {
-      const u = new URLSearchParams();
-      if (S.cat.size === 1) u.set("cat", [...S.cat][0]);
-      if (S.type.size === 1) u.set("type", [...S.type][0]);
-      if (S.age.size === 1) u.set("age", [...S.age][0]);
-      if (S.sale) u.set("sale", "1");
-      if (S.q) u.set("q", S.q);
-      history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u : ""));
-    }
     if (window.lucide) window.lucide.createIcons();
   }
 
-  function clearAll() {
-    S.cat.clear(); S.type.clear(); S.age.clear();
-    S.min = LO; S.max = HI; S.sale = false; S.wish = false; S.q = "";
-    render();
-  }
-
-  pmin.oninput = () => { S.min = Math.min(+pmin.value, S.max - 50); pmin.value = S.min; render(); };
-  pmax.oninput = () => { S.max = Math.max(+pmax.value, S.min + 50); pmax.value = S.max; render(); };
-
-  document.addEventListener("change", (e) => {
-    const i = e.target.closest(".opt input[data-k]");
-    if (i) {
-      const s = S[i.dataset.k];
-      i.checked ? s.add(i.value) : s.delete(i.value);
-      render();
-    }
-  });
-  $("#fSale").onchange = (e) => { S.sale = e.target.checked; render(); };
-  $("#fWish").onchange = (e) => { S.wish = e.target.checked; render(); };
   $("#sort").onchange = (e) => { S.sort = e.target.value; render(); };
-  ["#q", "#q2"].forEach((s) => $(s).addEventListener("input", (e) => { S.q = e.target.value.trim(); render(); }));
-  $("#chips").addEventListener("click", (e) => {
-    if (e.target.closest("#clear3")) return clearAll();
-    const c = e.target.closest("[data-chip]");
-    if (!c) return;
-    const k = c.dataset.chip, v = c.dataset.v;
-    if (k === "price") { S.min = LO; S.max = HI; }
-    else if (k === "sale") S.sale = false;
-    else if (k === "wish") S.wish = false;
-    else if (k === "q") S.q = "";
-    else S[k].delete(v);
-    render();
-  });
-  $("#clear").onclick = clearAll;
-  $("#clear2").onclick = clearAll;
+  $("#q").addEventListener("input", (e) => { S.q = e.target.value.trim(); render(); });
 
   $("#grid").addEventListener("click", (e) => {
     const w = e.target.closest("[data-wish]");
     if (w) {
       const added = Wishlist.toggle(w.dataset.wish);
       window.BT_UI.toast(added ? "Saved to wishlist" : "Removed from wishlist");
-      render(false);
+      render();
       return;
     }
     const b = e.target.closest("[data-add]");
@@ -329,17 +170,9 @@ input[type=range]::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;b
     }
   });
 
-  const fp = $("#fpanel"), sc2 = $("#scrim2");
-  const setF = (o) => { fp.classList.toggle("open", o); sc2.classList.toggle("open", o); document.body.classList.toggle("overflow-hidden", o); };
-  $("#openFilters").onclick = () => setF(true);
-  $("#closeFilters").onclick = () => setF(false);
-  $("#apply").onclick = () => setF(false);
-  sc2.onclick = () => setF(false);
-
   function loadCatalog(list) {
     P = list;
-    buildFilterGroups();
-    render(false);
+    render();
   }
   window.BT_SANITY.getProducts(loadCatalog).then(loadCatalog);
 })();

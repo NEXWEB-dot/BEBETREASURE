@@ -11,7 +11,7 @@
 tailwind.config={theme:{extend:{colors:{primary:'rgb(var(--primary) / <alpha-value>)',secondary:'rgb(var(--secondary) / <alpha-value>)',infant:'rgb(var(--infant) / <alpha-value>)',sun:'rgb(var(--sun) / <alpha-value>)',honey:'rgb(var(--honey) / <alpha-value>)',amber:'rgb(var(--amber) / <alpha-value>)',warm:'rgb(var(--warm) / <alpha-value>)',toddler:'#86184A',ink:'#1F2A30',muted:'#55636B',soft:'#F3F4F6'},borderRadius:{card:'16px',chip:'10px'},maxWidth:{site:'1200px'}}}}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Fredericka+the+Great&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Fredericka+the+Great&family=Jost:wght@300;400;500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 .flash-h{font-family:"Chewy",cursive;letter-spacing:.5px}
 .flash-alert{font-family:"Fredericka the Great","Chewy",cursive;color:#B9E04A}
@@ -50,7 +50,35 @@ a:focus-visible,button:focus-visible{outline:2px solid rgb(var(--primary));outli
 .faq-ans p{padding:0 18px 16px;color:#55636B;font-size:13.5px;line-height:1.65}
 #back-top{opacity:0;pointer-events:none;transform:translateY(14px) scale(.9);transition:opacity .3s ease,transform .3s cubic-bezier(.2,.7,.2,1)}
 #back-top.show{opacity:1;pointer-events:auto;transform:none}
-@media (prefers-reduced-motion:reduce){.bub,.heart,.rv,.rvimg{animation:none!important;opacity:1!important;transform:none!important;transition:none!important}.faq-ans{transition:none}#back-top{transition:opacity .2s ease}}
+.hero-fade{animation:heroFade .38s cubic-bezier(.2,.7,.2,1) both}
+@keyframes heroFade{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+.htab{position:relative;padding:6px 2px;font-size:13px;font-weight:700;color:#68767E;transition:color .2s}
+.htab:hover{color:#1F2A30}
+.htab[aria-selected="true"]{color:#1D6468}
+.htab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:#1D6468}
+.hcar-track{display:flex;transition:transform .72s cubic-bezier(.22,.72,.2,1);will-change:transform}
+.hcar-slide{flex:0 0 100%;width:100%;position:relative}
+.hcar-img{transform:scale(1.045);transition:transform 1.4s cubic-bezier(.22,.72,.2,1)}
+.hcar-slide.is-active .hcar-img{transform:scale(1)}
+.hcar-vignette{background:radial-gradient(ellipse at center,rgba(36,22,20,.46) 0%,rgba(36,22,20,.28) 55%,rgba(36,22,20,.42) 100%),linear-gradient(180deg,rgba(36,22,20,.14) 0%,rgba(36,22,20,.24) 50%,rgba(36,22,20,.44) 100%)}
+.hcar-serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;letter-spacing:.015em;text-shadow:0 2px 28px rgba(20,10,8,.32)}
+.hcar-sub{font-family:"Jost",system-ui,sans-serif;font-weight:400;letter-spacing:.2em;text-shadow:0 1px 14px rgba(20,10,8,.35)}
+@media (min-width:640px){.hcar-sub{letter-spacing:.3em}}
+.hcar-rule{height:1px;background:rgba(255,253,249,.62);flex:1;min-width:16px;max-width:42px}
+@media (min-width:640px){.hcar-rule{max-width:74px}}
+.hcar-btn{font-family:"Jost",system-ui,sans-serif;font-weight:400;letter-spacing:.22em;border:1px solid rgba(255,253,249,.82);background:rgba(36,22,20,.18);backdrop-filter:blur(2px);color:#FFFDF9;transition:background-color .28s ease,color .28s ease,border-color .28s ease}
+.hcar-btn:hover{background:#FFFDF9;color:#2B1D1B;border-color:#FFFDF9}
+.hcar-copy{opacity:0;transform:translateY(12px);transition:opacity .7s ease .15s,transform .75s cubic-bezier(.22,.72,.2,1) .15s}
+.hcar-slide.is-active .hcar-copy{opacity:1;transform:none}
+.hcar-dot{transition:width .32s ease,background-color .32s ease}
+.bt-skel{background:linear-gradient(90deg,#ECEFEF 25%,#F7F9F9 50%,#ECEFEF 75%);background-size:200% 100%;animation:btShimmer 1.35s ease-in-out infinite}
+@keyframes btShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.img-lazy{opacity:0;transition:opacity .45s ease}
+.img-lazy.loaded{opacity:1}
+.pcard.rv{transform:translate3d(0,30px,0) scale(.97);transition:opacity .55s ease var(--d,0s),transform .6s cubic-bezier(.22,.72,.2,1) var(--d,0s)}
+.pcard.rv.in{opacity:1;transform:none}
+.pcard.rv.in:hover{transform:translateY(-4px);transition-delay:0s}
+@media (prefers-reduced-motion:reduce){.bub,.heart,.rv,.rvimg,.hero-fade,.bt-skel{animation:none!important;opacity:1!important;transform:none!important;transition:none!important}.hcar-track,.hcar-dot,.hcar-img,.hcar-copy{transition:none!important;opacity:1!important;transform:none!important}.img-lazy{opacity:1!important;transition:none!important}.faq-ans{transition:none}#back-top{transition:opacity .2s ease}}
 </style>
 <script src="assets/config.js"></script>
 <script src="assets/security.js"></script>
@@ -63,13 +91,116 @@ a:focus-visible,button:focus-visible{outline:2px solid rgb(var(--primary));outli
 
 <div id="bt-top"></div>
 
-<!-- hero -->
-<section aria-label="Hero" class="relative">
-  <div class="relative overflow-hidden">
-    <a href="shop.html" class="block w-full"><picture><source id="heroM" media="(max-width:640px)"><img id="hero" alt="Bebe Treasure new season" class="w-full h-auto block"></picture></a>
-    <div id="bubbles" class="absolute inset-0 overflow-hidden pointer-events-none z-10" aria-hidden="true"></div>
+<!-- hero: Option B (Editorial Serif Full-Bleed Carousel using Images/) -->
+<section id="hero-carousel" aria-roledescription="carousel" aria-label="Featured collections carousel" class="relative overflow-hidden bg-[#3B2623] group/car">
+  <div id="hcar-track" class="hcar-track">
+    <!-- Static first slide for instant LCP -->
+    <div class="hcar-slide is-active">
+      <div class="relative w-full h-[270px] min-[420px]:h-[320px] sm:h-[440px] md:h-[520px] lg:h-[580px] xl:h-[620px] overflow-hidden">
+        <img src="Images/Gingham_co-ord_set_and_shorts_0ea8fea5%20(1).jpg" alt="Girls black and white gingham bow co-ord top with white ruffled shorts" fetchpriority="high" class="hcar-img w-full h-full object-cover object-center block">
+        <div class="hcar-vignette absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-5 sm:px-14 pb-7 sm:pb-8">
+          <div class="hcar-copy w-full max-w-3xl mx-auto">
+            <h1 class="hcar-serif text-[#FFFDF9] text-[32px] min-[420px]:text-[38px] sm:text-[56px] md:text-[68px] lg:text-[78px] leading-[1.06]">Gingham in Bloom</h1>
+            <div class="mt-2.5 sm:mt-4 flex items-center justify-center gap-2.5 sm:gap-5 px-2">
+              <span class="hcar-rule" aria-hidden="true"></span>
+              <p class="hcar-sub text-[#FFFDF9]/95 text-[10px] sm:text-[12.5px] md:text-[13px] uppercase whitespace-nowrap">Girls Edit &rsquo;26</p>
+              <span class="hcar-rule" aria-hidden="true"></span>
+            </div>
+            <div class="mt-4 sm:mt-8">
+              <a href="shop.html?cat=girls" class="hcar-btn inline-flex items-center justify-center px-6 sm:px-10 py-2 sm:py-3 text-[10.5px] sm:text-[11.5px] uppercase">Shop Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle edge arrows (appear cleanly on hover / focus) -->
+  <button type="button" id="hcar-prev" aria-label="Previous slide" class="hidden sm:grid absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/20 hover:bg-black/45 text-[#FFFDF9] backdrop-blur-sm place-items-center transition-all opacity-0 group-hover/car:opacity-100 focus:opacity-100">
+    <i data-lucide="chevron-left" class="w-5 h-5"></i>
+  </button>
+  <button type="button" id="hcar-next" aria-label="Next slide" class="hidden sm:grid absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/20 hover:bg-black/45 text-[#FFFDF9] backdrop-blur-sm place-items-center transition-all opacity-0 group-hover/car:opacity-100 focus:opacity-100">
+    <i data-lucide="chevron-right" class="w-5 h-5"></i>
+  </button>
+
+  <!-- Floating white pill & dot indicators overlaid at bottom center -->
+  <div id="hcar-dots" class="absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 py-1" aria-label="Choose slide"></div>
+</section>
+
+<!--
+  PRESERVED HERO (Option A: Editorial Split Grid) — uncomment this section and the matching JS block to revert.
+<section aria-label="Hero" class="bg-[#FAF7F2] border-b border-[#EAE5DC]">
+  <div class="max-w-site mx-auto px-4 sm:px-6 py-10 md:py-14 lg:py-16">
+    <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      [Left: clean editorial copy]
+      <div class="lg:col-span-5 text-center lg:text-left">
+        <p class="text-[11px] font-extrabold tracking-[1.8px] uppercase text-[#1D6468]">New Season · Ages 0–6</p>
+        <h1 class="mt-3 text-[34px] sm:text-[42px] lg:text-[46px] font-extrabold text-ink leading-[1.08] tracking-[-0.025em]">
+          Soft, everyday outfits for little ones.
+        </h1>
+        <p class="mt-4 text-[15px] text-muted leading-relaxed max-w-md mx-auto lg:mx-0">
+          Breathable combed cotton and gentle linings crafted for sensitive baby skin — delivered across Pakistan with Cash on Delivery.
+        </p>
+
+        <div class="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3">
+          <a href="shop.html" class="group inline-flex items-center justify-center gap-2 rounded-full bg-[#1D6468] text-white font-bold text-[14px] px-7 py-3.5 hover:bg-ink active:scale-[.98] transition-colors">
+            Shop Collection
+            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+          </a>
+          <a id="hero-wa" href="contact.html" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 bg-white text-ink font-bold text-[14px] px-6 py-3.5 hover:border-[#1D6468] hover:text-[#1D6468] transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            Sizing Help
+          </a>
+        </div>
+
+        <div class="mt-7 pt-5 border-t border-[#E6E0D6] flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 text-[12.5px]">
+          <span class="text-[11px] font-bold tracking-[1px] uppercase text-muted">Shop by age</span>
+          <a href="shop.html?age=0-1+years" class="font-bold text-ink hover:text-[#1D6468] underline underline-offset-4 decoration-ink/20 hover:decoration-[#1D6468]">0–1y</a>
+          <a href="shop.html?age=1-3+years" class="font-bold text-ink hover:text-[#1D6468] underline underline-offset-4 decoration-ink/20 hover:decoration-[#1D6468]">1–3y</a>
+          <a href="shop.html?age=2-4+years" class="font-bold text-ink hover:text-[#1D6468] underline underline-offset-4 decoration-ink/20 hover:decoration-[#1D6468]">2–4y</a>
+          <a href="shop.html?age=4-6+years" class="font-bold text-ink hover:text-[#1D6468] underline underline-offset-4 decoration-ink/20 hover:decoration-[#1D6468]">4–6y</a>
+        </div>
+      </div>
+
+      [Right: clean 3-up portrait outfit showcase]
+      <div class="lg:col-span-7">
+        <div id="hero-showcase" role="region" aria-roledescription="carousel" aria-label="Featured outfits">
+          <div class="flex items-center justify-between border-b border-[#E6E0D6] mb-4">
+            <div id="hero-tabs" class="flex items-center gap-5" role="tablist" aria-label="Filter featured outfits">
+              <button type="button" role="tab" aria-selected="true" data-htab="all" class="htab">All</button>
+              <button type="button" role="tab" aria-selected="false" data-htab="boys" class="htab">Boys</button>
+              <button type="button" role="tab" aria-selected="false" data-htab="girls" class="htab">Girls</button>
+            </div>
+            <div class="flex items-center gap-1.5 pb-2">
+              <button type="button" id="hero-prev" aria-label="Previous outfits" class="w-8 h-8 rounded-full border border-ink/15 bg-white text-ink grid place-items-center hover:border-[#1D6468] hover:text-[#1D6468] transition-colors"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+              <button type="button" id="hero-next" aria-label="Next outfits" class="w-8 h-8 rounded-full border border-ink/15 bg-white text-ink grid place-items-center hover:border-[#1D6468] hover:text-[#1D6468] transition-colors"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+
+          <div id="hero-stage" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 sm:gap-4">
+            <div class="animate-pulse flex flex-col">
+              <div class="aspect-[3/4] rounded-xl bg-[#EAE5DC]"></div>
+              <div class="mt-3 h-3.5 w-3/4 rounded bg-[#EAE5DC]"></div>
+              <div class="mt-2 h-3.5 w-1/3 rounded bg-[#EAE5DC]"></div>
+            </div>
+            <div class="animate-pulse flex flex-col">
+              <div class="aspect-[3/4] rounded-xl bg-[#EAE5DC]"></div>
+              <div class="mt-3 h-3.5 w-3/4 rounded bg-[#EAE5DC]"></div>
+              <div class="mt-2 h-3.5 w-1/3 rounded bg-[#EAE5DC]"></div>
+            </div>
+            <div class="hidden sm:flex animate-pulse flex-col">
+              <div class="aspect-[3/4] rounded-xl bg-[#EAE5DC]"></div>
+              <div class="mt-3 h-3.5 w-3/4 rounded bg-[#EAE5DC]"></div>
+              <div class="mt-2 h-3.5 w-1/3 rounded bg-[#EAE5DC]"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
+-->
 
 <main class="max-w-site mx-auto px-4">
   <!-- category circles -->
@@ -92,8 +223,13 @@ a:focus-visible,button:focus-visible{outline:2px solid rgb(var(--primary));outli
     <span class="absolute -left-16 -top-20 w-52 h-52 rounded-full bg-white/5 pointer-events-none" aria-hidden="true"></span>
     <p class="rv relative text-center text-sun text-[11px] font-extrabold tracking-[1.5px] uppercase">Hand-picked for you</p>
     <h2 id="lovedT" class="rv relative text-center text-white text-[34px] md:text-[48px] font-semibold leading-tight mt-1">Our Product</h2>
-    <div id="loved-rail" class="relative grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-6"></div>
-    <div class="relative text-center mt-8"><a href="shop.html" class="group inline-flex items-center gap-1.5 bg-white text-[#1D6468] font-bold text-[13px] rounded-full px-6 py-2.5 transition-transform duration-300 hover:scale-[1.05] active:scale-[.97]">View all <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i></a></div>
+    <div id="loved-rail" class="relative grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-6" aria-busy="true">
+      <div class="bg-white rounded-[20px] p-3 flex flex-col"><div class="bt-skel aspect-[3/4] rounded-[14px]"></div><div class="mt-3.5 h-4 w-4/5 rounded bt-skel"></div><div class="mt-2 h-4 w-1/2 rounded bt-skel"></div><div class="mt-4 h-10 w-full rounded-full bt-skel"></div></div>
+      <div class="bg-white rounded-[20px] p-3 flex flex-col"><div class="bt-skel aspect-[3/4] rounded-[14px]"></div><div class="mt-3.5 h-4 w-3/4 rounded bt-skel"></div><div class="mt-2 h-4 w-2/5 rounded bt-skel"></div><div class="mt-4 h-10 w-full rounded-full bt-skel"></div></div>
+      <div class="bg-white rounded-[20px] p-3 flex flex-col"><div class="bt-skel aspect-[3/4] rounded-[14px]"></div><div class="mt-3.5 h-4 w-4/5 rounded bt-skel"></div><div class="mt-2 h-4 w-1/2 rounded bt-skel"></div><div class="mt-4 h-10 w-full rounded-full bt-skel"></div></div>
+      <div class="bg-white rounded-[20px] p-3 flex flex-col"><div class="bt-skel aspect-[3/4] rounded-[14px]"></div><div class="mt-3.5 h-4 w-3/5 rounded bt-skel"></div><div class="mt-2 h-4 w-2/5 rounded bt-skel"></div><div class="mt-4 h-10 w-full rounded-full bt-skel"></div></div>
+    </div>
+    <div class="relative text-center mt-8"><a href="shop.html" class="rv rv-pop group inline-flex items-center gap-1.5 bg-white text-[#1D6468] font-bold text-[13px] rounded-full px-6 py-2.5 transition-transform duration-300 hover:scale-[1.05] active:scale-[.97]">View all <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i></a></div>
   </div>
 </section>
 
@@ -153,8 +289,6 @@ a:focus-visible,button:focus-visible{outline:2px solid rgb(var(--primary));outli
   window.BT_UI.initLayout();
 
   const IMG = {
-    banner: cfg.HERO_BANNER_URL,
-    bannerM: cfg.HERO_BANNER_URL,
     flash: "https://bebetreasure.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-12-at-4.07.53-PM.jpeg",
     track: "https://bebetreasure.com/wp-content/uploads/2026/07/Knit-Green-Co-ord-Set-10-1.jpg",
     boys: "https://bebetreasure.com/wp-content/uploads/2026/07/Knit-Green-Co-ord-Set-23.jpg",
@@ -167,9 +301,12 @@ a:focus-visible,button:focus-visible{outline:2px solid rgb(var(--primary));outli
   };
 
   $("#flash").style.backgroundImage = `url(${IMG.flash})`;
-  $("#hero").src = IMG.banner;
-  $("#heroM").srcset = IMG.bannerM;
   $("#feat").src = IMG.track;
+  const waMsg = encodeURIComponent("Hi Bebe Treasure! I need help picking the right size for my little one.");
+  const waEl = $("#hero-wa");
+  if (waEl && cfg.WHATSAPP) waEl.href = `https://wa.me/${encodeURIComponent(cfg.WHATSAPP)}?text=${waMsg}`;
+  const freeEl = $("#hero-freeover");
+  if (freeEl && cfg.FREE_OVER) freeEl.textContent = rs(cfg.FREE_OVER);
 
   const cats = [
     ["Boys Apparel", IMG.boys, "shop.html?cat=boys"],
@@ -202,18 +339,53 @@ a:focus-visible,button:focus-visible{outline:2px solid rgb(var(--primary));outli
   tag("#cats > a", "rv-pop", 0.05);
   reveal();
 
+  // ---- bandwidth-saving viewport lazy loader for card images ----
+  const imgCache = new Set();
+  const hydrateImg = (img) => {
+    const src = img.getAttribute("data-src");
+    if (!src) return;
+    img.removeAttribute("data-src");
+    const done = () => {
+      img.classList.add("loaded");
+      imgCache.add(src);
+      const wrap = img.closest(".img-wrap");
+      if (wrap) wrap.classList.remove("bt-skel");
+    };
+    img.addEventListener("load", done, { once: true });
+    img.addEventListener("error", done, { once: true });
+    img.src = src;
+    if (img.complete && img.naturalWidth > 0) done();
+  };
+  const lazyIO = ("IntersectionObserver" in window)
+    ? new IntersectionObserver((es) => es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        lazyIO.unobserve(e.target);
+        hydrateImg(e.target);
+      }), { rootMargin: "160px 0px", threshold: 0.01 })
+    : null;
+  const observeLazyImages = (scope) => (scope || document).querySelectorAll("img[data-src]").forEach((img) => {
+    if (imgCache.has(img.getAttribute("data-src")) || !lazyIO) hydrateImg(img);
+    else lazyIO.observe(img);
+  });
+
   // ---- product cards (shared by Our Product + New Arrivals) ----
   const bySlug = new Map();
+  const thumb = (url) => (window.BT_SANITY && window.BT_SANITY.thumbUrl) ? window.BT_SANITY.thumbUrl(url, 480) : url;
   function cardHTML(p, i, opts) {
     opts = opts || {};
     bySlug.set(p.slug, p);
     const disc = off(p);
     const soldOut = p.soldOut || !p.inStock || p.stock === 0;
     const href = "product.html?slug=" + encodeURIComponent(p.slug);
-    return `<article class="pcard bg-white rounded-[20px] p-3 flex flex-col shadow-[0_8px_24px_-8px_rgba(0,0,0,.35)] ring-1 ring-white/40 transition-transform duration-200 hover:-translate-y-1">
+    const imgSrc = p.img ? esc(safeUrl(thumb(p.img), "")) : "";
+    const revealCls = opts.reveal ? "rv" : "";
+    const revealDelay = opts.reveal ? ` style="--d:${(Math.min(i, 7) * 0.08).toFixed(2)}s"` : "";
+    const imgAttr = opts.deferImg ? `data-src="${imgSrc}"` : `src="${imgSrc}"`;
+    const imgCls = `absolute inset-0 w-full h-full object-cover object-top ${opts.deferImg ? "img-lazy" : ""} ${soldOut ? "opacity-60" : ""}`;
+    return `<article class="pcard ${revealCls} bg-white rounded-[20px] p-3 flex flex-col shadow-[0_8px_24px_-8px_rgba(0,0,0,.35)] ring-1 ring-white/40 transition-transform duration-200 hover:-translate-y-1"${revealDelay}>
       <a href="${href}" class="block group relative" aria-label="${esc(p.name)}">
-        <div class="relative aspect-square rounded-[14px] overflow-hidden bg-gradient-to-b from-[#F4F4F4] to-[#E3E3E3] grid place-items-center">
-          ${p.img ? `<img src="${esc(safeUrl(p.img, ""))}" alt="${esc(p.name)}" loading="lazy" class="absolute inset-0 w-full h-full object-contain p-2 ${soldOut ? "opacity-60" : ""}">` : `<i data-lucide="shirt" class="w-14 h-14 text-ink/20"></i>`}
+        <div class="img-wrap ${opts.deferImg && imgSrc ? "bt-skel" : ""} relative ${opts.portrait ? "aspect-[3/4]" : "aspect-square"} rounded-[14px] overflow-hidden bg-[#EFECE6] grid place-items-center">
+          ${imgSrc ? `<img ${imgAttr} alt="${esc(p.name)}" loading="lazy" decoding="async" fetchpriority="low" class="${imgCls}">` : `<i data-lucide="shirt" class="w-14 h-14 text-ink/20"></i>`}
           ${opts.isNew ? `<span class="absolute top-2.5 right-2.5 inline-flex items-center rounded-full bg-sun text-ink text-[11px] font-extrabold tracking-wide px-2.5 py-1 shadow-sm">New</span>` : ""}
           ${soldOut ? `<span class="absolute top-2.5 left-2.5 inline-flex items-center rounded-full bg-ink text-white text-[11px] font-extrabold tracking-wide px-2.5 py-1 shadow-sm">Sold Out</span>` : (disc ? `<span class="absolute top-2.5 left-2.5 inline-flex items-center rounded-full bg-[#E5322D] text-white text-[11px] font-extrabold tracking-wide px-2.5 py-1 shadow-sm">-${disc}%</span>` : "")}
         </div>
@@ -234,12 +406,227 @@ a:focus-visible,button:focus-visible{outline:2px solid rgb(var(--primary));outli
     return [...list].reverse(); // best-effort fallback when no date field exists
   }
 
-  function paintProducts(list) {
-    const picks = list.slice(0, 4);
-    $("#loved-rail").innerHTML = picks.map((p, i) => cardHTML(p, i)).join("");
+  // ---- Option B: Editorial Serif Full-Bleed Carousel (Images/) ----
+  const HERO_SLIDES = [
+    {
+      img: "Images/Gingham_co-ord_set_and_shorts_0ea8fea5%20(1).jpg",
+      alt: "Girls black and white gingham bow co-ord top with white ruffled shorts",
+      title: "Gingham in Bloom",
+      sub: "Girls Edit ’26",
+      cta: "Shop Now",
+      href: "shop.html?cat=girls"
+    },
+    {
+      img: "Images/Gingham_co-ord_set_on_linen_b9418529.jpg",
+      alt: "Girls blush pink bow top and matching soft pink shorts",
+      title: "Sweetly Made in Blush",
+      sub: "Bow Collection ’26",
+      cta: "Shop Now",
+      href: "shop.html?cat=girls"
+    },
+    {
+      img: "Images/Gingham_co-ord_set_on_linen_af823731_2K.jpg",
+      alt: "Boys white speckled t-shirt with navy pocket and matching navy shorts",
+      title: "Crafted for Little Days",
+      sub: "Boys Edit ’26",
+      cta: "Shop Now",
+      href: "shop.html?cat=boys"
+    }
+  ];
+  const hcar = { items: HERO_SLIDES, idx: 0, timer: null, paused: false };
 
+  function updateCarouselUI() {
+    const track = $("#hcar-track");
+    const dots = $("#hcar-dots");
+    const total = hcar.items.length;
+    if (!track || !total) return;
+    track.style.transform = `translate3d(-${hcar.idx * 100}%, 0, 0)`;
+    track.querySelectorAll(".hcar-slide").forEach((sl, i) => {
+      sl.classList.toggle("is-active", i === hcar.idx);
+    });
+    if (dots) {
+      dots.querySelectorAll("[data-hcd]").forEach((d, i) => {
+        const active = i === hcar.idx;
+        d.setAttribute("aria-current", String(active));
+        d.className = `hcar-dot h-1.5 rounded-full ${active ? "w-7 bg-white shadow-sm" : "w-1.5 bg-white/55 hover:bg-white/85"}`;
+      });
+    }
+  }
+
+  function goSlide(nextIdx) {
+    const total = hcar.items.length;
+    if (total < 2) return;
+    hcar.idx = ((nextIdx % total) + total) % total;
+    updateCarouselUI();
+  }
+
+  function startCarouselTimer() {
+    stopCarouselTimer();
+    if (reduce || hcar.paused || document.hidden || hcar.items.length < 2) return;
+    hcar.timer = setInterval(() => goSlide(hcar.idx + 1), 5500);
+  }
+
+  function stopCarouselTimer() {
+    if (hcar.timer) { clearInterval(hcar.timer); hcar.timer = null; }
+  }
+
+  function renderHeroCarousel() {
+    const track = $("#hcar-track");
+    const dots = $("#hcar-dots");
+    const slides = hcar.items;
+    if (!track || !slides.length) return;
+
+    track.innerHTML = slides.map((s, i) => {
+      const tag = i === 0 ? "h1" : "h2";
+      return `<div class="hcar-slide ${i === hcar.idx ? "is-active" : ""}">
+        <div class="relative w-full h-[270px] min-[420px]:h-[320px] sm:h-[440px] md:h-[520px] lg:h-[580px] xl:h-[620px] overflow-hidden">
+          <img src="${s.img}" alt="${esc(s.alt)}" ${i === 0 ? `fetchpriority="high"` : `loading="lazy" decoding="async"`} class="hcar-img w-full h-full object-cover object-center block">
+          <div class="hcar-vignette absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-5 sm:px-14 pb-7 sm:pb-8">
+            <div class="hcar-copy w-full max-w-3xl mx-auto">
+              <${tag} class="hcar-serif text-[#FFFDF9] text-[32px] min-[420px]:text-[38px] sm:text-[56px] md:text-[68px] lg:text-[78px] leading-[1.06]">${esc(s.title)}</${tag}>
+              <div class="mt-2.5 sm:mt-4 flex items-center justify-center gap-2.5 sm:gap-5 px-2">
+                <span class="hcar-rule" aria-hidden="true"></span>
+                <p class="hcar-sub text-[#FFFDF9]/95 text-[10px] sm:text-[12.5px] md:text-[13px] uppercase whitespace-nowrap">${esc(s.sub)}</p>
+                <span class="hcar-rule" aria-hidden="true"></span>
+              </div>
+              <div class="mt-4 sm:mt-8">
+                <a href="${esc(s.href)}" class="hcar-btn inline-flex items-center justify-center px-6 sm:px-10 py-2 sm:py-3 text-[10.5px] sm:text-[11.5px] uppercase">${esc(s.cta)}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }).join("");
+
+    if (dots) {
+      dots.innerHTML = slides.map((s, i) =>
+        `<button type="button" data-hcd="${i}" aria-label="Go to ${esc(s.title)}" aria-current="${i === hcar.idx ? "true" : "false"}" class="hcar-dot h-1.5 rounded-full ${i === hcar.idx ? "w-7 bg-white shadow-sm" : "w-1.5 bg-white/55 hover:bg-white/85"}"></button>`
+      ).join("");
+    }
+
+    updateCarouselUI();
+    startCarouselTimer();
+    if (window.lucide) window.lucide.createIcons();
+  }
+  renderHeroCarousel();
+
+  const hcarEl = $("#hero-carousel");
+  if (hcarEl) {
+    hcarEl.addEventListener("mouseenter", () => { hcar.paused = true; stopCarouselTimer(); });
+    hcarEl.addEventListener("mouseleave", () => { hcar.paused = false; startCarouselTimer(); });
+    hcarEl.addEventListener("focusin", () => { hcar.paused = true; stopCarouselTimer(); });
+    hcarEl.addEventListener("focusout", () => { hcar.paused = false; startCarouselTimer(); });
+    hcarEl.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); goSlide(hcar.idx - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); goSlide(hcar.idx + 1); }
+    });
+    let tx = null;
+    hcarEl.addEventListener("touchstart", (e) => { tx = e.touches[0] ? e.touches[0].clientX : null; }, { passive: true });
+    hcarEl.addEventListener("touchend", (e) => {
+      if (tx === null || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - tx;
+      tx = null;
+      if (Math.abs(dx) > 40) goSlide(hcar.idx + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stopCarouselTimer(); else startCarouselTimer(); });
+  const hcPrev = $("#hcar-prev"), hcNext = $("#hcar-next");
+  if (hcPrev) hcPrev.addEventListener("click", () => goSlide(hcar.idx - 1));
+  if (hcNext) hcNext.addEventListener("click", () => goSlide(hcar.idx + 1));
+  const hcarDots = $("#hcar-dots");
+  if (hcarDots) hcarDots.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-hcd]");
+    if (b) goSlide(Number(b.dataset.hcd) || 0);
+  });
+
+  /* PRESERVED HERO JS (Option A: Editorial Split Grid) — uncomment to revert alongside the preserved HTML above.
+  // ---- interactive hero outfit strip ----
+  const heroState = { all: [], tab: "all", idx: 0 };
+
+  function heroItems() {
+    const inStock = heroState.all.filter((p) => !p.soldOut && p.inStock !== false && p.stock !== 0);
+    const pool = inStock.length ? inStock : heroState.all;
+    const filtered = heroState.tab === "all" ? pool : pool.filter((p) => p.cat === heroState.tab);
+    return filtered.length ? filtered : pool;
+  }
+
+  function renderHeroDeck() {
+    const stage = $("#hero-stage");
+    const items = heroItems();
+    if (!stage || !items.length) return;
+
+    const count = Math.min(3, items.length);
+    const start = heroState.idx % items.length;
+    const slice = [];
+    for (let k = 0; k < count; k++) slice.push(items[(start + k) % items.length]);
+
+    stage.innerHTML = slice.map((p, k) => {
+      bySlug.set(p.slug, p);
+      const disc = off(p);
+      const soldOut = p.soldOut || !p.inStock || p.stock === 0;
+      const href = "product.html?slug=" + encodeURIComponent(p.slug);
+      return `<article class="hero-fade flex flex-col ${k === 2 ? "hidden sm:flex" : "flex"}">
+        <a href="${href}" class="relative block aspect-[3/4] rounded-xl overflow-hidden bg-[#EFECE6] group" aria-label="${esc(p.name)}">
+          ${p.img ? `<img src="${esc(safeUrl(p.img, ""))}" alt="${esc(p.name)}" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105 ${soldOut ? "opacity-60" : ""}">` : `<div class="w-full h-full grid place-items-center"><i data-lucide="shirt" class="w-10 h-10 text-ink/20"></i></div>`}
+          ${disc && !soldOut ? `<span class="absolute top-2.5 left-2.5 rounded-full bg-[#1F2A30] text-white text-[10px] font-extrabold px-2 py-0.5">-${disc}%</span>` : ""}
+        </a>
+        <div class="pt-2.5 flex flex-col flex-1">
+          <a href="${href}" class="hover:text-[#1D6468]"><h2 class="text-[13px] font-bold text-ink leading-snug line-clamp-2 min-h-[2.45em]">${esc(p.name)}</h2></a>
+          <div class="mt-auto pt-1.5 flex items-center justify-between gap-2">
+            <div class="flex items-baseline gap-1.5 min-w-0">
+              <span class="text-[14px] font-extrabold text-[#1D6468]">${rs(p.price)}</span>
+              ${disc ? `<s class="text-[11.5px] text-muted hidden md:inline">${rs(p.was)}</s>` : ""}
+            </div>
+            <button type="button" ${soldOut ? "disabled" : `data-add="${esc(p.slug)}"`} aria-label="${soldOut ? `${esc(p.name)} is sold out` : `Add ${esc(p.name)} to bag`}" class="shrink-0 w-8 h-8 rounded-full ${soldOut ? "bg-ink/10 text-muted cursor-not-allowed" : "bg-white border border-ink/15 text-ink hover:bg-[#1D6468] hover:border-[#1D6468] hover:text-white"} grid place-items-center transition-colors">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </article>`;
+    }).join("");
+
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  function stepHero(delta) {
+    const items = heroItems();
+    if (items.length < 2) return;
+    heroState.idx = (heroState.idx + delta + items.length) % items.length;
+    renderHeroDeck();
+  }
+
+  const hPrev = $("#hero-prev"), hNext = $("#hero-next");
+  if (hPrev) hPrev.addEventListener("click", () => stepHero(-1));
+  if (hNext) hNext.addEventListener("click", () => stepHero(1));
+  const hTabs = $("#hero-tabs");
+  if (hTabs) hTabs.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-htab]");
+    if (!b) return;
+    heroState.tab = b.dataset.htab;
+    heroState.idx = 0;
+    hTabs.querySelectorAll("[data-htab]").forEach((t) => {
+      t.setAttribute("aria-selected", String(t === b));
+    });
+    renderHeroDeck();
+  });
+  */
+
+  function paintProducts(list) {
+    // PRESERVED Option A call: heroState.all = list || []; renderHeroDeck();
+
+    const lovedRail = $("#loved-rail");
+    const picks = list.slice(0, 4);
+    lovedRail.innerHTML = picks.map((p, i) => cardHTML(p, i, { reveal: true, deferImg: true, portrait: true })).join("");
+    lovedRail.setAttribute("aria-busy", "false");
+    reveal(lovedRail);
+    observeLazyImages(lovedRail);
+
+    const newGrid = $("#new-grid");
     const arrivals = newestFirst(list).slice(0, 12);
-    $("#new-grid").innerHTML = arrivals.map((p, i) => cardHTML(p, i, { isNew: true })).join("");
+    newGrid.innerHTML = arrivals.map((p, i) => cardHTML(p, i, { isNew: true, reveal: true, deferImg: true })).join("");
+    reveal(newGrid);
+    observeLazyImages(newGrid);
 
     if (window.lucide) window.lucide.createIcons();
   }
@@ -295,17 +682,6 @@ a:focus-visible,button:focus-visible{outline:2px solid rgb(var(--primary));outli
   onScroll();
   backTop.addEventListener("click", () => scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }));
 
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  if (!reduce) {
-    const bb = $("#bubbles"), ic = [["star", "rgb(var(--sun))"], ["sparkles", "rgb(var(--primary))"], ["heart", "rgb(var(--secondary))"], ["cloud", "#ffffff"], ["gift", "rgb(var(--secondary))"]];
-    for (let i = 0; i < 16; i++) {
-      const e = document.createElement("span"), isEm = i % 4 === 3, sz = isEm ? rnd(16, 26) : rnd(10, 34);
-      e.className = "bub" + (isEm ? " em" : "");
-      if (isEm) { const c = ic[(i / 4 | 0) % ic.length]; e.innerHTML = `<i data-lucide="${c[0]}"></i>`; e.style.color = c[1]; }
-      e.style.cssText += `left:${rnd(2, 96)}%;width:${sz}px;height:${sz}px;--x:${rnd(-40, 40).toFixed(0)}px;--t:${rnd(7, 13).toFixed(1)}s;--w:${rnd(0, 8).toFixed(1)}s`;
-      bb.appendChild(e);
-    }
-  }
   if (window.lucide) window.lucide.createIcons();
 })();
 </script>

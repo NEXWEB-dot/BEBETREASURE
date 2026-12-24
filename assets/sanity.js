@@ -24,12 +24,25 @@
     return global.BT_CONFIG || {};
   }
 
-  function optimizeSanityImageUrl(url) {
+  function optimizeSanityImageUrl(url, width, quality) {
     if (!url || typeof url !== "string") return "";
-    if (url.includes("cdn.sanity.io/images/") && !url.includes("auto=format")) {
-      return url + (url.includes("?") ? "&" : "?") + "auto=format&fit=max&w=700&q=75";
+    if (!url.includes("cdn.sanity.io/images/")) return url;
+    const w = width || 700;
+    const q = quality || 75;
+    try {
+      const parsed = new URL(url);
+      if (!parsed.searchParams.has("auto")) parsed.searchParams.set("auto", "format");
+      if (!parsed.searchParams.has("fit")) parsed.searchParams.set("fit", "max");
+      parsed.searchParams.set("w", String(w));
+      parsed.searchParams.set("q", String(q));
+      return parsed.href;
+    } catch (_) {
+      return url.includes("auto=format") ? url : url + (url.includes("?") ? "&" : "?") + `auto=format&fit=max&w=${w}&q=${q}`;
     }
-    return url;
+  }
+
+  function thumbUrl(url, width) {
+    return optimizeSanityImageUrl(url, width || 480, 72);
   }
 
   function imageUrl(img) {
@@ -91,6 +104,32 @@
     };
   }
 
+  const HTTP_CACHE_NAME = "bt-catalog-v1";
+  const HTTP_CACHE_KEY = "/__bt_products_cache__";
+
+  async function readHttpCache() {
+    try {
+      if (!("caches" in global) || !global.caches) return null;
+      const cache = await global.caches.open(HTTP_CACHE_NAME);
+      const res = await cache.match(HTTP_CACHE_KEY);
+      if (!res) return null;
+      const parsed = await res.json();
+      if (parsed && typeof parsed.ts === "number" && Array.isArray(parsed.data)) return parsed;
+    } catch (_) {}
+    return null;
+  }
+
+  async function writeHttpCache(entry) {
+    try {
+      if (!("caches" in global) || !global.caches) return;
+      const cache = await global.caches.open(HTTP_CACHE_NAME);
+      const res = new Response(JSON.stringify(entry), {
+        headers: { "Content-Type": "application/json" }
+      });
+      await cache.put(HTTP_CACHE_KEY, res);
+    } catch (_) {}
+  }
+
   function readLocalCache(key) {
     try {
       const raw = global.localStorage.getItem(CACHE_PREFIX + key);
@@ -107,6 +146,7 @@
     try {
       global.localStorage.setItem(CACHE_PREFIX + key, JSON.stringify(entry));
     } catch (_) {}
+    if (key === "products") writeHttpCache(entry);
   }
 
   async function querySanityCdn(groq) {
@@ -174,7 +214,15 @@
     const key = "products";
     const ttl = cfg().CACHE_TTL_MS || 3600000;
     const mem = memCache.get(key);
-    const local = mem || readLocalCache(key);
+    let local = mem || readLocalCache(key);
+    if (!local) {
+      const httpCached = await readHttpCache();
+      if (httpCached && Array.isArray(httpCached.data) && httpCached.data.length) {
+        local = httpCached;
+        memCache.set(key, httpCached);
+        try { global.localStorage.setItem(CACHE_PREFIX + key, JSON.stringify(httpCached)); } catch (_) {}
+      }
+    }
 
     if (local && Array.isArray(local.data) && local.data.length) {
       memCache.set(key, local);
@@ -218,12 +266,16 @@
         if (k.startsWith(CACHE_PREFIX)) global.localStorage.removeItem(k);
       });
     } catch (_) {}
+    try {
+      if ("caches" in global && global.caches) global.caches.delete(HTTP_CACHE_NAME);
+    } catch (_) {}
   }
 
   global.BT_SANITY = {
     getProducts,
     getProductBySlug,
     imageUrl,
+    thumbUrl,
     clearCache
   };
 })(window);
