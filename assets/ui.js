@@ -19,15 +19,15 @@
       @keyframes bt-pop{0%{transform:scale(1)}40%{transform:scale(1.55)}100%{transform:scale(1)}}
       .bt-pop{animation:bt-pop .35s}
       #bt-hdr{transition:border-color .3s,background-color .3s,box-shadow .3s}
-      #bt-hdr header{height:76px;transition:height .3s}
-      @media(min-width:1024px){#bt-hdr header{height:84px}}
+      #bt-hdr header{height:96px;transition:height .3s}
+      @media(min-width:1024px){#bt-hdr header{height:112px}}
       #bt-hdr.sc{border-color:#E8ECEC;background:rgba(255,255,255,.97);box-shadow:0 4px 20px -16px rgba(31,42,48,.22)}
-      #bt-hdr.sc header{height:66px}
-      @media(min-width:1024px){#bt-hdr.sc header{height:72px}}
-      #bt-hdr header img{height:3.75rem;transition:height .3s}
-      @media(min-width:1024px){#bt-hdr header img{height:4rem}}
-      #bt-hdr.sc header img{height:3rem}
-      @media(min-width:1024px){#bt-hdr.sc header img{height:3.25rem}}
+      #bt-hdr.sc header{height:76px}
+      @media(min-width:1024px){#bt-hdr.sc header{height:88px}}
+      #bt-hdr header img{display:block;height:5.75rem;object-fit:contain;transition:height .3s}
+      @media(min-width:1024px){#bt-hdr header img{height:6.75rem}}
+      #bt-hdr.sc header img{height:4.5rem}
+      @media(min-width:1024px){#bt-hdr.sc header img{height:5.25rem}}
       .bt-desk-nav>a,.bt-desk-btn{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:#1F2A30;padding:8px 10px;border-radius:999px;transition:color .2s,background-color .2s;white-space:nowrap}
       .bt-desk-nav>a:hover,.bt-desk-btn:hover,.bt-dd:focus-within>.bt-desk-btn{color:#1D6468;background:#F1F8F8}
       .bt-desk-nav>a.bt-sale-link{color:#E0528A}
@@ -189,7 +189,7 @@
           <button id="bt-annClose" class="absolute right-0 inset-y-0 w-12 grid place-items-center bg-gradient-to-l from-[#1D6468]/80 to-transparent" aria-label="Dismiss announcement"><i data-lucide="x" class="w-4 h-4"></i></button>
         </div>
         <div id="bt-hdr" class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#EFECE6]">
-          <header class="grid grid-cols-3 lg:flex lg:justify-between items-center gap-4 px-4 md:px-8 max-w-[1280px] mx-auto">
+          <header class="grid grid-cols-[1fr_auto_1fr] lg:flex lg:justify-between items-center gap-4 px-4 md:px-8 max-w-[1280px] mx-auto">
             <!-- Mobile hamburger / Desktop logo -->
             <div class="flex items-center lg:shrink-0">
               <button id="bt-menuBtn" class="lg:hidden flex items-center gap-2.5 h-10 -ml-2 px-2 rounded-full" aria-expanded="false" aria-controls="bt-drawer" aria-label="Open menu">
