@@ -204,7 +204,7 @@ a:focus-visible,button:focus-visible{outline:2px solid rgb(var(--primary));outli
 
 <main class="max-w-site mx-auto px-4">
   <!-- category circles -->
-  <section id="cats" aria-label="Categories" class="grid grid-cols-3 max-w-md mx-auto gap-4 py-6"></section>
+  <section id="cats" aria-label="Categories" class="flex justify-center items-start gap-5 sm:gap-9 py-5"></section>
 
   <!-- feature tile -->
   <section class="mt-2">
@@ -314,7 +314,7 @@ a:focus-visible,button:focus-visible{outline:2px solid rgb(var(--primary));outli
     ["Accessories", IMG.acc, "shop.html?cat=accessories"]
   ];
   $("#cats").innerHTML = cats.map((c, i) =>
-    `<a href="${esc(c[2])}" class="text-center group"><img src="${esc(c[1])}" alt="${esc(c[0])}" loading="lazy" class="aspect-square w-full rounded-full object-cover ${i % 2 ? "bg-secondary/15" : "bg-honey"} transition-transform group-hover:scale-105"><span class="block mt-1.5 text-[10px] font-extrabold tracking-[1px] uppercase leading-tight">${esc(c[0])}</span></a>`
+    `<a href="${esc(c[2])}" class="w-[82px] sm:w-[98px] text-center group"><img src="${esc(c[1])}" alt="${esc(c[0])}" loading="lazy" class="w-14 h-14 sm:w-[68px] sm:h-[68px] mx-auto rounded-full object-cover ${i % 2 ? "bg-secondary/15" : "bg-honey"} transition-transform group-hover:scale-105"><span class="block mt-1.5 text-[9.5px] sm:text-[10px] font-extrabold tracking-[0.7px] uppercase leading-tight">${esc(c[0])}</span></a>`
   ).join("");
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
